@@ -49,6 +49,12 @@ Deploy command: npx wrangler deploy
   1. 在 Worker 上绑自己的域名（Custom Domain，需自有域名并配 DNS）；
   2. 另建一个 **Pages** 项目接同一个 fork：Pages 配 `Node 22` / `pnpm install && pnpm --filter @webpob/web build` / 输出 `apps/web/dist`，拿到 `*.pages.dev`。注意 Pages 若也要 SPA 深层链接回退，需要把 `_redirects` 放回（但与 Workers 部署冲突，二选一；根路径访问不受影响）。
 
+## 验收结果（2026-12-07）
+
+- 用户 PC 浏览器**确认可正常打开** `https://liufangpob2.8hk7hg22d7.workers.dev`（WebPoB 界面、天赋树可用）。
+- 用户手机网络**打不开**同一域名（`*.workers.dev` 在移动网络的访问被挡，站点本身正常）；经确认**不绑域名、不挂 Pages 备份**，接受「仅 PC 访问」这一限制。
+- 因此本项目的验收口径定为：**部署成功 + PC 可访问** 即完成；移动端可达性不在本次范围内。
+
 ## 许可与红线
 
 - 上游 MIT：保留 `LICENSE` 与原版权声明即可商用/改动；本 fork 未改 `packages/calc`、`packages/i18n`、`data/` 任何一行。
