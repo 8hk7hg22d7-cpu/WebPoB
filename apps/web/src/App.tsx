@@ -15,6 +15,7 @@ import { t, type MessageKey, uiText } from '@webpob/i18n';
 import { useWebPobStore, type ActiveTab } from './store/useWebPobStore';
 import { importBuildInWorker } from './workers/importPobWorkerClient';
 import { TopBar } from './components/TopBar';
+import { CheckupStrip } from './components/CheckupStrip';
 import { SidebarStats } from './components/SidebarStats';
 import { PassiveTreeCanvas } from './components/PassiveTreeCanvas';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -324,6 +325,7 @@ export function App() {
   return (
     <div className="h-[100dvh] w-screen flex flex-col bg-[#0b0d12] text-zinc-100 overflow-hidden">
       <TopBar onOpenCommandPalette={() => openCommandPalette('command')} onOpenLabs={openLabs} />
+        <CheckupStrip />
 
       <div className="flex-1 flex min-h-0 overflow-hidden relative">
         {/* Desktop fixed sidebar */}
