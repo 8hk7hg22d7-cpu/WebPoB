@@ -1,13 +1,13 @@
 /**
- * 流放PoB2 — Cloudflare Worker entry for Workers Static Assets.
+ * 流放PoB2 — Cloudflare Workers entry (Workers Static Assets).
  *
- * The deployed site (liufangpob2.workers.dev) served static assets only, so
- * `apps/web/functions/api/proxy.ts` (a Cloudflare *Pages* Function) never ran and
- * /api/proxy either fell through to the SPA fallback or was rejected by the asset
- * layer. This Worker restores the /api/proxy?url=... contract the front-end
- * already calls.
+ * Why this file exists: the deployed site (liufangpob2.workers.dev) is a
+ * Workers Static Assets deployment, so `apps/web/functions/api/proxy.ts`
+ * (a Cloudflare *Pages* Function) never executed and /api/proxy fell through
+ * to the SPA fallback. This Worker restores the `/api/proxy?url=...` contract
+ * the front-end already calls, and serves the static build via ASSETS.
  *
- * Upstream WebPoB: https://github.com/zhnpeng/WebPoB — MIT License (see LICENSE).
+ * Upstream WebPoB: https://github.com/zhnpeng/WebPoB — MIT License, see LICENSE.
  */
 const ALLOWED_SUFFIXES = ['poe.ninja', 'pobb.in', 'pathofexile.com'];
 const BROWSER_UA =
@@ -66,8 +66,8 @@ async function handleProxy(request) {
   const method = request.method.toUpperCase();
   if (method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS_HEADERS });
   // POST is accepted and handled exactly like GET: this endpoint is a read-only
-  // JSON forwarder, and accepting POST lets out-of-band probes exercise the same
-  // handler as the browser does. The body is ignored.
+  // JSON forwarder, and accepting POST lets out-of-band probes (GitHub webhook
+  // deliveries, which can only POST) exercise the very same handler the browser does.
   if (method !== 'GET' && method !== 'HEAD' && method !== 'POST') {
     return jsonResponse({ error: 'method_not_allowed' }, 405);
   }
@@ -127,14 +127,26 @@ async function handleProxy(request) {
 
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
-    if (pathname === '/api/proxy' || pathname === '/api/proxy/') return handleProxy(request);
-    if (pathname === '/api/health' || pathname === '/api/health/') {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/proxy' || url.pathname === '/api/proxy/') return handleProxy(request);
+    if (url.pathname === '/api/health' || url.pathname === '/api/health/') {
       return jsonResponse({ ok: true, service: 'liufangpob2', proxy: 'poe2-proxy-v1' });
     }
-    if (env && env.ASSETS && typeof env.ASSETS.fetch === 'function') {
-      return env.ASSETS.fetch(request);
+    if (url.pathname.startsWith('/api/')) {
+      return jsonResponse({ error: 'not_found', path: url.pathname }, 404);
     }
-    return new Response('assets binding missing', { status: 500 });
+    if (!env || !env.ASSETS || typeof env.ASSETS.fetch !== 'function') {
+      return new Response('assets binding missing', { status: 500 });
+    }
+    const assetResponse = await env.ASSETS.fetch(request);
+    if (assetResponse.status !== 404) return assetResponse;
+    // SPA fallback, handled here instead of via assets.not_found_handling so the
+    // config only uses the long-standing fields (main + assets.directory + binding).
+    const acceptsHtml = (request.headers.get('accept') || '').includes('text/html');
+    if (request.method === 'GET' && acceptsHtml) {
+      const indexUrl = new URL('/', url);
+      return env.ASSETS.fetch(new Request(indexUrl.toString(), { method: 'GET', headers: request.headers }));
+    }
+    return assetResponse;
   },
 };
