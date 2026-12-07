@@ -12,7 +12,9 @@
  *   - 任何 null 一律渲染「未采集」，不推算、不补 0；
  *   - 取不到数据时只在条内提示「未采集」，绝不影响上游页面渲染。
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
+
+import { formatGap, gradeNumber, NUMBER_COLORS } from '../utils/numbers';
 
 const BASE_URL: string =
   (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/';
@@ -49,9 +51,24 @@ function capturedAtLabel(iso: string | null): string {
   return m ? `${m[1]} ${m[2]}Z` : iso;
 }
 
-function valueLabel(item: CheckupItem): string {
+function valueLabel(item: CheckupItem): ReactNode {
   if (item.current != null && item.target != null) {
-    return `${item.current}→${item.target} · 缺 ${item.gap ?? UNSAMPLED}`;
+    const tone = gradeNumber({ kind: 'threshold', value: item.current, target: item.target });
+    const gap = formatGap(item.current, item.target);
+    const gapColor = gap.muted
+      ? NUMBER_COLORS.muted
+      : gap.tone === 'bad'
+        ? NUMBER_COLORS.bad
+        : NUMBER_COLORS.warn;
+    return (
+      <>
+        <span style={{ color: tone.color }}>{item.current}</span>
+        <span style={{ color: NUMBER_COLORS.muted }}>→</span>
+        <span style={{ color: NUMBER_COLORS.neutral }}>{item.target}</span>
+        {' · '}
+        <span style={{ color: gapColor }}>{gap.text}</span>
+      </>
+    );
   }
   if (item.gap != null) return `缺 ${item.gap} · 当前值${UNSAMPLED}`;
   return UNSAMPLED;
