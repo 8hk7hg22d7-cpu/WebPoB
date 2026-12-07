@@ -1000,7 +1000,7 @@ export function CalcsTab() {
 
         const handleCopyUnparsed = () => {
           const lines = [
-            `WebPoB Modifier Coverage (${build.game.toUpperCase()} - ${build.name})`,
+            `流放PoB2 Modifier Coverage (${build.game.toUpperCase()} - ${build.name})`,
             `Parsed: ${cov.parsedLines}/${cov.totalLines} (${pct.toFixed(1)}%) | Unparsed: ${cov.unparsedMods.length}`,
             ...cov.unparsedMods.map((m) => `[${m.category}] ${m.source}: ${m.text}`),
           ].join('\n');

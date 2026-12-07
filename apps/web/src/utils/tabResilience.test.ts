@@ -134,7 +134,7 @@ describe('Tab black-screen resilience: lazyWithRetry, vite:preloadError, ErrorBo
     });
 
     expect(summary.length).toBeLessThanOrEqual(300);
-    expect(summary).toContain('WebPoB v0.3.7(1c2b101)');
+    expect(summary).toContain('流放PoB2 v0.3.7(1c2b101)');
     expect(summary).toContain('tab=items');
     expect(summary).toContain('QQBrowser/13.2.0');
     expect(summary).not.toContain('https://example.test');

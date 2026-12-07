@@ -645,7 +645,7 @@ export function buildFallbackDiagnosticText(params: {
       : cleanPob;
 
   const lines = [
-    uiText(locale, '[WebPoB 问题反馈诊断信息]', '[WebPoB Feedback Diagnostic]', '[WebPoB 問題回饋診斷資訊]'),
+    uiText(locale, '[流放PoB2 问题反馈诊断信息]', '[Liufang PoB2 Feedback Diagnostic]', '[流放PoB2 問題回饋診斷資訊]'),
     `${uiText(locale, '分类', 'Category', '分類')}: ${params.category}`,
     `${uiText(locale, '游戏 / 天赋树', 'Game / Tree', '遊戲 / 天賦樹')}: ${params.meta.game} / ${params.meta.treeVersion}`,
     `${uiText(locale, '版本', 'Version', '版本')}: ${params.meta.version}${params.meta.gitSha ? ` (${params.meta.gitSha})` : ''}`,

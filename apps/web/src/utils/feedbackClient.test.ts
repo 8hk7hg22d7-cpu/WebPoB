@@ -201,7 +201,7 @@ describe('feedbackClient (native feedback sanitization & API client)', () => {
         url: 'https://webpob.pages.dev/?lang=zh-TW',
       },
     });
-    expect(zhTw).toContain('[WebPoB 問題回饋診斷資訊]');
+    expect(zhTw).toContain('[流放PoB2 問題回饋診斷資訊]');
     expect(zhTw).not.toContain('secret1');
     expect(zhTw).toContain('[total=400 chars]');
 

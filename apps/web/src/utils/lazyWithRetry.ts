@@ -235,7 +235,7 @@ export function formatCompactCrashSummary(input: CompactCrashSummaryInput): stri
     .replace(/\s+/g, ' ')
     .trim();
 
-  const headerParts = [`WebPoB v${version}(${sha})`, scope, tab, game, browserTag].filter(Boolean);
+  const headerParts = [`流放PoB2 v${version}(${sha})`, scope, tab, game, browserTag].filter(Boolean);
   const prefix = `[${headerParts.join(' | ')}] `;
   const avail = Math.max(20, maxLength - prefix.length);
   const body = cleanErr.length > avail ? `${cleanErr.slice(0, avail - 1)}…` : cleanErr;

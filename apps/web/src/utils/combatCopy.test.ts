@@ -148,7 +148,7 @@ describe('combat and GitHub copy in all supported locales', () => {
     expect(poe1Skills).toContain(locale === 'en' ? 'Sand Stance' : locale === 'zh-CN' ? '沙姿态' : '沙姿態');
   });
   it.each([
-    ['en', ['Martial Artist Combat Mechanics', 'Hollow Form:', 'Hollow Focus &amp; Resonance:', 'Stun Threshold'], 'Star WebPoB on GitHub'],
+    ['en', ['Martial Artist Combat Mechanics', 'Hollow Form:', 'Hollow Focus &amp; Resonance:', 'Stun Threshold'], 'Star Liufang PoB2 on GitHub'],
     ['zh-CN', ['武圣实战机制', '虚空魅影', '虚空钟灵 / 虚空和鸣', '山之教诲', '眩晕门槛'], '在 GitHub 上 Star 支持开源'],
     ['zh-TW', ['武聖實戰機制', '空無型態', '空無專注 / 空無共鳴', '山之教誨', '暴擊球', '暈眩門檻', '迴旋擊'], '在 GitHub 上 Star 支持開源'],
   ] as const)('renders official %s terminology and localized Star text', (locale, terms, starText) => {
@@ -168,7 +168,7 @@ describe('combat and GitHub copy in all supported locales', () => {
     if (locale === 'zh-TW') {
       expect(html).not.toContain('虛空魅影');
       expect(html).not.toContain('虛空鐘靈');
-      expect(star).toContain('前往 GitHub 為 WebPoB 點亮 Star');
+      expect(star).toContain('前往 GitHub 為 流放PoB2 點亮 Star');
     }
   });
 

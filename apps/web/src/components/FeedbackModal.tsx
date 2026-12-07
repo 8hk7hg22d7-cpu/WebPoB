@@ -881,9 +881,9 @@ export function FeedbackModal({
                 <span>
                   {uiText(
                     locale,
-                    '反馈已收到，感谢帮助 WebPoB 变得更好！',
-                    'Feedback received! Thank you for helping improve WebPoB.',
-                    '回饋已收到，感謝協助 WebPoB 變得更好！',
+                    '反馈已收到，感谢帮助 流放PoB2 变得更好！',
+                    'Feedback received! Thank you for helping improve Liufang PoB2.',
+                    '回饋已收到，感謝協助 流放PoB2 變得更好！',
                   )}
                 </span>
               </div>

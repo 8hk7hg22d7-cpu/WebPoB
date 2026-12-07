@@ -63,7 +63,7 @@ export function UpdateNotesModal({ open, update, onClose }: UpdateNotesModalProp
             </div>
             <div className="min-w-0">
               <h2 id="update-notes-modal-title" className="text-sm font-bold text-amber-100">
-                {uiText(locale, '发现 WebPoB 新版本', 'New WebPoB Version Available', '發現 WebPoB 新版本')}
+                {uiText(locale, '发现 流放PoB2 新版本', 'New Liufang PoB2 Version Available', '發現 流放PoB2 新版本')}
               </h2>
               <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
                 <span className="font-mono px-1.5 py-0.5 rounded bg-[#0a0d16] border border-[#2a3248] text-zinc-400">

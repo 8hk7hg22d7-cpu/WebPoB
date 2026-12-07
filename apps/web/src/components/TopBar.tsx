@@ -4,6 +4,7 @@ import type { Locale } from '@webpob/core';
 import { getAvailableBloodlinesForTree, getClassesForGame, getTreeForGame, type BloodlineAscendancyDef } from '@webpob/data';
 import { localizeText, t, uiText } from '@webpob/i18n';
 import { useWebPobStore } from '../store/useWebPobStore';
+import { brandAttribution, brandName } from '../branding';
 import { lazyWithRetry } from '../utils/lazyWithRetry';
 import { useAppUpdateChecker } from '../utils/updateChecker';
 import { GitHubStarButton } from './GitHubStarButton';
@@ -49,7 +50,6 @@ export function TopBar({ onOpenCommandPalette, onOpenLabs }: TopBarProps = {}) {
     undo,
     redo,
     setLocale,
-    switchGame,
     setBuildMeta,
     loadSampleBuild,
     createNewBuild,
@@ -147,13 +147,9 @@ export function TopBar({ onOpenCommandPalette, onOpenLabs }: TopBarProps = {}) {
             title={uiText(locale, '点击编辑 BD 信息或展开菜单', 'Tap to edit build info or open menu')}
           >
             <span
-              className={`px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 leading-none ${
-                build.game === 'poe2'
-                  ? 'bg-sky-500/20 text-sky-300 border border-sky-500/35'
-                  : 'bg-amber-500/20 text-amber-300 border border-amber-500/35'
-              }`}
+              className="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 leading-none bg-sky-500/20 text-sky-300 border border-sky-500/35"
             >
-              {build.game === 'poe2' ? 'PoE2' : 'PoE1'}
+              PoE2
             </span>
             <span className="text-xs font-semibold text-zinc-100 truncate">
               {localizeText(currentAsc?.name ?? currentClass.name, locale)}
@@ -268,31 +264,10 @@ export function TopBar({ onOpenCommandPalette, onOpenLabs }: TopBarProps = {}) {
             <button type="button" data-testid="mobile-labs-btn" onClick={() => { setMobileMenuOpen(false); onOpenLabs?.(); }} className="text-xs text-amber-200 rounded border border-zinc-700 px-3 py-2">
               {uiText(locale, '实验功能 (Beta)', 'Experimental Labs')}
             </button>
-            {/* Game Toggle + Undo/Redo */}
+            {/* 手机端同样锁死 PoE 2（issue #50） */}
             <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center rounded-md bg-[#0a0c12] p-0.5 border border-[#252b3d]">
-                <button
-                  type="button"
-                  onClick={() => switchGame('poe1')}
-                  className={`px-3 py-1 text-xs font-semibold rounded transition cursor-pointer ${
-                    build.game === 'poe1'
-                      ? 'bg-amber-600/25 text-amber-200 border border-amber-500/40'
-                      : 'text-zinc-400 hover:text-zinc-200 border border-transparent'
-                  }`}
-                >
-                  PoE 1
-                </button>
-                <button
-                  type="button"
-                  onClick={() => switchGame('poe2')}
-                  className={`px-3 py-1 text-xs font-semibold rounded transition cursor-pointer ${
-                    build.game === 'poe2'
-                      ? 'bg-sky-600/25 text-sky-200 border border-sky-500/40'
-                      : 'text-zinc-400 hover:text-zinc-200 border border-transparent'
-                  }`}
-                >
-                  PoE 2
-                </button>
+              <div className="flex items-center rounded-md bg-[#0a0c12] p-0.5 border border-sky-500/40">
+                <span className="px-3 py-1 text-xs font-semibold rounded bg-sky-600/25 text-sky-200 border border-sky-500/40">PoE 2</span>
               </div>
 
               <div className="flex items-center gap-1.5">
@@ -524,14 +499,17 @@ export function TopBar({ onOpenCommandPalette, onOpenLabs }: TopBarProps = {}) {
             {/* Version footer — mobile bug-report info */}
             <div
               className="pt-2 mt-1 border-t border-[#22283a] flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[10px] font-mono text-zinc-500"
-              title={`WebPoB v${APP_VERSION} (${GIT_SHA}) · ${BUILT_AT}`}
+              title={`${brandName(locale)} v${APP_VERSION} (${GIT_SHA}) · ${BUILT_AT}`}
             >
               <span className="truncate">
-                {t(locale, 'app.title')} v{APP_VERSION} · {GIT_SHA}
+                {brandName(locale)} v{APP_VERSION} · {GIT_SHA}
               </span>
               <span className="shrink-0">
                 {uiText(locale, '构建', 'Build')} {BUILD_DATE}
               </span>
+            </div>
+            <div className="w-full text-[10px] text-zinc-600">
+              {brandAttribution(locale)}
             </div>
           </div>
           <div
@@ -553,7 +531,7 @@ export function TopBar({ onOpenCommandPalette, onOpenLabs }: TopBarProps = {}) {
           <div className="whitespace-nowrap flex items-center gap-1">
             <div>
               <div className="text-sm font-bold tracking-wide text-amber-200 leading-tight">
-                {t(locale, 'app.title')}
+                {brandName(locale)}
               </div>
               <div className="text-[10px] text-zinc-400 leading-tight hidden 2xl:block">
                 {t(locale, 'app.subtitle')}
@@ -561,37 +539,22 @@ export function TopBar({ onOpenCommandPalette, onOpenLabs }: TopBarProps = {}) {
             </div>
             <span
               className="hidden 2xl:inline text-[10px] font-mono text-zinc-500 leading-none self-start mt-0.5"
-              title={`WebPoB v${APP_VERSION} (${GIT_SHA}) · ${BUILT_AT}`}
+              title={`${brandName(locale)} v${APP_VERSION} (${GIT_SHA}) · ${BUILT_AT}`}
             >
               v{APP_VERSION}
             </span>
           </div>
         </div>
 
-        {/* PoE 1 / PoE 2 Dual-Game Toggle */}
-        <div className="flex items-center rounded-md bg-[#0a0c12] p-0.5 border border-[#252b3d] shrink-0">
-          <button
-            type="button"
-            onClick={() => switchGame('poe1')}
-            className={`px-2 xl:px-2.5 py-1 text-xs font-semibold rounded transition cursor-pointer whitespace-nowrap ${
-              build.game === 'poe1'
-                ? 'bg-amber-600/25 text-amber-200 border border-amber-500/40'
-                : 'text-zinc-400 hover:text-zinc-200 border border-transparent'
-            }`}
-          >
-            {uiText(locale, 'PoE 1', 'PoE 1')}
-          </button>
-          <button
-            type="button"
-            onClick={() => switchGame('poe2')}
-            className={`px-2 xl:px-2.5 py-1 text-xs font-semibold rounded transition cursor-pointer whitespace-nowrap ${
-              build.game === 'poe2'
-                ? 'bg-sky-600/25 text-sky-200 border border-sky-500/40'
-                : 'text-zinc-400 hover:text-zinc-200 border border-transparent'
-            }`}
-          >
+        {/* 本站只服务 PoE 2：不再提供 PoE 1 / PoE 2 切换（issue #50）。 */}
+        <div
+          data-testid="game-lock-badge"
+          className="flex items-center rounded-md bg-[#0a0c12] p-0.5 border border-sky-500/40 shrink-0"
+          title={uiText(locale, '本站只支持 PoE 2', 'Path of Exile 2 only')}
+        >
+          <span className="px-2 xl:px-2.5 py-1 text-xs font-semibold rounded bg-sky-600/25 text-sky-200 border border-sky-500/40 whitespace-nowrap">
             {uiText(locale, 'PoE 2', 'PoE 2')}
-          </button>
+          </span>
         </div>
       </div>
 
