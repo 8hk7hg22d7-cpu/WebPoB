@@ -1,0 +1,202 @@
+{
+  "schema": "poe2bd/checkup@1",
+  "generatedAt": "2026-12-06T18:45:59Z",
+  "generatedAtSource": "本地时钟采样 2026-12-07T02:45:59+08:00；analyst 手写提交，本会话无 shell，未执行生成脚本",
+  "league": "Runes of Aldur",
+  "character": {
+    "name": "嘎嘎嘎彻底嘎啦",
+    "level": 29,
+    "account": "Tom052-5572",
+    "progress": "开荒中"
+  },
+  "sources": {
+    "gaps": "data/gaps.json @ ba03838 (2026-12-06T12:50:28Z)",
+    "prices": "data/prices.json schema poe2bd/prices@1 @ 11e550b (capturedAt 2026-12-06T12:12:20Z；只有 6 槽，无戒指1/戒指2/武器)",
+    "offers": "reports/offers.md @ 2f1e46b (候选 capturedAt 2026-12-06T12:32Z；1div 档 13:27Z；每条带 trade2 listing id)",
+    "trade2Template": "tools/trade2_template.md (4225B, sha d9e965c3ca4e29faa70b2bb4b46345a32e2a4650) — 本文件未读到其正文，逐 gap filter 版待实例化",
+    "rawQuotes": "下面所有数值逐字来自 issue #14 回帖（数据线 2026-12-06T12:32Z–14:00Z 的记录），未估算、未编造"
+  },
+  "rates": {
+    "exaltedToDiv": 0.001937,
+    "divToExalted": 516.3,
+    "chaosToDiv": 0.1397,
+    "capturedAt": "2026-12-06T12:12:20Z",
+    "source": "poe.ninja core.rates，经 data/prices.json"
+  },
+  "ranking": {
+    "by": "pointsPerDiv",
+    "formula": "coveragePoints / priceDiv",
+    "top3": [
+      "chest_ehp",
+      "ring1_fire",
+      "ring2_cold"
+    ],
+    "comboExalted": 9,
+    "comboDiv": 0.0174
+  },
+  "items": [
+    {
+      "id": "chest_ehp",
+      "slot": "胸甲",
+      "stat": "life_plus_es",
+      "label": "生命+护盾（EHP）",
+      "current": 528,
+      "currentSource": "478 生命 + 50 护盾（issue #14 回帖原文）",
+      "target": 3500,
+      "targetSource": "gaps.json thresholds.ehpTarget = Lv29 主流参考线",
+      "gap": 2972,
+      "gapFormula": "3500 − 528",
+      "coveragePoints": 361,
+      "coveragePercent": 12,
+      "recommend": "Oblivion Salvation",
+      "recommendNote": "这条路补不满，得靠组合（单件最多 361/2972）",
+      "priceExalted": 5,
+      "priceDiv": 0.009685,
+      "priceDivDisplay": 0.0097,
+      "priceCapturedAt": "2026-12-06T12:32:00Z",
+      "priceSource": "trade2 官方 API（Runes of Aldur）",
+      "listingId": null,
+      "listingIdNote": "offers.md 里有，本会话无法读文件",
+      "pointsPerDiv": 37274,
+      "trade2": {
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Runes%20of%20Aldur/H4sIAAAAAAAACo2QwQqDMBBE_2XOodhrfqVI2JpVAzGR7KYgkn8v1ou9lM5ldxh4DLNDlLQK7I68asgJFjnFkBjNfEKBfezQbWVYUPIwGENULmcQPCxW4erz7TxOs1J0MYwMgxfFygd-CQn23nXNwAehZ2QPO1IUbuYHhhOXaXMyB47-T17f-kvJs7y7-Ms7kPKUy_Y1AJUl13IbZhZFO_QGa6yLUCgBAAA",
+        "scope": "per-gap",
+        "filterNote": "pseudo_total_life ≥100 且 pseudo_total_energy_shield ≥100（两条都满足即合计 ≥200）+ category armour.chest、status online、价格升序；API 实测命中 3 条（举例 Onslaught Shelter · Sacramental Robe，1 exalted）",
+        "apiTotal": 3
+      }
+    },
+    {
+      "id": "ring1_fire",
+      "slot": "戒指1",
+      "stat": "res_fire",
+      "label": "火焰抗性",
+      "current": null,
+      "currentNote": "未采集：gaps.json 正文未直读（本会话无 shell/HTTP，Contents API 只给 base64）",
+      "target": null,
+      "targetNote": "未采集：同上；只有缺口值有据",
+      "gap": 95,
+      "gapSize": "issue #14 回帖：戒指1 res_fire 差 95",
+      "coveragePoints": 41,
+      "coveragePercent": 43,
+      "recommend": "Phoenix Hold",
+      "recommendNote": "同槽另有 Carrion Eye、Pain Knuckle，均 1 ex（覆盖点数未采集）",
+      "priceExalted": 1,
+      "priceDiv": 0.001937,
+      "priceDivDisplay": 0.0019,
+      "priceCapturedAt": "2026-12-06T12:32:00Z",
+      "priceSource": "trade2 官方 API（Runes of Aldur）",
+      "listingId": null,
+      "listingIdNote": "offers.md 里有，本会话无法读文件",
+      "pointsPerDiv": 21167,
+      "trade2": {
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Runes%20of%20Aldur/H4sIAAAAAAAAClVOMQrDMBD7i2aTqV38lRLM1b6EA9cOvkshBP-9JFlSLZIQSNqhRrYq_I66mNQCj1qyFEZ3Z6jwrx22LQwPKgkOk2TjdgWS4LEor6kOFwWrRjlM0jg0VlGjEhkOX8orH0sfKfCPZ3dIovTOnOAnysp97OOt_poNN3-TkYzn2ra_6xQjq9a2DU3KjH7gBzAk0L7kAAAA",
+        "scope": "per-gap",
+        "filterNote": "pseudo_total_fire_resistance ≥45 + category accessory.ring、status online、价格升序；API 实测命中 163 条",
+        "apiTotal": 163
+      }
+    },
+    {
+      "id": "ring2_cold",
+      "slot": "戒指2",
+      "stat": "res_cold",
+      "label": "冰冷抗性",
+      "current": 29,
+      "currentSource": "poe.ninja 角色页读数（issue #39 拍板原文：冰抗 29%）",
+      "target": 75,
+      "targetSource": "元素抗性上限；29 + 46 = 75，与缺口自洽",
+      "gap": 46,
+      "gapSource": "issue #14 回帖：戒指2 res_cold 差 46",
+      "coveragePoints": 39,
+      "coveragePercent": 85,
+      "coverageAltPoints": 44,
+      "coverageAltSource": "issue #20 固定文案写的是 44/46，与 #14 的 39/46 不一致；本文件采用带价格的那版（39），44 保留、不合并",
+      "recommend": "Golem Grasp",
+      "recommendNote": "同槽另有 Soul Finger、Dusk Loop、Brimstone Turn、Corruption Band，均 1 ex（覆盖点数未采集）",
+      "priceExalted": 1,
+      "priceDiv": 0.001937,
+      "priceDivDisplay": 0.0019,
+      "priceCapturedAt": "2026-12-06T12:32:00Z",
+      "priceSource": "trade2 官方 API（Runes of Aldur）",
+      "listingId": null,
+      "listingIdNote": "offers.md 里有，本会话无法读文件",
+      "pointsPerDiv": 20134,
+      "discrepancy": true,
+      "altValue": 4,
+      "altSource": "本机计算",
+      "altNote": "冰抗两个数都显示、不合并：29%（poe.ninja）/ 4%（本机计算）；4 不写进 current（issue #39 拍板）",
+      "trade2": {
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Runes%20of%20Aldur/H4sIAAAAAAAAClVOQQrDMAz7i85l7LBTvjJK8BK3GLK4xO6glPx9dL10ukhCIGmHOflqCDt0cdGKAK1FKqMPv9AQnjt8WxgBVDMGTFKc2xlIRsBivGa9nRRdnUpMWnJsbGJONTEGfKisfCy9pSI87n1AFqNX4YwwUTHuYx8v9edsvPiLTOQ8a9v-rlNKbKZtuzWpM_qBL4jnFDzkAAAA",
+        "scope": "per-gap",
+        "filterNote": "pseudo_total_cold_resistance ≥40 + category accessory.ring、status online、价格升序；API 实测命中 302 条",
+        "apiTotal": 302
+      }
+    },
+    {
+      "id": "amulet_chaos",
+      "slot": "项链",
+      "stat": "res_chaos",
+      "label": "混沌抗性",
+      "current": -3,
+      "currentSource": "线上原版页内诊断文案「混沌抗性为负（-3%）」（issue #40 实测）",
+      "target": 72,
+      "targetDerived": true,
+      "targetNote": "= −3 + 75（缺口 75 来自 issue #14）；目标值非实测，仅自洽推算",
+      "gap": 75,
+      "gapSource": "issue #14 回帖：项链 res_chaos 差 75",
+      "coveragePoints": 25,
+      "coveragePercent": 33,
+      "recommend": "Foe Torc",
+      "recommendNote": "同槽另有 Rift Collar 2 ex、Damnation Pendant 10 ex（覆盖点数未采集）",
+      "priceExalted": 2,
+      "priceDiv": 0.003874,
+      "priceDivDisplay": 0.0039,
+      "priceCapturedAt": "2026-12-06T12:32:00Z",
+      "priceSource": "trade2 官方 API（Runes of Aldur）",
+      "listingId": null,
+      "listingIdNote": "offers.md 里有，本会话无法读文件",
+      "pointsPerDiv": 6453,
+      "trade2": {
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Runes%20of%20Aldur/H4sIAAAAAAAAClVOMQrDMBD7i2aTodDFXynBXO1La3B8wXcphOC_lzRLqkUSAkk71MhWhd8hi2Wp8JBacmV09wsV_rHDtoXhQTXBYcrFuJ1BTvBYlNckw0nBxKiE-CbR0FizGtXIcPhQWfmYmnOFv927Q8pKz8IJfqKi3Mc-XvrP3XDxFxnJ-CVt-_tOMbKqtG2geS1s6Ae-IRH7DecAAAA",
+        "scope": "per-gap",
+        "filterNote": "pseudo_total_chaos_resistance ≥30 实测 **0 条**，放宽到 ≥25 得 19 条（深链用 ≥25 这条）+ category accessory.amulet、status online、价格升序",
+        "apiTotal": 19
+      }
+    }
+  ],
+  "unverified": [
+    {
+      "id": "ring1_fire_current",
+      "slot": "戒指1",
+      "stat": "res_fire.current",
+      "reason": "未采集：见 items[ring1_fire].currentNote（缺口 95 有据，当前值无据）"
+    },
+    {
+      "id": "listing_ids",
+      "slot": "全部",
+      "stat": "listingId",
+      "reason": "未采集：offers.md 正文未直读（本会话无文件读取能力）"
+    }
+  ],
+  "render": {
+    "showPriceTimestamp": true,
+    "nullDisplay": "未采集",
+    "forbiddenPhrases": [
+      "实时",
+      "realtime",
+      "live"
+    ],
+    "discrepancyRule": "两个数都显示，用小三角说明，不合并",
+    "creditLine": "数据：poe.ninja + 官方 trade2 · 报价时间见每条"
+  },
+  "handoff": {
+    "for": "builder t4",
+    "read": [
+      "schema",
+      "items",
+      "ranking",
+      "unverified",
+      "render"
+    ],
+    "must": "任何 null 一律渲染「未采集」，不许推算；价格旁必须带 priceCapturedAt；武器 dps 不在 items 里是因为它整条 unverified"
+  }
+}

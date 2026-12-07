@@ -23,6 +23,8 @@ importers:
 
   apps/cors-proxy: {}
 
+  apps/feedback-quota-do: {}
+
   apps/web:
     dependencies:
       '@webpob/calc':

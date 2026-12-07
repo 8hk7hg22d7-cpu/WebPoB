@@ -180,7 +180,8 @@ function loadInitialBuild(): { build: Build; locale: Locale } {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as { build?: Build; locale?: Locale };
-      if (parsed.build && (parsed.build.game === 'poe1' || parsed.build.game === 'poe2')) {
+      // 本站只服务 PoE 2（issue #50）：历史 localStorage 里的 PoE 1 build 不再恢复。
+      if (parsed.build && parsed.build.game === 'poe2') {
         const storedLocale: Locale =
           parsed.locale === 'en' ? 'en' : parsed.locale === 'zh-TW' ? 'zh-TW' : 'zh-CN';
         const locale: Locale = urlLocale ?? storedLocale;
@@ -193,7 +194,7 @@ function loadInitialBuild(): { build: Build; locale: Locale } {
   }
   const locale: Locale = urlLocale ?? detectDefaultLocale();
   syncDocumentLang(locale);
-  return { build: getSampleBuild('poe1'), locale };
+  return { build: getSampleBuild('poe2'), locale };
 }
 
 function persistState(build: Build, locale: Locale): void {
@@ -550,6 +551,8 @@ export const useWebPobStore = create<WebPobState>((set, get) => {
     setCorsProxyUrl: (corsProxyUrl) => set({ corsProxyUrl }),
 
     switchGame: (game) => {
+      // 本站只服务 PoE 2（issue #50）：任何切到 PoE 1 的入口都直接拒绝。
+      if (game === 'poe1') return;
       if (get().build.game === game) return;
       const sample = getSampleBuild(game);
       set({ treePaintMode: 'shared' });
@@ -558,13 +561,13 @@ export const useWebPobStore = create<WebPobState>((set, get) => {
     },
 
     loadSampleBuild: (game) => {
-      const targetGame = game ?? get().build.game;
+      const targetGame = game === 'poe1' ? 'poe2' : (game ?? get().build.game);
       set({ treePaintMode: 'shared' });
       void commitBuild(getSampleBuild(targetGame), { clearHistory: true });
     },
 
     createNewBuild: (game) => {
-      const targetGame = game ?? get().build.game;
+      const targetGame = game === 'poe1' ? 'poe2' : (game ?? get().build.game);
       set({ treePaintMode: 'shared' });
       void commitBuild(createEmptyBuild(targetGame), { clearHistory: true });
     },

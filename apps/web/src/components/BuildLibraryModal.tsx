@@ -86,7 +86,7 @@ export function BuildLibraryModal({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `webpob-library-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `liufangpob2-library-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     setStatusMsg(
@@ -170,7 +170,7 @@ export function BuildLibraryModal({
         {/* Filter Tabs & Backup Actions */}
         <div className="px-4 pt-2.5 pb-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-1.5">
-            {(['all', 'poe1', 'poe2'] as const).map((tab) => (
+            {(['all', 'poe2'] as const).map((tab) => (
               <button
                 key={tab}
                 type="button"
@@ -181,7 +181,7 @@ export function BuildLibraryModal({
                     : 'text-zinc-400 hover:text-zinc-200 border border-transparent'
                 }`}
               >
-                {tab === 'all' ? (uiText(locale, '全部', 'All')) : tab === 'poe1' ? 'PoE 1' : 'PoE 2'}
+                {tab === 'all' ? (uiText(locale, '全部', 'All')) : 'PoE 2'}
               </button>
             ))}
           </div>
