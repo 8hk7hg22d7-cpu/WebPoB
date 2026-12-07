@@ -1,0 +1,2724 @@
+{
+  "schema": "poe2bd/compare@1",
+  "generatedAt": "2026-12-07T08:07:48.873Z",
+  "meta": {
+    "leagues": {
+      "self": "Runes of Aldur",
+      "ref": null
+    },
+    "crossLeague": false,
+    "levels": {
+      "self": 29,
+      "ref": 80
+    },
+    "classes": {
+      "self": "Monk",
+      "ref": "Monk"
+    },
+    "mainSkills": {
+      "self": "Twister",
+      "ref": "Twister"
+    },
+    "treeVersion": "PassiveTree-0.5",
+    "pointsUsed": {
+      "self": 27,
+      "ref": 125
+    },
+    "crossCheck": {
+      "tree": {
+        "passiveSelection": {
+          "self": 27,
+          "ref": 125
+        },
+        "pob2Allocated": {
+          "self": 44,
+          "ref": 125
+        },
+        "overlap": {
+          "passiveSelection": 21,
+          "pob2": 32
+        },
+        "passiveOnlySelf": [],
+        "passiveOnlyRef": [],
+        "pob2OnlyRef": [],
+        "note": "diff.tree 以 poe.ninja passiveSelection 为准；PoB2 allocatedNodes 只作交叉验证（两源对职业起点/油膏/武器组节点的归属口径不同，但算出的 self∩ref 重合数一致）"
+      }
+    },
+    "sources": {
+      "tree": "poe.ninja 角色页 passiveSelection（按 tree-0_5.json 的 node id 做集合运算）",
+      "stats": "poe.ninja 角色页 defensiveStats",
+      "dps": "pob2 0.1.6 summary --target main|compare（CombinedDPS，两边各跑一遍，差值=减法）",
+      "skills": "poe.ninja 角色页 skills（socket group 顺序原样保留）"
+    }
+  },
+  "self": {
+    "meta": {
+      "source": "poe.ninja/poe2/profile",
+      "account": "Tom052#5572",
+      "character": "嘎嘎嘎彻底嘎啦",
+      "league": "Runes of Aldur",
+      "leagueSlug": null,
+      "class": "Monk",
+      "level": 29,
+      "updatedUtc": "2026-12-06T11:19:18.927887Z",
+      "passiveTree": "PassiveTree-0.5",
+      "fetchedAt": "2026-12-07T07:21:55.245Z",
+      "missing": [
+        "dps"
+      ],
+      "rawStats": {
+        "life": 478,
+        "energyShield": 50,
+        "ward": 0,
+        "mana": 265,
+        "spirit": 130,
+        "movementSpeed": 96,
+        "lifeRegen": 6,
+        "evasionRating": 207,
+        "evadeChance": 2,
+        "evadeChanceMax": 95,
+        "enemyAccuracy": 2114,
+        "baseEvadeChance": 0,
+        "armour": 249,
+        "damageReductions": {
+          "physical": {
+            "value": 2,
+            "max": 90,
+            "effectiveAppliedArmour": 249,
+            "base": 0,
+            "takenDamage": 979
+          },
+          "fire": null,
+          "cold": null,
+          "lightning": null,
+          "chaos": null
+        },
+        "deflectChance": 0,
+        "deflectChanceMax": 95,
+        "deflectionRating": 0,
+        "deflectEffect": 40,
+        "strength": 39,
+        "dexterity": 82,
+        "intelligence": 31,
+        "enduranceCharges": 3,
+        "frenzyCharges": 3,
+        "powerCharges": 3,
+        "effectiveHealthPool": 524,
+        "physicalMaximumHitTaken": 551,
+        "fireMaximumHitTaken": 440,
+        "coldMaximumHitTaken": 714,
+        "lightningMaximumHitTaken": 574,
+        "chaosMaximumHitTaken": 503,
+        "fireResistance": -20,
+        "fireResistanceOverCap": 0,
+        "fireResistanceMax": 75,
+        "coldResistance": 29,
+        "coldResistanceOverCap": 0,
+        "coldResistanceMax": 75,
+        "lightningResistance": 11,
+        "lightningResistanceOverCap": 0,
+        "lightningResistanceMax": 75,
+        "chaosResistance": 0,
+        "chaosResistanceOverCap": 0,
+        "chaosResistanceMax": 75,
+        "blockChance": 0,
+        "itemRarity": 0,
+        "physicalTakenAs": {
+          "physical": 100,
+          "lightning": 0,
+          "fire": 0,
+          "cold": 0,
+          "chaos": 0
+        },
+        "damageTypes": {
+          "physical": null,
+          "fire": {
+            "takenAs": null,
+            "takenAsFromHits": null,
+            "attackMult": 1,
+            "spellMult": 1,
+            "dotMult": 1.2,
+            "flat": null,
+            "esBypass": null,
+            "momShare": 0
+          },
+          "cold": {
+            "takenAs": null,
+            "takenAsFromHits": null,
+            "attackMult": 1,
+            "spellMult": 1,
+            "dotMult": 0.71,
+            "flat": null,
+            "esBypass": null,
+            "momShare": 0
+          },
+          "lightning": {
+            "takenAs": null,
+            "takenAsFromHits": null,
+            "attackMult": 1,
+            "spellMult": 1,
+            "dotMult": 0.89,
+            "flat": null,
+            "esBypass": null,
+            "momShare": 0
+          },
+          "chaos": null
+        },
+        "recovery": {
+          "regen": {
+            "life": 6,
+            "energyShield": 0,
+            "mana": 12
+          },
+          "overleech": false,
+          "recharge": {
+            "energyShield": 6,
+            "life": 0,
+            "delay": 4,
+            "wardDelay": 2
+          },
+          "recoup": null,
+          "onIncomingHit": null,
+          "maxLifeLeechRate": 95,
+          "maxEnergyShieldLeechRate": 5
+        },
+        "lifeLossPrevention": null,
+        "companionRedirect": null,
+        "lowestMaximumHitTaken": 440
+      },
+      "contractMap": {
+        "life": "defensiveStats.life",
+        "es": "defensiveStats.energyShield",
+        "res_fire": "defensiveStats.fireResistance",
+        "res_cold": "defensiveStats.coldResistance",
+        "res_lightning": "defensiveStats.lightningResistance",
+        "res_chaos": "defensiveStats.chaosResistance",
+        "ehp": "defensiveStats.effectiveHealthPool",
+        "dps": "（页面不提供 → null + missing）",
+        "item_slot": "items[].inventoryId",
+        "item_name": "items[].name",
+        "item_base": "items[].baseType",
+        "item_mods": "items[].implicitMods + explicitMods + craftedMods",
+        "mainSkill": "skills[mainSocketGroup].allGems[].name"
+      }
+    },
+    "build": {
+      "class": "Monk",
+      "level": 29,
+      "mainSkill": "Twister"
+    },
+    "stats": {
+      "life": 478,
+      "es": 50,
+      "res_fire": -20,
+      "res_cold": 29,
+      "res_lightning": 11,
+      "res_chaos": 0,
+      "dps": null,
+      "mana": 265,
+      "spirit": 130,
+      "armour": 249,
+      "evasion": 207,
+      "effectiveHealthPool": 524,
+      "maxHit": {
+        "physical": 551,
+        "fire": 440,
+        "cold": 714,
+        "lightning": 574,
+        "chaos": 503
+      },
+      "strength": 39,
+      "dexterity": 82,
+      "intelligence": 31
+    },
+    "items": [
+      {
+        "slot": "胸甲",
+        "inventoryId": "BodyArmour",
+        "name": "Foe Pelt",
+        "baseType": "Vagabond Armour",
+        "rarity": "Rare",
+        "ilvl": 27,
+        "corrupted": false,
+        "mods": [
+          "+12 to Armour",
+          "+6 to Evasion Rating",
+          "+14 to Dexterity",
+          "+19% to Fire Resistance",
+          "+15% to Lightning Resistance"
+        ],
+        "source": "poe.ninja 角色页（zh-tw 原文）"
+      },
+      {
+        "slot": "手套",
+        "inventoryId": "Gloves",
+        "name": "Wrath Grip",
+        "baseType": "Stitched Gloves",
+        "rarity": "Rare",
+        "ilvl": 23,
+        "corrupted": false,
+        "mods": [
+          "Adds 4 to 5 Cold damage to Attacks",
+          "+26 to maximum Mana",
+          "Gain 3 Life per Enemy Hit with Attacks"
+        ],
+        "source": "poe.ninja 角色页（zh-tw 原文）"
+      },
+      {
+        "slot": "项链",
+        "inventoryId": "Amulet",
+        "name": "Tempest Braid",
+        "baseType": "Jade Amulet",
+        "rarity": "Rare",
+        "ilvl": 8,
+        "corrupted": false,
+        "mods": [
+          "+15 to Dexterity",
+          "+16 to maximum Life",
+          "+17 to maximum Mana",
+          "+2 to all Attributes",
+          "+5 to Dexterity"
+        ],
+        "source": "poe.ninja 角色页（zh-tw 原文）"
+      },
+      {
+        "slot": "武器",
+        "inventoryId": "Weapon",
+        "name": "Foe Edge",
+        "baseType": "Winged Spear",
+        "rarity": "Rare",
+        "ilvl": 21,
+        "corrupted": false,
+        "mods": [
+          "66% increased Physical Damage",
+          "Adds 1 to 30 Lightning Damage",
+          "20% increased Elemental Damage with Attacks",
+          "Leeches 5.46% of Physical Damage as Mana",
+          "Gain 5 Mana per enemy killed",
+          "Causes 40% increased Stun Buildup"
+        ],
+        "source": "poe.ninja 角色页（zh-tw 原文）"
+      },
+      {
+        "slot": "鞋子",
+        "inventoryId": "Boots",
+        "name": "Behemoth Road",
+        "baseType": "Rawhide Boots",
+        "rarity": "Rare",
+        "ilvl": 17,
+        "corrupted": false,
+        "mods": [
+          "+60 to Evasion Rating",
+          "+7% to Fire Resistance",
+          "+13% to Cold Resistance",
+          "5.7 Life Regeneration per second"
+        ],
+        "source": "poe.ninja 角色页（zh-tw 原文）"
+      },
+      {
+        "slot": "戒指2",
+        "inventoryId": "Ring2",
+        "name": "",
+        "baseType": "Topaz Ring",
+        "rarity": "Magic",
+        "ilvl": 33,
+        "corrupted": false,
+        "mods": [
+          "+30% to Lightning Resistance",
+          "11% increased Cold Damage",
+          "+6% to all Elemental Resistances"
+        ],
+        "source": "poe.ninja 角色页（zh-tw 原文）"
+      },
+      {
+        "slot": "腰带",
+        "inventoryId": "Belt",
+        "name": "",
+        "baseType": "Linen Belt",
+        "rarity": "Magic",
+        "ilvl": 5,
+        "corrupted": false,
+        "mods": [
+          "26% increased Mana Recovery from Flasks",
+          "Has 1 Charm Slot",
+          "+8% to Cold Resistance",
+          "2 to 3 Physical Thorns damage"
+        ],
+        "source": "poe.ninja 角色页（zh-tw 原文）"
+      },
+      {
+        "slot": "戒指1",
+        "inventoryId": "Ring",
+        "name": "",
+        "baseType": "Sapphire Ring",
+        "rarity": "Magic",
+        "ilvl": 13,
+        "corrupted": false,
+        "mods": [
+          "+27% to Cold Resistance",
+          "Adds 1 to 3 Fire damage to Attacks",
+          "+8% to Fire Resistance"
+        ],
+        "source": "poe.ninja 角色页（zh-tw 原文）"
+      },
+      {
+        "slot": "头盔",
+        "inventoryId": "Helm",
+        "name": "Corpse Crest",
+        "baseType": "Wrapped Greathelm",
+        "rarity": "Rare",
+        "ilvl": 18,
+        "corrupted": false,
+        "mods": [
+          "56% increased Armour",
+          "+21 to Accuracy Rating",
+          "+14 to maximum Mana",
+          "14% increased Critical Hit Chance",
+          "+10% to Lightning Resistance",
+          "10% increased Light Radius"
+        ],
+        "source": "poe.ninja 角色页（zh-tw 原文）"
+      },
+      {
+        "slot": "其他:副手",
+        "inventoryId": "Offhand",
+        "name": "",
+        "baseType": "Stoic Sceptre",
+        "rarity": "Magic",
+        "ilvl": 12,
+        "corrupted": false,
+        "mods": [
+          "+8 to Intelligence"
+        ],
+        "source": "poe.ninja 角色页（zh-tw 原文）"
+      }
+    ],
+    "flasks": [
+      {
+        "name": "",
+        "baseType": "Giant Mana Flask",
+        "mods": [
+          "50% increased Amount Recovered",
+          "35% increased Charges gained"
+        ]
+      },
+      {
+        "name": "",
+        "baseType": "Antidote Charm",
+        "mods": [
+          "Used when you become Poisoned",
+          "Recover 17 Mana when Used"
+        ]
+      },
+      {
+        "name": "",
+        "baseType": "Sapphire Charm",
+        "mods": [
+          "Used when you take Cold damage from a Hit",
+          "16% increased Duration",
+          "23% increased Charges"
+        ]
+      },
+      {
+        "name": "",
+        "baseType": "Giant Life Flask",
+        "mods": [
+          "Grants 56% of Life Recovery to Minions",
+          "27% increased Charges gained"
+        ]
+      }
+    ],
+    "jewels": [
+      {
+        "name": "",
+        "baseType": "Ruby",
+        "mods": [
+          "9% increased Life Regeneration rate",
+          "+2 to Maximum Rage"
+        ]
+      }
+    ],
+    "skills": [
+      [
+        {
+          "name": "Twister",
+          "level": null,
+          "quality": null,
+          "supports": []
+        },
+        {
+          "name": "Elemental Armament II",
+          "level": null,
+          "quality": null,
+          "supports": []
+        },
+        {
+          "name": "Frost Nexus",
+          "level": null,
+          "quality": null,
+          "supports": []
+        },
+        {
+          "name": "Retreat I",
+          "level": null,
+          "quality": null,
+          "supports": []
+        }
+      ],
+      [
+        {
+          "name": "Ice-Tipped Arrows",
+          "level": null,
+          "quality": null,
+          "supports": []
+        },
+        {
+          "name": "Elemental Armament II",
+          "level": null,
+          "quality": null,
+          "supports": []
+        },
+        {
+          "name": "Concentrated Area",
+          "level": null,
+          "quality": null,
+          "supports": []
+        },
+        {
+          "name": "Retreat I",
+          "level": null,
+          "quality": null,
+          "supports": []
+        }
+      ],
+      [
+        {
+          "name": "Herald of Ice",
+          "level": null,
+          "quality": null,
+          "supports": []
+        },
+        {
+          "name": "Magnified Area I",
+          "level": null,
+          "quality": null,
+          "supports": []
+        },
+        {
+          "name": "Elemental Armament II",
+          "level": null,
+          "quality": null,
+          "supports": []
+        }
+      ],
+      [
+        {
+          "name": "Whirling Slash",
+          "level": null,
+          "quality": null,
+          "supports": []
+        },
+        {
+          "name": "Rage I",
+          "level": null,
+          "quality": null,
+          "supports": []
+        },
+        {
+          "name": "Rapid Attacks I",
+          "level": null,
+          "quality": null,
+          "supports": []
+        }
+      ],
+      [
+        {
+          "name": "War Banner",
+          "level": null,
+          "quality": null,
+          "supports": []
+        },
+        {
+          "name": "Magnified Area I",
+          "level": null,
+          "quality": null,
+          "supports": []
+        }
+      ],
+      [
+        {
+          "name": "Fangs of Frost",
+          "level": null,
+          "quality": null,
+          "supports": []
+        },
+        {
+          "name": "Ice Bite I",
+          "level": null,
+          "quality": null,
+          "supports": []
+        }
+      ],
+      [
+        {
+          "name": "Pounce",
+          "level": null,
+          "quality": null,
+          "supports": []
+        },
+        {
+          "name": "Elemental Armament I",
+          "level": null,
+          "quality": null,
+          "supports": []
+        }
+      ],
+      [
+        {
+          "name": "Barrage",
+          "level": null,
+          "quality": null,
+          "supports": []
+        },
+        {
+          "name": "Rapid Casting I",
+          "level": null,
+          "quality": null,
+          "supports": []
+        }
+      ],
+      [
+        {
+          "name": "Spear Throw",
+          "level": null,
+          "quality": null,
+          "supports": []
+        }
+      ],
+      [
+        {
+          "name": "Discipline",
+          "level": null,
+          "quality": null,
+          "supports": []
+        }
+      ]
+    ],
+    "passives": {
+      "count": 27,
+      "keystones": [],
+      "nodes": [
+        7576,
+        10364,
+        11604,
+        14725,
+        17088,
+        21746,
+        24647,
+        27910,
+        28050,
+        29517,
+        32545,
+        32701,
+        33866,
+        34233,
+        36931,
+        38676,
+        42750,
+        42857,
+        43691,
+        49220,
+        53938,
+        56045,
+        60505,
+        61196,
+        61834,
+        63888,
+        65009
+      ]
+    },
+    "pathOfBuildingExport": "eNrtPdty2ziyz6OvYLlqz0sUmwAIXnyc3ZLvTuzEYznJzL5MgSRocUyRCknZUbb2308DIClSJiXKycxmziYPigR0N4C-obsB0gf_-DyNtAeeZmESv9pBu_qOxmMv8cP47tXO-9vTl_bOP_4-OLhm-eRdcDgPI9GD_z746UD-0Fjm8dg_iliWvWVT_mrnbRLzHc2bsJR5OU8v-QOPRvM8uUp86A1YlInuJfxVEt_vaJEAe7WDnR1tysJ4nHj3PD9Lk_ns1Q605Sy94_mHcpr6b2hHewj5oyJ6e3NysgNT-ungOmILno5zlmsZfLzaGcHS2B0_ZlP4BBwWzQHBobsGJSayLUx39tZiHs7TLH8G-njGuV9h4F0dELpgr1N-EgTcy8MHfpSG-dGExd5yOLprdWG2QlPg4hr4q3mUh7Mo5Olyel3w50_IO51zuU1yFh1fjytQ5Fi7jk0s23SwZa9HS_IKTe-C_Bjmk8MI2Lr9IBd3cZjzOp6-q-s6cnRkYMO0dR1TY924TwkUAzuWpVs6NtchXydhlsTPZ80z5300jyIw1gZ2F-wNz3j6wPKwOc9O-KNk6oZxqyg2cWSUcvYuUAp_w_xwnl3xPOVZbYmdVnXFYnaUZHltzHWg1zwF75Q3MPQNCGPuJeDQ6ijE2dWRbfQYqR2_c8jLMOD9IbdaTYGw7Wyet46TcV-4rQk_b0I34K77QY6TedQTMk9rGtFtSJ_qgN0bxDH_XEHZeA25OqDR7eHimr6iNeQagHr37B4S4Qw2s-U2Dd15znsACm92cn693Kmwsesgi2LdtM1uQ76eLLLQY9EV-xxO51PYkm7ZPV_OjFLUrdF3kzwGH9iJa3Va9WmY8i40w1jjGCO_C81C3b56wpKsc5Y66fY9YXzOYn_keXMIuBZLx4j1btVj6X3Ms6zvtgBuvjeGcCJLPnXvbRAfefsC-CL2-lF9H6fFbPrQFxg34DFEFOdGvC_KcpDC8SwZquvrx7rjcTHgUgrmLl6HdMm5NzkDEd6wmgUhiBZBVSxE8botZ-ljTLqWywK4F5cFYAuX19BvYmzBMoHYzjJY_dplt_PM2KUOwhgRAxnEWcOPECLg5VjdDlBBtnDD6o2yyg5Kdm3DRJTIz05XcBLz9G4xnoQ88msuoA94ycwjNuuBKZWjjt5LSZrjtUmwF2q7GNdu6P2gtp3TA8vq-xzWrfX8UvD9WPXAfL6SP3XrNofUZiuM6zT5XSSN0XZosIwo2h7jmaMd8yASaIkQNOzEm7lWYKwMoHenE9NkXgu4DGet_BR4L_GVgYfK_m-4P_caIVHnmqtk_jBKvPu-C6mwJLu3Qh3lOfPujxP_jvdFkYNshdGc33g-m4GjE7bQl4CIqCCgCGvB9kvcA_odWHLdo62NvVYGWFMKqYB706_CyZVBEOqJ0X8lIhxcGaUPcO8BKmFegZ-cwi4l61VXiV_Lwp3OFL6B9HECPuF9Bosc34dRVCOAbXtNySvjoDWtBYDumHweRb3KExJwpXDSOZXkEZg2ERXGbDtoiNeXqVTnVFIef1n0pt8A7zXASexD6A-87D3GKkbbMIfzIMjU19twCntTlh2znGl-kRh-YGnI4hyB9u-sNmLZmHGWepNL0MpXO_VfpyyKXHBX0CroH-zJQrL4dsQiL5NDXsSzea7FskA8DTPvNxemI4q9QChPZW365PT05Oj24sNJMeE6SiYU8bd4PnVFkVP9L-rICnKs9iPNS6KIzTLuV2XpEL5KJR5zsQXBYHM3U9Cvdj6E_FF2HvOchVHWixrkcmXxuE5L0ln29aH0EfiXhkK8dUIn05lQSO4L8fabkqy1PpmMmokImoS4-3FKlbjrpNRGdMSyXIZ1fagcyYC8TkS09FvKxXTGohXWFm29RX27mHHFvKdMyaEvg6ghDEKvP4NrRfMGb8oUvQ8NWedu4qumPsiq3tzELtp6cVXWule4qtp66Rf32KKJrZr6IFdpQZNA1ZzEwN1elE4iPgojsUutSPZtEktlBy9SAfQheAV-SG2bKwTf5ROelj19KIGVqKJZ9sR6yvZevJKllgabREuvtcj6QR1VtvSz-vCJxRZtvcTSyG4brqze04dUGR_Viai2nmIoMoeGCFRbr5WUmWNjEUVjL0ORLnf0kIT-U2-x2vnVBGVC8Q3mJVKGb0CmSgt70TqNWHa_Yi1FWyd6ns7XYL-HTDbMF19HRNjb11EQZvd1FEQMN-2FffMkDLlZG3wsMavIcnXgO549G7-KQp9NQcXKz0aXoXxv1w8aKxKWNt9fdX0drXE-j4-BJeutYrmoDbPq4Tv601Ib5VYLVfZfnGQ8dW2q4-sJwTZ-3jde7KRUpcPnnEXiwD6Jvo7g6lFODxF00hLFzPmMxX5J7d02UXo395I8A6Iy-zoWRdPsq2YJ2_d0UaNzsFemcwdHSRyEdxpTF1zkjzHPRZIox6ta5ACqscznXJAEZ3E5A5XeHYeZONM5Ob8WIeG7uLa1rcVzWQwxBqTDcV5G0s28UQF8YJGMC8q8saygr6UtzqZDwYlDzkWMCkIDg4kW26CKxOc5eJL1Mj0QBdZtEY8mkOms8qMH3jH78gwslUi0cn9aXUx6y1nqLgS8THhLQaA-WDcs5e_S93H4ac77UQDALB95uYZB8hFfaEmggdPTbsOcxdkV96FVBXpF6YHof9PC2Es5A-PQ5AasFTuMJjSS-4OfXqCiYxwleQeXCitdmQUZfWH32mFyB6xid_78fjvs17BwFof_w2ZJ9r-ZdsW8SRizNJxPDyPIzX9nj1vRM04WXDDkHJZ1n6RsHEagn9o58KQ3nQuwtzSa-1zDb4AnoXaUJpkoGF4lUc5jbTwBvvJnkCNv0pCl2gdQYHBKl4tc3Dos6YCde3ySRD5PC2yp6WNRoWhTiafwYy9Jvck2CBNwRFvALy0_SdP5TJyPHKULIHDXUFp9LQXwnYfAzlPoOkwT6ZdLTGx0Y_p8msSnSTp9Mt81w3FhwmXeVCLYukk2oMgSdVkIK_GIbfZBK9O8Em3T9ERhf3UopzzCXot1Xecd6YGwOjW6cW61-5oVUg-cJ6zrM5A4u_rImby4sSpkvIlAcegFIcANi-tDWxsxgSXNFW4crEqlKx1E1ia2iPOh7cUssLYSc_3QqreY5aXnmoHgTfDlMdH2C6pQt1rVk5Os3ktrHopuM9OiXLzUozVDLTf1o3kKWV7eLBstXVUvGschhPeCymg6TYRA_V7euYXAGXwwnz-HhsjuIDKo4rvtsGX1f_E-ez6BUORx8pzAuz9K5nE-5lFQI7JGfFl4F0bvApkvP9mciqRhr4riVewvf4mvF9NZkuYa_yz-u2Zpvij3dJklXOR8mhWpgfheJAZaNkkeRcm9ZD1knWVYOc-4ugsKzm2WxBJDUVQHQUClnklAQBjmi33tanR2cTQYxXfpQruZuzLMk5dFuEq5Bypm1C6O97WAUmxahkl8j-mWFzDX8H2LmNxBNjI4c7jlBEz33cAMAs9ybMexuONh7GDqBoQN5CSkG9jXMB7Ibzf8076mD4AhUehByip-OPVIUpSTGlPS4D8-eIG1PNGKjFITNRspp6vEl665WCvAwo_a7ekVCPwU4mBPTLPJNNxk2s3o5mRwmnDtmkf54AO7Yy4wXlMhwED9t685dFC48H3NsuqMNAwPWTrzLMQo5tjj3LNsors6cbllWpZv2joltkOIaTs2CSxbtwwXI88MGLEpajLSGvw8Z5GcmF7jKXKaTH2BJMeKSb4wxY9ifpq6hQIghmg95p8hlgSC0ACigBZh2pryimITg3Yq2yuPWe_8NmJYgSAbIYyNELSfsEmbhRwl0xnYo3YmjnI1UaDUZN2xTIvAtIGF82Se1QWNOfUtj1CT6gYDewgQs3wamMzXPWJZDnE9TkEZOHMt3QJg7iNHB9txDYR9fcVizHZBY9IUNG0kYqOpcGtacfcLkjBCV_M0kaHdFRnaH2ZCRosJfQRLnmhnaTgbjPMw9yYwobMI5pkN1Namqb0NlNmus5U63LExcTyGXcpJwJzA5YZOcGDqzKA2sbAVOK7nBsi2KQbGUupRcE7IJIbvuk22kjpb1TNWwMfx4GYec5gofAohi4NK2DiUU6xZmVlnvjH4FzhlCGXzf_8rBcR_H4Jf4DD_F0QX9jIt3JXwaT1Bhaqtgop0WiPKM85gQ5I1BEhGc-0RNjRNnTdnrVhI6e4arJHvZ5r0A1QT4bzmy6BG-o4C5AU2n0yx55z6GOUKhLkRwuqngrRFBW_5dAbZs3aYstAfvIYwBixmHvG8rm-25YMTZsT0bd8zkUsDNwgC6loeZ6ZFiA5oYNWB44nnj4hne5ThQOeebximQfWGvtk17bHryoOEW131v-YTtXmBrCfMV5shiyJteVo6eLFC7K_ul82OTfjEh73_I2xC4D0gnGZpXXTcCyyqB5xbHjV8pGPf9wh3fINZpmkS4hp24FGf-Z5NQYy2AVuxYVPq6xRcCrGargKtdRXjPEmn0mF0OgiyapTS2pAQFNZr26lKJLpcRLPUdsVE9VBUfsBNyWKLtkjmABDAqPngDHibZ5q8urGvGKTdTtLkcWCadTJlDlOOvZwZaZkZbkzhJJI33yrkps3Lewqwx9BdA0aESa4MpbGs5kPo0kPJDEm7l5XYwRGDEBc8U2NgkT9oslg_n_1pyvkt_NMKhL0RwulnJFZb8HKchl--iKcetRFEKX6Sc1WGrRsKsygYiRHYge7CFmoTbBDsU2JSK9B1H-ueQQhEJ55jB4ERBIwazCWuTh3iu4axEqrQjlDFaDo8kbppjxMeS411IUaZQlAtL-WAxIuYRQOHJ1VCAgqUjrXbLQ7ikE_4NAFlvEkYUGSPkxAM5TBJ8qwWndNG0GYiAgkMRQQCcGS7LiNu4BPPxA53A4fzADyE6ZgOcpDvub7uWCjQSWBYNEB-YDQ4gbqi85Wg7YWptwXkVkf4TWS73J5r7XTXakmXhCVlMjX8jraANvk5bbp7GApOaLfJjH3RbsTXIuK-TsOsocG6RT3boj6m1PQpsxF1At80mOEFtqeDaBAzGWEOsiDKDgIiHLzje9jlIE3kNndpQupqq6_s08IBd6U_CDXiayGiwme-MP9WbtNLh7nEzP408bQxH-lt3L-dJGm8gIXGYHqHkO2W3B9zFg2WZznKmpeycH0jACcSeDxwse34PrYsFyEKgZRpImx4vmUbumnZAeS_kNdSEBizA-QZJkTsDDdkQbsqBXiAzeZOCF6ifMpFC9JkqpK0bHDOxF62nO_ghd1qQTKOIssNSq4_K0Lg79x8UGtp55yzXGyUbDabSDdSM6GPEx7NxL7QSK4s5JiEs8CCrNV0qW1ySEWRYbg-Rrrv2whyU9vzdWzaOmbg9gKig4dkmCKbOSvur25GCK-YEbZahVCLPJTra8lA7FbH-B81oLYi0VGSzjLYbVPIMUS6O5uJFBfUFdgfTatSEaJGw3rAhbm2iwg3IcuFrcWjJuLYMgNi64xz3TBs3UA-Ry5sSrrPLdt2MA_A9-lBIAo_dRHYHTuQuVI2aJhSWSbCUg7lLd2VQlEjB0FGw-8VRy0yA1SHO4C1zm3qzaIfgGjqOYi_VOKyOTZs1Z3WmtNF_ABqE94xyCvKk-vKjpUvKw0ZgpqGDdvch5DEQ4bJOePMsZhrmBbingHK40GCgyHGsahJDGraxCKUUwy5EQR3JtMdr6lAqF2B6LpYLmf3vFE-kN6YCXUYoIamlZe7Bpi0FKb-SH9ptDEdkrjQ08Yen-Upr2KN-SyMBupCL6xV1xvxIlgdQ45NDDBLO_DBCo2Am4YObtRywUP6rut5yIRo2eeyOBB4zOGMuRQSUt6MnMFHtjLbbDK7mdRJMM3QjsPMEwcbkIC-sIWliUsBURTe8W_nHFs5Sds4-TZ5CD1eKq4qnMrodLVwKjxAo95i6izgDII2ajo-MrFh-Ca3MPhBBlkJ6K4Du5LuIEqNAOnICxwc-JZnBxBEBNx1OnMRuqZsWrCUqhS1CKOLUEKcNIQxKGk2EHvWn1s-Xd4B0_Iwj7i8J8zmUb7p0OenAxHqaCHQuFC-SHy9dt_fXIqHj9QxlsLUquOyBoq-FkUbP7JZKx6Y1hpEvP1YeM1YuBXxHPZXnrditCMcJv5Cq990X8FqX5IqV7ci2B3DJHk7PG2FV9XI9pWjVgwZ4bXL0-lG2EYoEoG0z6kdQ6QODXh1tlndoSyxSSu22utQDwLWGnzcA19fg0_6LKBdiMrj9VkAWYO_jYhGTxi2GX4b-pf8biv6An5JX1ZOL3yAaIN9zR9hOzMR7KjQlPhcei_5s-Yfy0N1eVYuvr1Nci4flBSt5Y8DebguyqKPI_9BRJq3SRJl1Q06EZHHy7vBvgi4YlY89lLc5juQ22x5Hl88CpkXz3hKT3zGp5fqXX1xkk6rt_LU-4s9CCDCSB3kA0sgpIau5Wzk-f58Ji4FQLt4CA_6RpeX0KOassPF8fW4VJpG46k4KWu-g0xdXC7m27hHLBs1Hosbw8ubzLEnLhBexMUTxcVcI-aKlal3EI6WPCi6V1rl_WbVJYf66QBmqHnqKl_BJFCRokEMLql44pRSslRNCvyqyyJUTq3eiJuN1fTvlP5d8Zz5LGdKMfZg9D05Mfiinvktdk9ZCZeF8OpFi0hpoHglgnyQs6yU72ifSunB1OVztBd-ASEBFGHxuLB81Fd0do1VmICa03-hMLJKGstotRKAURdAvb-V_0uAFv7XsP_bWV5x_CNLD-Vl_naGQ7dW9rcyvMKvvRixhfXLYfY6WVAs-k_Vu8qxyhOzIOS-esKl3f4rIE28m1G76HICimoFLYBbeNLoL3B-KGapmKeQAWXvgtNUvnOwkAapS0NCiMSsgGmVRZ1Miwwao3ynqnnh8UP5nHmbSkKnJno3KWNBpIUFRc8froCoS_3Qd7gRnfOURf674MJb8t2s810BCO2TIK2srxFp4Xt9iB9OsYdT_O7Yc52GENhDmsTEwd3tY9LOoOXBXgmqXWzgUoVSYihOySFqzHoCVqALuB9BZRXiJFFwDSPVTLmxj5R97fFNhVwqq-xSpT_Vrb43OpYurx4DLefxl1Do_tr8LGXupck_tiOlwpMwFYey44hlk3a5lCBaAdOuzXU6bWF6Y5zvVEvV6xnaeCB6NmmjgGlZuWj-zrebK5bmIYvE9dSka_2z0C8PxDczAoAL2FaGLLt_JCerBnnI0rSuhlZdDFVnK_uL3haWl3jfqf6NUo_FfKP6iZeaCT_UR_0K2C71K7p_7AW1vPj2MczyWrnGrkug6mzlfNHbwu0S70eg_dxA-7vjmSxpvOWf51k7s2S_VgCsY5F8GQBYYXsWW-v9DrfPetQgXp3KOoLaonOjz1Jgbe5K9fzwVDVPBSpxG4rbbaM0TR6z9r0SgF4qKK0Ea5XACrH2OlZjuB--7P-NLztKYvEst3jId20pqg4nq1EbPFsNvKMctQryw8fl_-lkQMuiJK9dUtKyZJ56HBwAcGTf3C-f_xpq9QfAdp4lMPm9j8hqgD8On58hRrwiRmTsd9-6_J5k-Zc9u1aPMTxHboWcCgLfTBZP2jpE0WYbXQmPnGLBzSdsK76Wl4bUjR7x9TblvLzZI8kX798TP-p_x7O42qRaWOwt5Au3YibHLv52Z3kBTv2o9YvGKRNZ16J4JbK87ZT44n4PtXRjaFHLHDrYokOkE9MYImRCKzIsDC2WbttD5BBiDbHuIHOIkWXAp2Ea0GLqpj3EloP0IbZ1Kj9NNMQORdaQYGpQ-LR0NCTENs0hMTAhQ0Jtyx4S0yHQbhHbGUInTMGAKejwaVNraEA3gk_bgu-GaZOhYVo2HhoOxvqQwqSMIUUGzIciivGQArwNnw6BT5g-hU_DIUMTJkWHJkKOOZTXuIYmRjATk9iwLpPqurNTPKHG0sWoyXOpFeAUeO3vnBbXjQ_e31wqjZzk-Szb39t7fHzcnbF8kgT8cxjxXS-Z7s2AEAj3pVSUl4LS3gj-Hd4lozef_3lx_s-7-3eLiX354Wc6eX85GhvRTX56u_j1xI_QmX7m_vN1Hv_y9m2wOP3t4debNxN3evV6dnh8f4d_OX3jvpzh6adPZh7lqTW6uXJPFm9_f_1zfn6kp5fM8he5dRo_HF-fvbFzl95fk88w9Culm-XsD6rLu6ihEkobpNSVDBq8VpwVfCyVvSKDSzKFsigFkUpRiF0KXAmzEKMQXfN6XlYYu_q1vOHYeiVPmFQN60C8jDMNfV4SqR5LLzs0n39-W8xSqbFSXam0DYURSiL8W16Al_qSp0VDYSrSSJRhKHVX6isVsZpkY14wZzBy6Q-EFyi9gfiTBsVfZhjnqfwzDd2v3fmSJOXVP6J-_SL9hPj2a_FatoO9J38o-P8AmISgSw=="
+  },
+  "ref": {
+    "schema": "poe2bd/bd@1",
+    "meta": {
+      "account": null,
+      "character": null,
+      "league": null,
+      "class": "Monk",
+      "ascendancy": "Martial Artist",
+      "level": 80,
+      "passiveTree": "PassiveTree-0.5",
+      "treeVersion": "0_5",
+      "mainSocketGroup": 8,
+      "source": {
+        "kind": "pob2-code",
+        "issue": 52,
+        "url": "https://github.com/8hk7hg22d7-cpu/poe2-bd-optimizer/issues/52",
+        "codeLength": 9968,
+        "decodedFormat": "zlib",
+        "engine": "pob2 0.23.1 summary（0.5.5）"
+      },
+      "missing": [],
+      "rawStats": {
+        "AverageDamage": 2104.1991588212,
+        "AverageBurstDamage": 2104.1991588212,
+        "Speed": 2.1376,
+        "PreEffectiveCritChance": 25.76,
+        "CritChance": 25.76,
+        "CritMultiplier": 4.17,
+        "HitChance": 100,
+        "TotalDPS": 4632.874205553,
+        "TotalDot": 0,
+        "WithBleedDPS": 4632.874205553,
+        "IgniteDPS": 0.59349773592598,
+        "WithIgniteDPS": 4633.467703289,
+        "WithPoisonDPS": 4632.874205553,
+        "TotalDotDPS": 0.59349773592598,
+        "CullingDPS": 0,
+        "ReservationDPS": 0,
+        "CombinedDPS": 4633.467703289,
+        "AreaOfEffectRadiusMetres": 0.5,
+        "ManaCost": 33,
+        "ManaPercentCost": 0,
+        "ManaPerSecondCost": 70.5408,
+        "ManaPercentPerSecondCost": 0,
+        "LifeCost": 0,
+        "LifePercentCost": 0,
+        "LifePerSecondCost": 0,
+        "LifePercentPerSecondCost": 0,
+        "ESCost": 0,
+        "ESPerSecondCost": 0,
+        "ESPercentPerSecondCost": 0,
+        "RageCost": 0,
+        "SoulCost": 0,
+        "Str": 62,
+        "ReqStr": 42,
+        "Dex": 172,
+        "ReqDex": 82,
+        "Int": 61,
+        "ReqInt": 106,
+        "Devotion": 0,
+        "Tribute": 0,
+        "TotalEHP": 4056.5684786559,
+        "PhysicalMaximumHitTaken": 1894,
+        "LightningMaximumHitTaken": 4398,
+        "FireMaximumHitTaken": 3622,
+        "ColdMaximumHitTaken": 8795,
+        "ChaosMaximumHitTaken": 1512,
+        "MainHandAccuracy": 2185,
+        "Darkness": 0,
+        "ReservedDarkness": 0,
+        "Life": 1120,
+        "Spec:LifeInc": 0,
+        "LifeUnreserved": 1120,
+        "LifeRecoverable": 1120,
+        "LifeUnreservedPercent": 100,
+        "LifeRegenRecovery": 27,
+        "LifeLeechGainRate": 11.00864,
+        "Mana": 553,
+        "Spec:ManaInc": 0,
+        "ManaUnreserved": 553,
+        "ManaUnreservedPercent": 100,
+        "ManaRegenRecovery": 36.5,
+        "ManaLeechGainRate": 0,
+        "Spirit": 185,
+        "SpiritUnreserved": 125,
+        "SpiritUnreservedPercent": 67.567567567568,
+        "EnergyShield": 670,
+        "EnergyShieldRecoveryCap": 670,
+        "Spec:EnergyShieldInc": 63,
+        "EnergyShieldRegenRecovery": 0,
+        "EnergyShieldLeechGainRate": 0,
+        "Rage": 0,
+        "RageRegenRecovery": 0,
+        "Evasion": 3480,
+        "Spec:EvasionInc": 189,
+        "EvadeChance": 28,
+        "MeleeEvadeChance": 28,
+        "ProjectileEvadeChance": 28,
+        "SpellEvadeChance": 28,
+        "SpellProjectileEvadeChance": 28,
+        "DeflectionRating": 2540.4,
+        "DeflectChance": 19,
+        "Armour": 490,
+        "Spec:ArmourInc": 0,
+        "PhysicalDamageReduction": 5,
+        "EffectiveBlockChance": 0,
+        "EffectiveSpellBlockChance": 0,
+        "AttackDodgeChance": 0,
+        "SpellDodgeChance": 0,
+        "EffectiveSpellSuppressionChance": 0,
+        "FireResist": 52,
+        "FireResistOverCap": 0,
+        "ColdResist": 82,
+        "ColdResistOverCap": 66,
+        "LightningResist": 61,
+        "LightningResistOverCap": 0,
+        "ChaosResist": 0,
+        "ChaosResistOverCap": 0,
+        "EffectiveMovementSpeedMod": 1.455,
+        "MovementSpeedWhileUsingSkill": 0.4365,
+        "PresenceRadiusMetres": 4,
+        "FullDPS": 0,
+        "FullDotDPS": 0,
+        "PowerCharges": 3,
+        "PowerChargesMax": 3,
+        "FrenzyCharges": 3,
+        "FrenzyChargesMax": 3,
+        "EnduranceCharges": 3,
+        "EnduranceChargesMax": 3
+      }
+    },
+    "build": {
+      "class": "Monk",
+      "ascendancy": "Martial Artist",
+      "level": 80,
+      "mainSkill": "Twister",
+      "points": "99 / 123 16 / 24 16 / 24   8 / 8"
+    },
+    "stats": {
+      "life": 1120,
+      "es": 670,
+      "mana": 553,
+      "spirit": 185,
+      "armour": 490,
+      "evasion": 3480,
+      "ward": null,
+      "res_fire": 52,
+      "res_cold": 82,
+      "res_lightning": 61,
+      "res_chaos": 0,
+      "dps": 4633.467703289,
+      "ehp": 4056.5684786559,
+      "str": 62,
+      "dex": 172,
+      "int": 61,
+      "maxHit": {
+        "physical": 1894,
+        "fire": 3622,
+        "cold": 8795,
+        "lightning": 4398,
+        "chaos": 1512
+      }
+    },
+    "items": [
+      {
+        "inventoryId": "BodyArmour",
+        "slot": "胸甲",
+        "name": "Briskwrap",
+        "baseType": "Rhoahide Coat",
+        "rarity": "UNIQUE",
+        "ilvl": 56,
+        "corrupted": false,
+        "mods": [
+          "65% increased Evasion Rating",
+          "49% increased Flask Life Recovery rate",
+          "51% increased Flask Mana Recovery rate",
+          "+23 to Dexterity",
+          "+25% to Cold Resistance",
+          "Gain Deflection Rating equal to 28% of Evasion Rating"
+        ]
+      },
+      {
+        "inventoryId": "Weapon1",
+        "slot": "武器",
+        "name": "Skysliver",
+        "baseType": "Winged Spear",
+        "rarity": "UNIQUE",
+        "ilvl": 81,
+        "corrupted": true,
+        "mods": [
+          "{enchant}{rune}10% increased Attack Speed",
+          "No Physical Damage",
+          "Adds 1 to 80 Lightning Damage",
+          "26% increased Attack Speed",
+          "98% increased chance to Shock",
+          "Rolls only the minimum or maximum Damage value for each Damage Type"
+        ]
+      },
+      {
+        "inventoryId": "Ring1",
+        "slot": "戒指1",
+        "name": "Doom Gyre",
+        "baseType": "Gold Ring",
+        "rarity": "RARE",
+        "ilvl": 65,
+        "corrupted": false,
+        "mods": [
+          "15% increased Rarity of Items found",
+          "Adds 7 to 15 Physical Damage to Attacks",
+          "+70 to maximum Mana",
+          "13% increased Rarity of Items found",
+          "+14% to all Elemental Resistances",
+          "+31% to Fire Resistance",
+          "+7% to Cold Resistance"
+        ]
+      },
+      {
+        "inventoryId": "Belt",
+        "slot": "腰带",
+        "name": "Mageblood",
+        "baseType": "Utility Belt",
+        "rarity": "UNIQUE",
+        "ilvl": 80,
+        "corrupted": true,
+        "mods": [
+          "{enchant}+21% to Lightning Resistance",
+          "Has 2 Charm Slots",
+          "20% of Flask Recovery applied Instantly",
+          "Legacy of Quicksilver",
+          "Legacy of Sapphire",
+          "Legacy of Silver",
+          "Legacy of Silver",
+          "All Mage's Legacies have 45% increased effect per duplicate Mage's Legacy you have"
+        ]
+      },
+      {
+        "inventoryId": "Weapon2Swap",
+        "slot": "其他:武器2切换",
+        "name": "Guiding Palm of the Mind",
+        "baseType": "Shrine Sceptre",
+        "rarity": "UNIQUE",
+        "ilvl": 80,
+        "corrupted": true,
+        "mods": [
+          "Gain 23% of Damage as Extra Lightning Damage",
+          "Allies in your Presence deal 1 to 67 added Attack Lightning Damage",
+          "40% of your Base Life Regeneration is granted to Allies in your Presence",
+          "+35 to Dexterity",
+          "20% increased Light Radius",
+          "Grants effect of Guided Tempest Shrine"
+        ]
+      },
+      {
+        "inventoryId": "Helmet",
+        "slot": "头盔",
+        "name": "Assailum",
+        "baseType": "Closed Helm",
+        "rarity": "UNIQUE",
+        "ilvl": 80,
+        "corrupted": false,
+        "mods": [
+          "{enchant}{rune}Bonded: +20 to maximum Life",
+          "{enchant}{rune}Bonded: +20 to maximum Mana",
+          "{enchant}{rune}+18% to Cold Resistance",
+          "204% increased Armour and Evasion",
+          "+382 to Accuracy Rating",
+          "33% increased Critical Hit Chance",
+          "Skills have a 113% longer Perfect Timing window"
+        ]
+      },
+      {
+        "inventoryId": "Gloves",
+        "slot": "手套",
+        "name": "Aerisvane's Wings",
+        "baseType": "Fists of Stone",
+        "rarity": "UNIQUE",
+        "ilvl": 80,
+        "corrupted": false,
+        "mods": [
+          "Has +3 to Evasion Rating per player level",
+          "Has +1 to maximum Energy Shield per player level",
+          "14% more Global Evasion Rating and Energy Shield",
+          "10% chance to gain Onslaught for 4 seconds on Hit",
+          "20% increased Cooldown Recovery Rate",
+          "Deal Double Damage to Enemies that are on Full Life"
+        ]
+      },
+      {
+        "inventoryId": "Boots",
+        "slot": "鞋子",
+        "name": "Corruption Dash",
+        "baseType": "Runeforged Flax Sandals",
+        "rarity": "RARE",
+        "ilvl": 53,
+        "corrupted": false,
+        "mods": [
+          "{enchant}{rune}18% increased Armour, Evasion and Energy Shield",
+          "{enchant}{rune}Bonded: +20 to maximum Life",
+          "{enchant}{rune}Bonded: +20 to maximum Mana",
+          "+45 to maximum Energy Shield",
+          "63% increased Energy Shield",
+          "+11 to maximum Mana",
+          "+20% to Fire Resistance",
+          "4.6 Life Regeneration per second",
+          "+35 to Stun Threshold"
+        ]
+      },
+      {
+        "inventoryId": "Flask1",
+        "slot": "药剂1",
+        "name": "Summoner's Transcendent Life Flask of the Plentiful",
+        "baseType": "Unique ID: 28ed3161efc641a60b20721524ae272aef0b8eafc0cd380916623d6db2ea1f28",
+        "rarity": "MAGIC",
+        "ilvl": 57,
+        "corrupted": false,
+        "mods": [
+          "Grants 68% of Life Recovery to Minions",
+          "44% increased Charges"
+        ]
+      },
+      {
+        "inventoryId": "Amulet",
+        "slot": "项链",
+        "name": "Viper Torc",
+        "baseType": "Solar Amulet",
+        "rarity": "RARE",
+        "ilvl": 80,
+        "corrupted": true,
+        "mods": [
+          "+15 to Spirit",
+          "+208 to Accuracy Rating",
+          "+61 to maximum Energy Shield",
+          "12% increased Rarity of Items found",
+          "32% increased Critical Hit Chance",
+          "39% increased Critical Damage Bonus",
+          "+18% to all Elemental Resistances"
+        ]
+      },
+      {
+        "inventoryId": "Weapon1Swap",
+        "slot": "其他:武器1切换",
+        "name": "Wrath Edge",
+        "baseType": "Crossblade Spear",
+        "rarity": "RARE",
+        "ilvl": 52,
+        "corrupted": false,
+        "mods": [
+          "{enchant}{rune}18% increased Physical Damage",
+          "{enchant}{rune}Bonded: 20% increased effect of Fully Broken Armour",
+          "Prevent +4% of Damage from Deflected Hits",
+          "35% increased Physical Damage",
+          "+89 to Accuracy Rating",
+          "+18% to Critical Damage Bonus",
+          "+2 to Level of all Melee Skills",
+          "Grants 5 Life per Enemy Hit",
+          "Adds 14 to 25 Physical Damage",
+          "64% increased Physical Damage"
+        ]
+      },
+      {
+        "inventoryId": "Ring2",
+        "slot": "戒指2",
+        "name": "The Taming",
+        "baseType": "Prismatic Ring",
+        "rarity": "UNIQUE",
+        "ilvl": 79,
+        "corrupted": true,
+        "mods": [
+          "+9% to all Elemental Resistances",
+          "+15% to all Elemental Resistances",
+          "21% increased Damage for each type of Elemental Ailment on Enemy",
+          "Wind Skills which can be boosted by Elemental Ground Surfaces can be boosted by multiple Elemental Ground Surfaces",
+          "Wind Skills which can be boosted by Elemental Ground Surfaces count",
+          "as being boosted by Ignited, Shocked, and Chilled Ground"
+        ]
+      }
+    ],
+    "flasks": [],
+    "jewels": [],
+    "skills": [
+      [
+        {
+          "name": "Hollow Focus",
+          "level": 18,
+          "quality": 0
+        },
+        {
+          "name": "Magnified Area II",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Living Lightning II",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Cooldown Recovery II",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Culling Strike II",
+          "level": 1,
+          "quality": 0
+        }
+      ],
+      [
+        {
+          "name": "Spear Throw",
+          "level": 1,
+          "quality": 0
+        }
+      ],
+      [
+        {
+          "name": "Spear Throw",
+          "level": 1,
+          "quality": 0
+        }
+      ],
+      [
+        {
+          "name": "Purity of Lightning",
+          "level": 18,
+          "quality": 0
+        },
+        {
+          "name": "Vitality II",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Clarity II",
+          "level": 1,
+          "quality": 0
+        }
+      ],
+      [
+        {
+          "name": "Herald of Ice",
+          "level": 12,
+          "quality": 0
+        },
+        {
+          "name": "Elemental Armament II",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Magnified Area II",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Elemental Focus",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Longshot II",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Ambush",
+          "level": 1,
+          "quality": 0
+        }
+      ],
+      [
+        {
+          "name": "Combat Frenzy",
+          "level": 10,
+          "quality": 0
+        },
+        {
+          "name": "Charge Profusion II",
+          "level": 1,
+          "quality": 0
+        }
+      ],
+      [
+        {
+          "name": "Whirling Slash",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Rage III",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Rapid Attacks III",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Blazing Critical",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Heightened Accuracy II",
+          "level": 1,
+          "quality": 0
+        }
+      ],
+      [
+        {
+          "name": "Twister",
+          "level": 12,
+          "quality": 0
+        },
+        {
+          "name": "Retreat III",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Elemental Armament II",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Projectile Acceleration III",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Pinpoint Critical",
+          "level": 1,
+          "quality": 0
+        },
+        {
+          "name": "Prolonged Duration I",
+          "level": 1,
+          "quality": 0
+        }
+      ],
+      [
+        {
+          "name": "Barrage",
+          "level": 12,
+          "quality": 0
+        }
+      ],
+      [
+        {
+          "name": "Hollow Focus",
+          "level": 1,
+          "quality": 0
+        }
+      ],
+      [
+        {
+          "name": "Spear Throw",
+          "level": 1,
+          "quality": 0
+        }
+      ],
+      [
+        {
+          "name": "Spear Throw",
+          "level": 1,
+          "quality": 0
+        }
+      ],
+      [
+        {
+          "name": "Purity of Lightning",
+          "level": 18,
+          "quality": 0
+        }
+      ]
+    ],
+    "passives": {
+      "count": 125,
+      "keys": [],
+      "nodes": [
+        535,
+        2560,
+        2582,
+        3209,
+        4157,
+        4346,
+        4519,
+        5704,
+        5802,
+        7353,
+        9046,
+        9050,
+        9227,
+        9240,
+        9275,
+        10364,
+        11495,
+        11604,
+        11825,
+        13419,
+        13724,
+        14226,
+        14262,
+        14539,
+        14725,
+        14958,
+        15975,
+        16705,
+        17088,
+        17548,
+        17854,
+        18049,
+        18818,
+        19337,
+        19370,
+        20024,
+        20044,
+        20437,
+        20677,
+        20916,
+        21225,
+        21314,
+        21336,
+        21380,
+        21746,
+        21945,
+        23915,
+        24287,
+        24647,
+        24786,
+        25971,
+        26572,
+        26598,
+        27705,
+        28050,
+        29517,
+        30736,
+        32545,
+        32683,
+        32701,
+        32763,
+        34015,
+        34081,
+        34168,
+        34233,
+        34621,
+        35901,
+        36677,
+        37604,
+        37691,
+        38342,
+        38541,
+        38728,
+        39552,
+        39569,
+        39595,
+        41529,
+        42750,
+        42857,
+        43691,
+        43877,
+        44223,
+        44683,
+        44776,
+        44974,
+        46782,
+        47374,
+        47514,
+        48116,
+        48198,
+        48773,
+        49220,
+        50635,
+        50912,
+        51522,
+        51546,
+        51707,
+        51741,
+        52180,
+        52295,
+        52501,
+        53149,
+        53272,
+        53698,
+        54984,
+        55088,
+        56045,
+        56453,
+        56493,
+        56776,
+        57821,
+        59720,
+        60505,
+        60700,
+        60735,
+        61196,
+        61601,
+        61718,
+        61834,
+        62166,
+        62464,
+        62984,
+        63888,
+        65009,
+        65091
+      ]
+    },
+    "pathOfBuildingExport": "eNrtPdty2ziyz6OvYLlqz0s0CQHeczJ7Sr47Y8eOZSfZfUlBJGhxTJEKL3aUrf330w2QFCmREuXM7npmszXLUEB3A2z0HSD95v--zkLlgSdpEEe_7JGX6p7CIzf2gujul73bm-Of7b3_--vgzRXLppf-fh6E2EP_OvjpjfihsNTlkXcQsjR9x2b8l70LlmQBC5UR_JNme4o7ZQlzM56c8wcejvIsvog9gPNZmHLormHG0f2eEiLYL3s2TGTGgmgcu_c8O0nifA6Ne0rGkjuefSgnrH4me8pDwB8l0Zvro6M9mNxPb65CtuDJOGOZksLll70RPCS744dsBlfAYWEOCJSo-kviOMSwbUro3quNyPt5kmZPozCec-4tkV4SzTK7YK8SfuT73M2CB36QBNnBlEVubUTjZTfuU-Av8jAL5mHAkwoHHsnqQjldG4GoahfwTZyx8PBqvKRsavSlbelUNQxD24wWZxVa5wAfg2y6HwJzdx_k7C4KMl7HU18ajqY7lqUZDjUce9Og69gwqvZSNy1L1ajtbMK9ioM0jp7OlqfM-SAPQ9DdBmoX7DVPefLAsqA5yU74g3g2CaK1NejBjVHC2aUvxf2aeUGeXvAs4Wn98bpwL1jEDuJ0KSSatgn0iidgq7IGhroFYczdGMxbHcWCGemq3WOkdvzOIc8Dn_eH3OlpCoRdZ_O05zga94XbmfDTJnQN9rof5DjOw56Q2dJYmrRbj77UAfVOwEP-dWlNrU306pB2J-BZtHwGk2wgVwckqtk9v4cYrcF2xtwkwSTPeA9AtGVHp1dL7qiG-dIwbd2yTcPotBhX00UauCy8YF-DWT4Db3TD7vlyZsR29G6hvptmEVjBLmRd6zagx0HCu_A0k9Ju4xh6XXi25XSaN3Cycdr5lEZ3rHEBcdMpi7yR6-YQey1qsYrdOdohS-4jnqZ9nQMY-94YaEuWMydU3RAlua8R-ixy-5G9jZJiOr0GQJRrMB0Yz01C3htnOUxhgvrEPnKwOx4VI9YWwtqEc865Oz2BRbxmWX2KL1XVNvVNjqcC3hBDCB4jcC8eI2ALjzfQb2LswC5EbGeXZm4OAtoZtkHKAoh6awbD2AzZJmO0N84qB0wLjJxV_tdpbY4intwtxtOAh14NV-0DXzLwgM37oAqJqOPXJcPU-o3Ytm69Jrvj4l3Xk6-NULvO6YGldQ-n6fYWjkmEOrNId6AL0B5fzcy6o0gOKc1uKFdJ_BvmjOGOePAsYfgElKeOd8j9EPFiXHBwxbU8VVdf6lvQVjPPDYnFLM5roZezeTEleC-TWAYgshBwzb3cbYRGnZahSur3w9i9X3kSdSuW4PpOqKMsY-79Yezd8b4oYpCdMJrzG-fzOVg-VIy-BDCugpgiqIXdBt0OfAlqXTdw6qb4a4W-TbcDr9I3za1R5coo3YH3Ckb_R8GQcGWUPsC9B6gW8wKs5gzclqhbXcQ1z_dSN7qdcR3r4xRsw20KTzm-D8KwltHrmmlsKH6lHOSmtRjQaR2O8zDsVakQgCsFlM6pxI_AtilWHJdT0PpAQ9S-HeE44dG3RW_6DfBeAxxFHsT_wMveY6xitA2zn_t-Km9vghn4qTQ9ZBlTvCJF_MCSgEUZAVHZW22kojHlLHGn5yCXv-zVfx2zMJyAwYJWpP_mlSgx490BC91UDHkWzfNMiUTBeBak7ucJTAeLv0AoS0TV-uj4-Ojg5uzDUTHhOkqKkvg5ymcTLHbKf7GuLCHH0i8pbhyGbJ5yrypTB3ArpHjM0QvBYPkkldC_7H0I-KPoPOQZC8K0FzXI6MpKcp2WoLPs60PpI_AvCXB564SOZnMUSO7h8vabkqi3rk1GzgSDKFzufpySxe46KemKDliaiTCvD5UDEaTXiWBLv0c5m81ZuMLaoq33Ut8s5lwyb50pGfSlEDcEfuD2Z3Ctct7gTZmn96Ehat1NfNnUB1nWnZvYRVsvroqS9wpXZVsv-eIuWzSxZVMf5CpNaBKomuMIuNuL0lHIR0GIbmplZd_FkRB2sCIVQB-CF2CHpONcIXiZTXlS9vShBFoiy2fpmvaU7b14JeotDTZhS69nEVWEOqpo6af1wZrGFm29lqWR8DZMWb2nD6kyQqoTkW09l6HIHRpLINt6PUmZSTYeomjspSjC5I4e4sBbtxarnd9NUKQUv8O8MGn4HchU6WEvWschS-9XtKVo60TPknwD9i2ktEG2-D4iqG_fRwHV7vsoYAw364V9vRaGXG8MPpaYVWS5OvAdT5-MX0WhT6YgY-Uno4tQvrfpB4nFhKXN9ldd30drnOXRIbBks1YsH2rLrHrYjv60pKPc6UGl_hf7GeumTXZ8PyFw46d948VOSlVCfMpZiBv3cfh9BFc3dHosQSctLG7mcxZ5JbXLXaL0bu7FWQpERfZ1iEXU9LtmCe57tqjRefOqTOfeHMSRH9wpTB51ET_GPMMkUYxXtYgBZGOZz01gJTiLyhnI9O4wSHFb5-j0CkPCy6jm2jbi4V5ygLPd5xzjSGAsCHW42AUVk5On4An2iBAei6G7Ih5MIRspo_8d8A7ZtydgyWB_Ba9IxqtDRO8goZ8sEF4kpWWSTfpgXbOEXya3UfAl59soVPMtZFpSBMQ0G7mZQjH25KkS-8ohT8HMjyH-44loOGFJfg-ZmDKeJkHE22a2pPOBAYcXiAYGT7kJMhalF9yDVhnkFWUHTf2LEkRuwhkohiKcr1J4FwWlkXuDn16QomMcxtlOT6ONvrF7ZT--gyVgd15-vxv2W2Aoi4L_YfM4_d9UuWDuNIhYEuSz_RDy8t_Y40Ye6KMJGIQYnkG5SjBdPIk9j6eCl2_zNAtc3sUIjISUchdG8ZN4ptTDmp4PoB8tOA52Cny8jxM2DkJQNOUUFmHzxFfw8HQCCxVYvsDFhe-Y9EkYT8QZRoz5h0oRuyvAA0UmI0o9G-kaG2eXKpe-cgNyc8iZ9-4ObOQ0L1fhhoskpZjBC-MvShYrWOBWZLKydNG9R7hhKQOx3DgClri_Z4THacw2DlBVtztH2bDaZxEoaZh7XKG_gqoEykESp1hEvojDjLdrbKvlylO-VgDthdWsy_ZCaVSKC4wrUCw-BV7zpAAUtnqMdbA2o7YOP3bjxJ3ugjAFd7cD_NJ3xUmSz3E37iBZAIG7htlVN1IAD70PK3QMXftJLLx_iWlsGNvjszg6jpPZ2nw3DMfRCZXZeVW9Vcs96k4UsRVSlltLPM02-6CVxYQSbdv0UL1Wh3LK_Y6NWFd13mk9EFanZmydW-10cIXUA2eNdX0Gwj3Sj5yJM0Kri0y3ESg2VyHQvGZRfWhrK2ZpcfoPVhVsKhkk1ja2oJ3efZkRa6dlrm-O9l5mcdS-piB0G3xpsHd_oAp1p6da2zHt_WjNzfddZlpsSizlaMNQy7D0IE_AHWTN4uTSVPWicRhAEolURrNZjAvq9bLOLQRO4MI8_hQaWEOA-K3KUHbDFntMi9v06QQCrBaI3Sj3_iDOo2zMQ79GZMPypcFdEF76wsmuOaciNX1V5YoywxS_8PZsNo-TTOFf8Z8rlmSLMuoQuehZxmdpkYDifZF-Kuk0fsSNnZL1Lk9Lrw_-Xp4-BuM2jyOBIXrkbiMQqaerkNEE2eK1cvvu7P3t0WAfwuf7x4TNB9cQRk0DiHMOYpYNChP0WqGWNZD5j3J2-FrRqO9b1HBtRi2TuIY3IdR1OVFdPnFdwza5apuGpZuOTS1HMyyVUcPixHEntqGr-kDMRxiE14phDt7nLBTzUQei8Zp_gTHpANgUQkicpdhjGvVguIx-5XGdge7UO0UsvxLkJyzjA4Osg2FNcwXsBdUwZDzkXyHsg4lBQ2uUOsAUSlkWh4vZKBzymhDhqf0XDPRXJosCdRF7wocUqwLjwo_aiwUrEHQrhLYVQt8KYWyFMNch3rzC1WyKGW0Vs_H9Ig1BpJPBR2ADLABYP5bUBUslrmnpVNNczyGM6qB0uuarhsqpyn2PEJ-7vuqrxJww19E0wg3D9nxGJo5vM8YagmWTumDJd7ZAksbKeHCdRxzu4jyEJU1EMvY-D-ZxyLJwc-dSPolZl086-AfoI0Qx2T__kQCBf5JG7iZ3mhVh7gcnwMIsVcSe7WvJBMhkkvhx8C5WSl-iSGcyGHleqhAUJlutJTFFLzU7R3HsepcrAiwkI-LxAQYxkClH4UIUEGZBhAVAJU6UmawFFiPIgxaKDx0c8vOyFbehB0WAjjWEP7i8ak15vR5dHw0O43imnCwS0HKh9ai5NVE1bE13Jw6IJjOINuEG5WyiWhyE04EgnhgusTXLMgwyUTkYR9-fcM03fcc3GGXapCGqplETLN2uCxYZkIbhk3NEoZRewge35UkpsXB5ibEqQtgqJSMdvLBU_FmuMdq-AdG2039BdGEAIfFWjkJxnAroLy0hUNZIW6kARmy1nH8uG7gCYfWTOr3VSl7Akk3COPYGxaafss_DbLAs0QlrU5NEE-TPtQhjpmNqjmN4vusTnZqqRoju2ppjOb5JHUpsomoTyzQdrnNDB29NnIlrrhjNugs2jLokaksT94KSzqLK4JSlCq2VFNMBVYUblP62crVsjkGYp5xFiAjRG4x8x9xFYXBBXIMQncWydQwoU5CvetMajGwYgaAiJ8uakAAIeKpM2QNX9IZKcbGdoswhtvNyfFyIAdaRF8oizgX6JsP3JxfjFQi7n6AbrYJ-kge4u6BcsXBWFrIvAjA2spqmjF0-z2Cx5XENsISq2ghCdW-imarpMWI4mmNzU_csi-umquqG5asqmVDi245GuWm5vuVxsNSOZXvcMnTXm6yKfRUr0HqwUEQDV3lpFSuRr-mJaTQtdtPBCziF2K1ERARJNaEfhbkG9Tn6miVs3duDUKMIAwaIYqKUp1IVj4MxFjGCaSnM85ahwBoJXaqiwN8H6S-j5DtIR-VerhKkyh0-AFBBz9E-Jth7oxkj05UKOwysyPOyJT8KPcOtDlh6ALrhszlPs6J8-qdVqzaVMFtVYpSmLAjz2eAgjJGLpzycDWRpEeIC01pmZDptKAOhEBbrEAhbHtEJty2Nmj71DBvcgmcw3XM913YnvkW455uq5dq-5XjexCW6T3VIwXZRBkj4wUImygkkxfhVBWytxy9dXkMGxvuQpHLvtfKCNkIRlMOeoCJqWQF9QezWOIOqeiNCFryUeyaSlSDINhWCXhx4LLM0rREWlbVD5TTIFFmtHAj9LjwKUwjGUWEMSw9awhMh6jfBDHXvEawaRPfPOxqx2iUSlDt9YFHlCzF1SwfHeGxNuNsshsWvSSI3TE9zXJeBwaW242P-Rolu65bhmcT3LNM3HNtglmNwd0JcfaJ5luqpJucQRU_cTkmsByZqM_XCiOOFSNmbmbZw6XNxnlx-wkNCkrowNbbO1hEw7p1hFljsvq0MsLb5NsC8b5ls3aF5v4zSkOVoDzGN0pVUFGow-0JpWjGcBzFIcPwYLeMkPJs8OEQTfxjnk5DXwvpiNxpcJ8sUhrlqpODLBFKb_vxW1G7J28ptI2DFIUunwmYB3-9kwecrBJGRx8J00Fg2NHTO4CNLPBH11uRZV6lnUs13XEptqlm2yyCG9tUJtWzCdd2Z-BB1TyxVd13Ph4DaYhRkXtMnDgQemtasdWn9LOtZgiK2k1kl9rqd27BJ_C-yyi90o1O5BmbDojb7XhCyTgw1oyWl1F-aLWELqq7UrDI2weoyFlZ4ipXbP1QUvQLh9FMHp6kOF6OTs4PBOJ_NwEYn1e44UBLfR8KzCoKNMi8rIvArPMMQ-HlYVwJqc08jJuG-a-qEmSD9qkWJQXXGqUUZB32wOfNd1fU0W3WICSrjmd6EckZ8ajeVwGo36obaLPgWUaMpa6jNai6sLqQKsOzpQNdXj7jc8fR3sn1tTCZqi9H5EKD43cSJC0odskQZzfKQZw0eEmMCTCKObYMD9CyD2MwnPrGAQy7mMK7qAYxhWyZ3IF8nmsZMDimMa0xUz-bdabqpN9OPF0SKv8ibUIvstvjmhdntBweEbq8JaXRbgKQ5rRCF_wI7ArlBGbh1V5b-e7PtVvEjLeL3EWzgVDnyIMETJ1MmIfP4enndgCDLNAydQSJmqr5mgkNTXW541DTtCXV8h9jcdhzuMVXjlj9hTNMoyJ_NTNsEB9lQY_p7-TJ9sy9brYh3uKNmGLXMNTEeWijyFEjhFweQxT6g-Xuh1xNvcQ6s2M3B5Asmt6FWrxmbJvnCdlqVrkxT2nVBJCKyXgDTQpUQ79zL4avJGNIYosURByBFFCn3CXSx67RWAh6Y-qbJ_rkqUNt956oVUbeDkJ7a2b7zhefUbhjmggM8qjgDYXDXdhQcNqG2bhgQZzoTc-JRT_dUiDqZRsD3csvULWJZHLcPDPS1tgFaa7lEVVX8v9_QTsupqxtdcRDOtmI-MbZA0MZOaqlA5S4RvokoNj4r3OJIPiYoQmZxC9Ar5Fp5nAaA5LJImXA8zpai-k0WNXT81iLC54nPYPgW2GJXn3cjfe-QeD5gAPnjhGPmV8MpDiAP5dYa3mC4XRyCLuj8B7zYinwuT6wrWZCFXLzVxIBrWw4P_PQGi_gKPOHsTE4Fb68mt9fn-Ka0PA0hEZXq1EUDBZVnA44yfmTzVkR1Ex5tRTE2onQPZbbiYf2NZ-0P1YqwH3sLpf5W3gqW1Yp1EkJUm7Yi2B3DxFk7PGnnmQxHWzG0VgQ0Tl3LSbsx6A7rKBC0VgS9_al52HwEeUKmet9j42hyP4p8Jz79TnytB77Tii-TtKfPX-Lvsj6jNX5th9-F_jm_24k-wi_pi3DzzAOINti3_BFiKI1aJoh3FHtcSLr4uQsBU7U0Y0lA_tyJALE1vUZA_KxZ5_JomMir8O5dnHHxUQlsLX-8EUfE0L08jrwHdMA3cRym1Ul1Np9DPl_99HgKwSYrXhEuXkZ4Uzg-KTPFZyOy4nsYwg-c8Nm5_M5xFCez6luG9f4i4AeIIJTH0eTWKHQtZyNOqeVzPNoG7XhSBPpG5-fQI5vS_cXh1bgU20bjMWafzU-3ype8ivk23rkSjQqP8O2q5VtfkYsH9c-i4usrxVxDNsEnk99vHi15IBiw0ibeBKuG-ekNzA68v3DfBYNAQN3SnxcDiPBAUJMTkvViUk6r3kibjdXU76T0X_CMeSxjUiheweivxLTgZiQKNyAAi9M4DOPH49jN0-rz1MSWwoffjgLfJSCUAuRLuXIwdfG9ERypRkR-dQW_qyK-ibLSW8h8GyuKh__3MSN9tRSuCwahlx9wT74RefMYL5lR50UFp-CnfZWzsw6GFJQrcISWnBGka8xpgBRoCPOMGFXj03nwAM622gzu5JOEq-0ab-PUCuEarwSkrNGVdCuwRu9SDWvsXUF4ngyuS-IZxN5RDmzq5O36xs425pYYJUK7JK5CPXthLL75Pc6S4J53s0tCKRJsO6_qRDsYVQdZ49IbaWR_T88iutt9C3Y9O-8i2VZkhaLUJSpd7etTK4V1rUxFocW5dI31YzF-LMazWYx0uRri6NalX3NhrUFXyxGvjgVZo9i2LmujPlPv9yHIxCN2WvMSYKsdLwHbTXjZ-_zjgYNQVIC73Zvs3-7XJFyHR5Od_w5f9gfIkpbaesoTFnqX_hm-cFlynzaSIwEhdjQRpj07WlJpy45qYzxTGbxKAkjjR5DLY0m7UxRrRfoCdKtUViglRrt8roE9f739kVH2ZFS1tis1iHbJ2lSFWJWprnpEE6DAeq7sOY-ju3QadwtQCbBVdI5ZguUw1qFjVffzF5nRbJKn03Z2lH2bOCFhWiRDdjQl4kcKMZNyUXx2ruK62ixKIIhSwrRyv06mhfmNUZ6tJ4z9HA9Cdsdj4tyYUgFuD8wEQgXfEaA1gX4EaiuB2sdpkIiaTMi6DEMJohQwrWvSoNMio81xnqmQ4uct8bQqb2cEdoNUbhFLhCpkUZKqcQH7ShEUnc82BhN_rRPfDoo3MmQelC86pX04A-AFdDeHljB_BE7th-yb-D6SPE3WzqcCSFlCbWLTCskWZVqBeOaB2D7YzZQvugvNpxyrKxw_I1ed1tsmS0ucEqXd_q_D_XABzRjl5lF8ALEjTa96Wxej6G0R0RLveW6AXOPfD2HZJtMmIXoYNQnYac9k9x_BlP0oVjwhoXJdHhbvv2yQpuUfxVLqGNula4lYx-sStnboP4TsBdE8DqJssx8toXo60lWibfX91XGfK3_wL5uDQY3cbgkTb756SvlFcKVLtCrQErJkVwt7OkB_7EtV7nOfJYn45Fyr-6x6W1ei6G2L8Aq8_xSflTTOE5fj3-3l_DVxNEvde5JmiPs-_K8B_n7Hsf7Fp7H-E-sSxlntsHe1Tsia1_R19YGvoVL_wtezXLv_5v31lXWUp-Kbi0nI6-VLZUNl9a2yH0v6rJeUti2p8brriztDpfnJnee0us_1DEZtiYvb8iy3PGiNt-i-ygPXYmrFn5DAHwoTzuMgZGlavE_CKncivjceMTHJizi6h063AlTLHzUgbJwxzHkXxZ_2EifRYw_PXhuaMaSGqcLFpkONqs5QJ4Y11DXdHOoGcYaGpepDw1bp0NIMbeio0OGohjp0KLXgouOdZQyJqpn6kBDdgXtiqnhvU7jXdKBCNItCi06piVeTwtXQoF23EAaQ7CExHKRjWipcLdWGFsvQ8WobgGurOsDbNoEWR9OsoXD-Q6qqQBmuOl51aKeqaeHVIeaQEgr0KdGIjlcNWzQbsIil472jQ6_mELjq1AYs3dTxatnQC_MhQ2oaFsWrYw-phXOjNj4-dQxiDTXVApoaNYCORk1bg6ulkqF4n2Co6SpQhqsNLToxbbhSDdtNCi2Gg5AmzlazkGNwdaDFBii4GjreWxSwHMOgeDUdvAKHYZEoLBUwXoWrLVYMcXVAgHvgswZXnI-uWxYspe5Y-lA3LVhl3dLw3jKAJ7oNa4VXeDodUAEe1lUdGqoJkmEAD-nQgLHEFTgGz6xaeIW5GRTWBK7ACbga8CwGsBkkBh4e4GE-9tDQHRvEx8DVBDEDLhkmLDxeHbzi3AyYFOA6FoxrAmsNuFoq3oPEDU1CHBOuJtA3iQWrL96UGAIHTWjHBYMrjmJqNoxiGioIsYlT3ys--sCSxaipUcLMgDXjHzB9wWPI6ufiS2Rvbq_PpY2bZtk8ff3q1ePj48s5-LvY518hg33pxrNXcyAEqvuzsBc_I6VXI_jf_l28zx_PPh3cjX49vlu8PTpU3_88PYmO7-8-fpkujDPyt98-Bu_P3-7f3V8upvb5h_f5xc118u7vj9r9b5xeXqTG9GaeX828_fe356Prs6_HD_dsf_y3t-fBbf7l5rfp5c3R5w-3Fx-us-Pz-a369ubj8eXRh6u3H_IPJPmUOXfX9HD890_vom8n_mxyGGb30bt3fH__89mnnxPfIp9_1m_86fjkmJ99NKbf6MXV35zj-3x8c2l8AjNMP43ffhnN5ifsi3lmzB_MiLEvyRf6MX0wrTgxTfqQ3F_mf_9iOedfTx7iT6Pri0_nX_PDt-9TsJD-w6-n7sPttyP_3bH7s6fu_3b9mE3OyLdDZnmLY-1XzVtcnnrm7W_pR6661s3nh8Org6l9PfkaPJx_dEaH9OBq9v6zf_rz-8fRSFrTckXeVO8gksp-oXUqzBEaD2lOhHmQ6luoplC7UjlQFQoBl6IthVeIZCF6KFylNa9GpdWoTXNYmDhpxKTJEsaqNEHC4AgjI1W4UN6aMhbKgurQfIcoLX7hH0pKAk--_wO_qz-wWHYoHv_6Ts5OWtDCwkl7Jq1X3W5JKyUskLQcUgsL_VtqEoYjWUlYGO7SUAoTKQyiMBzir2oUgMKZNJyAMOfSHEqTU5gQaR6EYRCKXnnQxgOD4wS3KDwo-s3Sf-LfsS3-HO84S8Tf5u3-Cva3OC7fYdLkr0_C4-Pd34q_kvDm1RXo-aUv_pIU-HP618H_A4pq2LI="
+  },
+  "diff": {
+    "tree": {
+      "onlySelf": [
+        7576,
+        27910,
+        33866,
+        36931,
+        38676,
+        53938
+      ],
+      "onlyRef": [
+        535,
+        2560,
+        2582,
+        3209,
+        4157,
+        4346,
+        4519,
+        5704,
+        5802,
+        7353,
+        9046,
+        9050,
+        9227,
+        9240,
+        9275,
+        11495,
+        11825,
+        13419,
+        13724,
+        14226,
+        14262,
+        14539,
+        14958,
+        15975,
+        16705,
+        17548,
+        17854,
+        18049,
+        18818,
+        19337,
+        19370,
+        20024,
+        20044,
+        20437,
+        20677,
+        20916,
+        21225,
+        21314,
+        21336,
+        21380,
+        21945,
+        23915,
+        24287,
+        24786,
+        25971,
+        26572,
+        26598,
+        27705,
+        30736,
+        32683,
+        32763,
+        34015,
+        34081,
+        34168,
+        34621,
+        35901,
+        36677,
+        37604,
+        37691,
+        38342,
+        38541,
+        38728,
+        39552,
+        39569,
+        39595,
+        41529,
+        43877,
+        44223,
+        44683,
+        44776,
+        44974,
+        46782,
+        47374,
+        47514,
+        48116,
+        48198,
+        48773,
+        50635,
+        50912,
+        51522,
+        51546,
+        51707,
+        51741,
+        52180,
+        52295,
+        52501,
+        53149,
+        53272,
+        53698,
+        54984,
+        55088,
+        56453,
+        56493,
+        56776,
+        57821,
+        59720,
+        60700,
+        60735,
+        61601,
+        61718,
+        62166,
+        62464,
+        62984,
+        65091
+      ],
+      "overlap": [
+        10364,
+        11604,
+        14725,
+        17088,
+        21746,
+        24647,
+        28050,
+        29517,
+        32545,
+        32701,
+        34233,
+        42750,
+        42857,
+        43691,
+        49220,
+        56045,
+        60505,
+        61196,
+        61834,
+        63888,
+        65009
+      ]
+    },
+    "gear": {
+      "BodyArmour": {
+        "self": {
+          "slotLabel": "胸甲",
+          "name": "Foe Pelt",
+          "base": "Vagabond Armour",
+          "rarity": "Rare",
+          "mods": [
+            "+12 to Armour",
+            "+6 to Evasion Rating",
+            "+14 to Dexterity",
+            "+19% to Fire Resistance",
+            "+15% to Lightning Resistance"
+          ]
+        },
+        "ref": {
+          "slotLabel": "胸甲",
+          "name": "Briskwrap",
+          "base": "Rhoahide Coat",
+          "rarity": "UNIQUE",
+          "mods": [
+            "65% increased Evasion Rating",
+            "49% increased Flask Life Recovery rate",
+            "51% increased Flask Mana Recovery rate",
+            "+23 to Dexterity",
+            "+25% to Cold Resistance",
+            "Gain Deflection Rating equal to 28% of Evasion Rating"
+          ]
+        },
+        "delta": {
+          "modsOnlySelf": [
+            "+12 to Armour",
+            "+6 to Evasion Rating",
+            "+14 to Dexterity",
+            "+19% to Fire Resistance",
+            "+15% to Lightning Resistance"
+          ],
+          "modsOnlyRef": [
+            "65% increased Evasion Rating",
+            "49% increased Flask Life Recovery rate",
+            "51% increased Flask Mana Recovery rate",
+            "+23 to Dexterity",
+            "+25% to Cold Resistance",
+            "Gain Deflection Rating equal to 28% of Evasion Rating"
+          ],
+          "sharedMods": 0
+        }
+      },
+      "Gloves": {
+        "self": {
+          "slotLabel": "手套",
+          "name": "Wrath Grip",
+          "base": "Stitched Gloves",
+          "rarity": "Rare",
+          "mods": [
+            "Adds 4 to 5 Cold damage to Attacks",
+            "+26 to maximum Mana",
+            "Gain 3 Life per Enemy Hit with Attacks"
+          ]
+        },
+        "ref": {
+          "slotLabel": "手套",
+          "name": "Aerisvane's Wings",
+          "base": "Fists of Stone",
+          "rarity": "UNIQUE",
+          "mods": [
+            "Has +3 to Evasion Rating per player level",
+            "Has +1 to maximum Energy Shield per player level",
+            "14% more Global Evasion Rating and Energy Shield",
+            "10% chance to gain Onslaught for 4 seconds on Hit",
+            "20% increased Cooldown Recovery Rate",
+            "Deal Double Damage to Enemies that are on Full Life"
+          ]
+        },
+        "delta": {
+          "modsOnlySelf": [
+            "Adds 4 to 5 Cold damage to Attacks",
+            "+26 to maximum Mana",
+            "Gain 3 Life per Enemy Hit with Attacks"
+          ],
+          "modsOnlyRef": [
+            "Has +3 to Evasion Rating per player level",
+            "Has +1 to maximum Energy Shield per player level",
+            "14% more Global Evasion Rating and Energy Shield",
+            "10% chance to gain Onslaught for 4 seconds on Hit",
+            "20% increased Cooldown Recovery Rate",
+            "Deal Double Damage to Enemies that are on Full Life"
+          ],
+          "sharedMods": 0
+        }
+      },
+      "Amulet": {
+        "self": {
+          "slotLabel": "项链",
+          "name": "Tempest Braid",
+          "base": "Jade Amulet",
+          "rarity": "Rare",
+          "mods": [
+            "+15 to Dexterity",
+            "+16 to maximum Life",
+            "+17 to maximum Mana",
+            "+2 to all Attributes",
+            "+5 to Dexterity"
+          ]
+        },
+        "ref": {
+          "slotLabel": "项链",
+          "name": "Viper Torc",
+          "base": "Solar Amulet",
+          "rarity": "RARE",
+          "mods": [
+            "+15 to Spirit",
+            "+208 to Accuracy Rating",
+            "+61 to maximum Energy Shield",
+            "12% increased Rarity of Items found",
+            "32% increased Critical Hit Chance",
+            "39% increased Critical Damage Bonus",
+            "+18% to all Elemental Resistances"
+          ]
+        },
+        "delta": {
+          "modsOnlySelf": [
+            "+15 to Dexterity",
+            "+16 to maximum Life",
+            "+17 to maximum Mana",
+            "+2 to all Attributes",
+            "+5 to Dexterity"
+          ],
+          "modsOnlyRef": [
+            "+15 to Spirit",
+            "+208 to Accuracy Rating",
+            "+61 to maximum Energy Shield",
+            "12% increased Rarity of Items found",
+            "32% increased Critical Hit Chance",
+            "39% increased Critical Damage Bonus",
+            "+18% to all Elemental Resistances"
+          ],
+          "sharedMods": 0
+        }
+      },
+      "Weapon": {
+        "self": {
+          "slotLabel": "武器",
+          "name": "Foe Edge",
+          "base": "Winged Spear",
+          "rarity": "Rare",
+          "mods": [
+            "66% increased Physical Damage",
+            "Adds 1 to 30 Lightning Damage",
+            "20% increased Elemental Damage with Attacks",
+            "Leeches 5.46% of Physical Damage as Mana",
+            "Gain 5 Mana per enemy killed",
+            "Causes 40% increased Stun Buildup"
+          ]
+        },
+        "ref": null,
+        "delta": null
+      },
+      "Boots": {
+        "self": {
+          "slotLabel": "鞋子",
+          "name": "Behemoth Road",
+          "base": "Rawhide Boots",
+          "rarity": "Rare",
+          "mods": [
+            "+60 to Evasion Rating",
+            "+7% to Fire Resistance",
+            "+13% to Cold Resistance",
+            "5.7 Life Regeneration per second"
+          ]
+        },
+        "ref": {
+          "slotLabel": "鞋子",
+          "name": "Corruption Dash",
+          "base": "Runeforged Flax Sandals",
+          "rarity": "RARE",
+          "mods": [
+            "{enchant}{rune}18% increased Armour, Evasion and Energy Shield",
+            "{enchant}{rune}Bonded: +20 to maximum Life",
+            "{enchant}{rune}Bonded: +20 to maximum Mana",
+            "+45 to maximum Energy Shield",
+            "63% increased Energy Shield",
+            "+11 to maximum Mana",
+            "+20% to Fire Resistance",
+            "4.6 Life Regeneration per second",
+            "+35 to Stun Threshold"
+          ]
+        },
+        "delta": {
+          "modsOnlySelf": [
+            "+60 to Evasion Rating",
+            "+7% to Fire Resistance",
+            "+13% to Cold Resistance",
+            "5.7 Life Regeneration per second"
+          ],
+          "modsOnlyRef": [
+            "{enchant}{rune}18% increased Armour, Evasion and Energy Shield",
+            "{enchant}{rune}Bonded: +20 to maximum Life",
+            "{enchant}{rune}Bonded: +20 to maximum Mana",
+            "+45 to maximum Energy Shield",
+            "63% increased Energy Shield",
+            "+11 to maximum Mana",
+            "+20% to Fire Resistance",
+            "4.6 Life Regeneration per second",
+            "+35 to Stun Threshold"
+          ],
+          "sharedMods": 0
+        }
+      },
+      "Ring2": {
+        "self": {
+          "slotLabel": "戒指2",
+          "name": null,
+          "base": "Topaz Ring",
+          "rarity": "Magic",
+          "mods": [
+            "+30% to Lightning Resistance",
+            "11% increased Cold Damage",
+            "+6% to all Elemental Resistances"
+          ]
+        },
+        "ref": {
+          "slotLabel": "戒指2",
+          "name": "The Taming",
+          "base": "Prismatic Ring",
+          "rarity": "UNIQUE",
+          "mods": [
+            "+9% to all Elemental Resistances",
+            "+15% to all Elemental Resistances",
+            "21% increased Damage for each type of Elemental Ailment on Enemy",
+            "Wind Skills which can be boosted by Elemental Ground Surfaces can be boosted by multiple Elemental Ground Surfaces",
+            "Wind Skills which can be boosted by Elemental Ground Surfaces count",
+            "as being boosted by Ignited, Shocked, and Chilled Ground"
+          ]
+        },
+        "delta": {
+          "modsOnlySelf": [
+            "+30% to Lightning Resistance",
+            "11% increased Cold Damage",
+            "+6% to all Elemental Resistances"
+          ],
+          "modsOnlyRef": [
+            "+9% to all Elemental Resistances",
+            "+15% to all Elemental Resistances",
+            "21% increased Damage for each type of Elemental Ailment on Enemy",
+            "Wind Skills which can be boosted by Elemental Ground Surfaces can be boosted by multiple Elemental Ground Surfaces",
+            "Wind Skills which can be boosted by Elemental Ground Surfaces count",
+            "as being boosted by Ignited, Shocked, and Chilled Ground"
+          ],
+          "sharedMods": 0
+        }
+      },
+      "Belt": {
+        "self": {
+          "slotLabel": "腰带",
+          "name": null,
+          "base": "Linen Belt",
+          "rarity": "Magic",
+          "mods": [
+            "26% increased Mana Recovery from Flasks",
+            "Has 1 Charm Slot",
+            "+8% to Cold Resistance",
+            "2 to 3 Physical Thorns damage"
+          ]
+        },
+        "ref": {
+          "slotLabel": "腰带",
+          "name": "Mageblood",
+          "base": "Utility Belt",
+          "rarity": "UNIQUE",
+          "mods": [
+            "{enchant}+21% to Lightning Resistance",
+            "Has 2 Charm Slots",
+            "20% of Flask Recovery applied Instantly",
+            "Legacy of Quicksilver",
+            "Legacy of Sapphire",
+            "Legacy of Silver",
+            "Legacy of Silver",
+            "All Mage's Legacies have 45% increased effect per duplicate Mage's Legacy you have"
+          ]
+        },
+        "delta": {
+          "modsOnlySelf": [
+            "26% increased Mana Recovery from Flasks",
+            "Has 1 Charm Slot",
+            "+8% to Cold Resistance",
+            "2 to 3 Physical Thorns damage"
+          ],
+          "modsOnlyRef": [
+            "{enchant}+21% to Lightning Resistance",
+            "Has 2 Charm Slots",
+            "20% of Flask Recovery applied Instantly",
+            "Legacy of Quicksilver",
+            "Legacy of Sapphire",
+            "Legacy of Silver",
+            "Legacy of Silver",
+            "All Mage's Legacies have 45% increased effect per duplicate Mage's Legacy you have"
+          ],
+          "sharedMods": 0
+        }
+      },
+      "Ring": {
+        "self": {
+          "slotLabel": "戒指1",
+          "name": null,
+          "base": "Sapphire Ring",
+          "rarity": "Magic",
+          "mods": [
+            "+27% to Cold Resistance",
+            "Adds 1 to 3 Fire damage to Attacks",
+            "+8% to Fire Resistance"
+          ]
+        },
+        "ref": null,
+        "delta": null
+      },
+      "Helm": {
+        "self": {
+          "slotLabel": "头盔",
+          "name": "Corpse Crest",
+          "base": "Wrapped Greathelm",
+          "rarity": "Rare",
+          "mods": [
+            "56% increased Armour",
+            "+21 to Accuracy Rating",
+            "+14 to maximum Mana",
+            "14% increased Critical Hit Chance",
+            "+10% to Lightning Resistance",
+            "10% increased Light Radius"
+          ]
+        },
+        "ref": null,
+        "delta": null
+      },
+      "Offhand": {
+        "self": {
+          "slotLabel": "其他:副手",
+          "name": null,
+          "base": "Stoic Sceptre",
+          "rarity": "Magic",
+          "mods": [
+            "+8 to Intelligence"
+          ]
+        },
+        "ref": null,
+        "delta": null
+      },
+      "Weapon1": {
+        "self": null,
+        "ref": {
+          "slotLabel": "武器",
+          "name": "Skysliver",
+          "base": "Winged Spear",
+          "rarity": "UNIQUE",
+          "mods": [
+            "{enchant}{rune}10% increased Attack Speed",
+            "No Physical Damage",
+            "Adds 1 to 80 Lightning Damage",
+            "26% increased Attack Speed",
+            "98% increased chance to Shock",
+            "Rolls only the minimum or maximum Damage value for each Damage Type"
+          ]
+        },
+        "delta": null
+      },
+      "Ring1": {
+        "self": null,
+        "ref": {
+          "slotLabel": "戒指1",
+          "name": "Doom Gyre",
+          "base": "Gold Ring",
+          "rarity": "RARE",
+          "mods": [
+            "15% increased Rarity of Items found",
+            "Adds 7 to 15 Physical Damage to Attacks",
+            "+70 to maximum Mana",
+            "13% increased Rarity of Items found",
+            "+14% to all Elemental Resistances",
+            "+31% to Fire Resistance",
+            "+7% to Cold Resistance"
+          ]
+        },
+        "delta": null
+      },
+      "Weapon2Swap": {
+        "self": null,
+        "ref": {
+          "slotLabel": "其他:武器2切换",
+          "name": "Guiding Palm of the Mind",
+          "base": "Shrine Sceptre",
+          "rarity": "UNIQUE",
+          "mods": [
+            "Gain 23% of Damage as Extra Lightning Damage",
+            "Allies in your Presence deal 1 to 67 added Attack Lightning Damage",
+            "40% of your Base Life Regeneration is granted to Allies in your Presence",
+            "+35 to Dexterity",
+            "20% increased Light Radius",
+            "Grants effect of Guided Tempest Shrine"
+          ]
+        },
+        "delta": null
+      },
+      "Helmet": {
+        "self": null,
+        "ref": {
+          "slotLabel": "头盔",
+          "name": "Assailum",
+          "base": "Closed Helm",
+          "rarity": "UNIQUE",
+          "mods": [
+            "{enchant}{rune}Bonded: +20 to maximum Life",
+            "{enchant}{rune}Bonded: +20 to maximum Mana",
+            "{enchant}{rune}+18% to Cold Resistance",
+            "204% increased Armour and Evasion",
+            "+382 to Accuracy Rating",
+            "33% increased Critical Hit Chance",
+            "Skills have a 113% longer Perfect Timing window"
+          ]
+        },
+        "delta": null
+      },
+      "Flask1": {
+        "self": null,
+        "ref": {
+          "slotLabel": "药剂1",
+          "name": "Summoner's Transcendent Life Flask of the Plentiful",
+          "base": "Unique ID: 28ed3161efc641a60b20721524ae272aef0b8eafc0cd380916623d6db2ea1f28",
+          "rarity": "MAGIC",
+          "mods": [
+            "Grants 68% of Life Recovery to Minions",
+            "44% increased Charges"
+          ]
+        },
+        "delta": null
+      },
+      "Weapon1Swap": {
+        "self": null,
+        "ref": {
+          "slotLabel": "其他:武器1切换",
+          "name": "Wrath Edge",
+          "base": "Crossblade Spear",
+          "rarity": "RARE",
+          "mods": [
+            "{enchant}{rune}18% increased Physical Damage",
+            "{enchant}{rune}Bonded: 20% increased effect of Fully Broken Armour",
+            "Prevent +4% of Damage from Deflected Hits",
+            "35% increased Physical Damage",
+            "+89 to Accuracy Rating",
+            "+18% to Critical Damage Bonus",
+            "+2 to Level of all Melee Skills",
+            "Grants 5 Life per Enemy Hit",
+            "Adds 14 to 25 Physical Damage",
+            "64% increased Physical Damage"
+          ]
+        },
+        "delta": null
+      }
+    },
+    "skills": {
+      "groups": [
+        {
+          "name": "Barrage",
+          "self": {
+            "groups": [
+              7
+            ]
+          },
+          "ref": {
+            "groups": [
+              8
+            ]
+          },
+          "relation": "both"
+        },
+        {
+          "name": "Elemental Armament II",
+          "self": {
+            "groups": [
+              0,
+              1,
+              2
+            ]
+          },
+          "ref": {
+            "groups": [
+              4,
+              7
+            ]
+          },
+          "relation": "both"
+        },
+        {
+          "name": "Herald of Ice",
+          "self": {
+            "groups": [
+              2
+            ]
+          },
+          "ref": {
+            "groups": [
+              4
+            ]
+          },
+          "relation": "both"
+        },
+        {
+          "name": "Spear Throw",
+          "self": {
+            "groups": [
+              8
+            ]
+          },
+          "ref": {
+            "groups": [
+              1,
+              2,
+              10,
+              11
+            ]
+          },
+          "relation": "both"
+        },
+        {
+          "name": "Twister",
+          "self": {
+            "groups": [
+              0
+            ]
+          },
+          "ref": {
+            "groups": [
+              7
+            ]
+          },
+          "relation": "both"
+        },
+        {
+          "name": "Whirling Slash",
+          "self": {
+            "groups": [
+              3
+            ]
+          },
+          "ref": {
+            "groups": [
+              6
+            ]
+          },
+          "relation": "both"
+        },
+        {
+          "name": "Concentrated Area",
+          "self": {
+            "groups": [
+              1
+            ]
+          },
+          "ref": {
+            "groups": []
+          },
+          "relation": "self"
+        },
+        {
+          "name": "Discipline",
+          "self": {
+            "groups": [
+              9
+            ]
+          },
+          "ref": {
+            "groups": []
+          },
+          "relation": "self"
+        },
+        {
+          "name": "Elemental Armament I",
+          "self": {
+            "groups": [
+              6
+            ]
+          },
+          "ref": {
+            "groups": []
+          },
+          "relation": "self"
+        },
+        {
+          "name": "Fangs of Frost",
+          "self": {
+            "groups": [
+              5
+            ]
+          },
+          "ref": {
+            "groups": []
+          },
+          "relation": "self"
+        },
+        {
+          "name": "Frost Nexus",
+          "self": {
+            "groups": [
+              0
+            ]
+          },
+          "ref": {
+            "groups": []
+          },
+          "relation": "self"
+        },
+        {
+          "name": "Ice Bite I",
+          "self": {
+            "groups": [
+              5
+            ]
+          },
+          "ref": {
+            "groups": []
+          },
+          "relation": "self"
+        },
+        {
+          "name": "Ice-Tipped Arrows",
+          "self": {
+            "groups": [
+              1
+            ]
+          },
+          "ref": {
+            "groups": []
+          },
+          "relation": "self"
+        },
+        {
+          "name": "Magnified Area I",
+          "self": {
+            "groups": [
+              2,
+              4
+            ]
+          },
+          "ref": {
+            "groups": []
+          },
+          "relation": "self"
+        },
+        {
+          "name": "Pounce",
+          "self": {
+            "groups": [
+              6
+            ]
+          },
+          "ref": {
+            "groups": []
+          },
+          "relation": "self"
+        },
+        {
+          "name": "Rage I",
+          "self": {
+            "groups": [
+              3
+            ]
+          },
+          "ref": {
+            "groups": []
+          },
+          "relation": "self"
+        },
+        {
+          "name": "Rapid Attacks I",
+          "self": {
+            "groups": [
+              3
+            ]
+          },
+          "ref": {
+            "groups": []
+          },
+          "relation": "self"
+        },
+        {
+          "name": "Rapid Casting I",
+          "self": {
+            "groups": [
+              7
+            ]
+          },
+          "ref": {
+            "groups": []
+          },
+          "relation": "self"
+        },
+        {
+          "name": "Retreat I",
+          "self": {
+            "groups": [
+              0,
+              1
+            ]
+          },
+          "ref": {
+            "groups": []
+          },
+          "relation": "self"
+        },
+        {
+          "name": "War Banner",
+          "self": {
+            "groups": [
+              4
+            ]
+          },
+          "ref": {
+            "groups": []
+          },
+          "relation": "self"
+        },
+        {
+          "name": "Ambush",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              4
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Blazing Critical",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              6
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Charge Profusion II",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              5
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Clarity II",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              3
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Combat Frenzy",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              5
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Cooldown Recovery II",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              0
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Culling Strike II",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              0
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Elemental Focus",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              4
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Heightened Accuracy II",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              6
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Hollow Focus",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              0,
+              9
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Living Lightning II",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              0
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Longshot II",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              4
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Magnified Area II",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              0,
+              4
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Pinpoint Critical",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              7
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Projectile Acceleration III",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              7
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Prolonged Duration I",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              7
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Purity of Lightning",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              3,
+              12
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Rage III",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              6
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Rapid Attacks III",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              6
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Retreat III",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              7
+            ]
+          },
+          "relation": "ref"
+        },
+        {
+          "name": "Vitality II",
+          "self": {
+            "groups": []
+          },
+          "ref": {
+            "groups": [
+              3
+            ]
+          },
+          "relation": "ref"
+        }
+      ],
+      "deltaDps": 4435.48,
+      "selfDps": 197.98397707026,
+      "refDps": 4633.467703289
+    },
+    "stats": {
+      "life": {
+        "label": "生命",
+        "self": 478,
+        "ref": 1120,
+        "delta": 642
+      },
+      "es": {
+        "label": "能量护盾",
+        "self": 50,
+        "ref": 670,
+        "delta": 620
+      },
+      "res_fire": {
+        "label": "火焰抗性",
+        "self": -20,
+        "ref": 52,
+        "delta": 72
+      },
+      "res_cold": {
+        "label": "冰冷抗性",
+        "self": 29,
+        "ref": 82,
+        "delta": 53
+      },
+      "res_lightning": {
+        "label": "闪电抗性",
+        "self": 11,
+        "ref": 61,
+        "delta": 50
+      },
+      "res_chaos": {
+        "label": "混沌抗性",
+        "self": 0,
+        "ref": 0,
+        "delta": 0
+      },
+      "dps": {
+        "label": "总 DPS",
+        "self": 197.98397707026,
+        "ref": 4633.467703289,
+        "delta": 4435.48,
+        "source": "pob2 0.1.6 summary（CombinedDPS）"
+      },
+      "mana": {
+        "label": "魔力",
+        "self": 265,
+        "ref": 553,
+        "delta": 288
+      },
+      "spirit": {
+        "label": "精魂",
+        "self": 130,
+        "ref": 185,
+        "delta": 55
+      },
+      "armour": {
+        "label": "护甲",
+        "self": 249,
+        "ref": 490,
+        "delta": 241
+      },
+      "evasion": {
+        "label": "闪避",
+        "self": 207,
+        "ref": 3480,
+        "delta": 3273
+      },
+      "effectiveHealthPool": {
+        "label": "有效血池（EHP）",
+        "self": 524,
+        "ref": null,
+        "delta": null
+      },
+      "maxHit.physical": {
+        "label": "最大承伤·物理",
+        "self": 551,
+        "ref": 1894,
+        "delta": 1343
+      },
+      "maxHit.fire": {
+        "label": "最大承伤·火焰",
+        "self": 440,
+        "ref": 3622,
+        "delta": 3182
+      },
+      "maxHit.cold": {
+        "label": "最大承伤·冰冷",
+        "self": 714,
+        "ref": 8795,
+        "delta": 8081
+      },
+      "maxHit.lightning": {
+        "label": "最大承伤·闪电",
+        "self": 574,
+        "ref": 4398,
+        "delta": 3824
+      },
+      "maxHit.chaos": {
+        "label": "最大承伤·混沌",
+        "self": 503,
+        "ref": 1512,
+        "delta": 1009
+      }
+    }
+  },
+  "lookup": {
+    "nodes": {
+      "535": "Critical Damage",
+      "2560": "Deflection",
+      "2582": "Attribute",
+      "3209": "Evasion",
+      "4157": "Critical Chance",
+      "4346": "Critical Chance",
+      "4519": "Damage on Critical",
+      "5704": "Accuracy and Attack Speed",
+      "5802": "Stand and Deliver",
+      "7353": "Critical Chance",
+      "7576": "Attack Damage",
+      "9046": "Critical Chance",
+      "9050": "Attack Speed",
+      "9227": "Focused Thrust",
+      "9240": "Spear Damage",
+      "9275": "Accuracy and Attack Speed",
+      "10364": "Skill Speed",
+      "11495": "Martial Artist",
+      "11604": "Attribute",
+      "11825": "Attribute",
+      "13419": "Critical Damage",
+      "13724": "Deadly Force",
+      "14226": "Dance with Death",
+      "14262": "Attribute",
+      "14539": "Deflection and Evasion",
+      "14725": "Skill Speed",
+      "14958": "Critical Chance",
+      "15975": "Evasion and Energy Shield",
+      "16705": "Attribute",
+      "17088": "Attribute",
+      "17548": "Moment of Truth",
+      "17854": "Escape Velocity",
+      "18049": "Projectile Damage",
+      "18818": "Attack Damage and Speed",
+      "19337": "Precision Salvo",
+      "19370": "Hollow Focus Technique",
+      "20024": "Critical Damage",
+      "20044": "Deflection",
+      "20437": "Attributes",
+      "20677": "For the Jugular",
+      "20916": "Blinding Strike",
+      "21225": "Spear Damage",
+      "21314": "Attack Damage",
+      "21336": "Evasion and Energy Shield",
+      "21380": "Preemptive Strike",
+      "21746": "Attribute",
+      "21945": "Damage and Criticals vs Dazed Enemies",
+      "23915": "Critical Damage",
+      "24287": "Attribute",
+      "24647": "Attribute",
+      "24786": "Attribute",
+      "25971": "Tenfold Attacks",
+      "26572": "Criticals vs Dazed Enemies",
+      "26598": "Attribute",
+      "27705": "Attribute",
+      "27910": "Attack Damage",
+      "28050": "Attribute",
+      "29517": "Attribute",
+      "30736": "Deflection",
+      "32545": "Skill Speed",
+      "32683": "Essence of the Mountain",
+      "32701": "Attribute",
+      "32763": "Jewel Socket",
+      "33866": "Attack Damage",
+      "34015": "Attribute",
+      "34081": "Area of Effect",
+      "34168": "Crashing Wave",
+      "34233": "Flow State",
+      "34621": "Critical Damage",
+      "35901": "Attribute",
+      "36677": "Spear Damage",
+      "36931": "Concussive Attack",
+      "37604": "Immobilisation Buildup",
+      "37691": "Attack Damage",
+      "38342": "Stupefy",
+      "38541": "Critical Chance",
+      "38676": "Attack Damage",
+      "38728": "Deflection and Evasion",
+      "39552": "Runic Meridians",
+      "39569": "Critical Damage",
+      "39595": "Way of the Stonefist",
+      "41529": "Critical Damage",
+      "42750": "Attack Damage",
+      "42857": "Skill Speed",
+      "43691": "Attribute",
+      "43877": "Attack Speed",
+      "44223": "Critical Damage",
+      "44683": "SIX",
+      "44776": "Evasion",
+      "44974": "Hail",
+      "46782": "Attack Damage",
+      "47374": "Projectile Damage",
+      "47514": "Dizzying Hits",
+      "48116": "Attribute",
+      "48198": "Step Like Mist",
+      "48773": "Attribute",
+      "49220": "Flow Like Water",
+      "50635": "Attack Speed",
+      "50912": "Imbibed Power",
+      "51522": "Attack Speed",
+      "51546": "Way of the Mountain",
+      "51707": "Enhanced Reflexes",
+      "51741": "Attribute",
+      "52180": "Trained Deflection",
+      "52295": "Evasion and Energy Shield",
+      "52501": "Empowered Attack Freeze Buildup",
+      "53149": "Freeze Buildup",
+      "53272": "Deflection",
+      "53698": "Attack Damage",
+      "53938": "Attack Damage",
+      "54984": "Attribute",
+      "55088": "Critical Chance",
+      "56045": "Attribute",
+      "56453": "Killer Instinct",
+      "56493": "Agile Succession",
+      "56776": "Cooked",
+      "57821": "Attribute",
+      "59720": "Beastial Skin",
+      "60505": "Attribute",
+      "60700": "Empowered Attack Freeze Buildup",
+      "60735": "Jewel Socket",
+      "61196": "Attribute",
+      "61601": "True Strike",
+      "61718": "Damage vs Dazed Enemies",
+      "61834": "Jewel Socket",
+      "62166": "Accuracy and Attack Speed",
+      "62464": "Evasion",
+      "62984": "Mindful Awareness",
+      "63888": "Attribute",
+      "65009": "Attribute",
+      "65091": "Evasion"
+    },
+    "missing": []
+  },
+  "unverified": [
+    {
+      "field": "ref.meta.leagueSlug",
+      "reason": "ref 来自 PoB 码：code 里不带联赛字段，联赛按 null 留空；因此装备价只在两边联赛都已知且一致时才给"
+    },
+    {
+      "field": "skills.gems.level",
+      "reason": "poe.ninja 角色页不给宝石等级/品质（保持 null）；PoB 码侧按 code 原样保留；DPS 由 PoB2 按实际数据实算，不从页面猜等级"
+    }
+  ]
+}

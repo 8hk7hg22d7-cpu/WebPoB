@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import {
   Camera,
   Check,
@@ -62,6 +62,7 @@ import {
 } from '../utils/ascendancyArt';
 
 import { ErrorBoundary } from './ErrorBoundary';
+import { getRefCompare, subscribeRefCompare } from './refCompareStore';
 import { collectCanonicalSpecNodeSet, computeTreeSpecNodeDiff, resolveTreeSpecCompareIndex } from '../utils/treeSpecCompare';
 import { resolveLocalizedItemDisplay } from '../utils/itemDisplayName';
 import { lazyWithRetry } from '../utils/lazyWithRetry';
@@ -345,6 +346,11 @@ export function PassiveTreeCanvas() {
 
   const specDiff = useMemo(() => computeTreeSpecNodeDiff(build.tree, effectiveCompareSpec ?? build.tree, tree), [build.tree, effectiveCompareSpec, tree]);
   const { added: diffAddedSet, removed: diffRemovedSet } = specDiff;
+
+  // #47 双 BD 对照：参照角色独有 / 与自身重合的节点（来源 public/data/compare.json）
+  const refCompare = useSyncExternalStore(subscribeRefCompare, getRefCompare, getRefCompare);
+  const refOnlySet = useMemo(() => new Set((refCompare?.onlyRef ?? []).map(String)), [refCompare]);
+  const refOverlapSet = useMemo(() => new Set((refCompare?.overlap ?? []).map(String)), [refCompare]);
 
   const isOfficialFull = Boolean(tree.isOfficialFull);
 
@@ -748,6 +754,70 @@ export function PassiveTreeCanvas() {
     () => new Set(build.tree.weaponSet2NodeIds.map((id) => resolveCanonicalPassiveNodeId(tree, id))),
     [build.tree.weaponSet2NodeIds, tree],
   );
+
+  // #55 参照 BD 的连线：把「参照已点」串成连通子树。
+  // 树形图里「从一个端点 BFS 得到父指针，再把其余端点回溯到根」的边并集，就是连接这些端点的最小子树；
+  // 过路节点只画线、不改样式（依然按未点渲染）。4,100 节点的 BFS 在一次点击内完成（毫秒级）。
+  const refTreePath = useMemo(() => {
+    const refIds = new Set<string>();
+    for (const id of refOnlySet) refIds.add(id);
+    for (const id of refOverlapSet) refIds.add(id);
+    if (refIds.size < 2) return { edges: [] as EdgeRecord[], passThrough: 0, targets: 0 };
+
+    const adj = new Map<number, number[]>();
+    for (const edge of edgeList) {
+      const a = edge.a.id;
+      const b = edge.b.id;
+      const la = adj.get(a);
+      if (la) la.push(b);
+      else adj.set(a, [b]);
+      const lb = adj.get(b);
+      if (lb) lb.push(a);
+      else adj.set(b, [a]);
+    }
+
+    const targets = [...refIds].map(Number).filter((id) => adj.has(id));
+    if (targets.length < 2) return { edges: [] as EdgeRecord[], passThrough: 0, targets: targets.length };
+
+    const edgeKey = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+    const edgeByKey = new Map<string, EdgeRecord>();
+    for (const edge of edgeList) edgeByKey.set(edgeKey(edge.a.id, edge.b.id), edge);
+
+    const root = targets[0]!;
+    const parent = new Map<number, number>();
+    parent.set(root, -1);
+    const queue: number[] = [root];
+    for (let head = 0; head < queue.length; head += 1) {
+      const cur = queue[head]!;
+      for (const next of adj.get(cur) ?? []) {
+        if (parent.has(next)) continue;
+        parent.set(next, cur);
+        queue.push(next);
+      }
+    }
+
+    const usedEdges = new Map<string, EdgeRecord>();
+    const usedNodes = new Set<number>(targets);
+    for (const target of targets) {
+      let cur = target;
+      for (let guard = 0; cur !== root && parent.has(cur) && guard < 20000; guard += 1) {
+        const prev = parent.get(cur)!;
+        usedNodes.add(prev);
+        const key = edgeKey(prev, cur);
+        const rec = edgeByKey.get(key);
+        if (rec) usedEdges.set(key, rec);
+        cur = prev;
+      }
+    }
+
+    const passThrough = [...usedNodes].filter((id) => !refIds.has(String(id))).length;
+    const edges = [...usedEdges.values()];
+    // eslint-disable-next-line no-console
+    console.info(
+      `[ref-compare] 参照蓝线：${edges.length} 条边 / 端点 ${targets.length} 个 / 过路节点 ${passThrough} 个`,
+    );
+    return { edges, passThrough, targets: targets.length };
+  }, [edgeList, refOnlySet, refOverlapSet]);
 
   const cancelCameraAnimation = useCallback(() => {
     if (cameraAnimRef.current !== null) {
@@ -1451,7 +1521,7 @@ export function PassiveTreeCanvas() {
 
     ctx.fillStyle = '#fde68a';
     ctx.font = 'bold 14px system-ui, -apple-system, sans-serif';
-    ctx.fillText(`WebPoB · ${build.name}`, pad + 12, pad + 21, boxW - 24);
+    ctx.fillText(`流放PoB2 · ${build.name}`, pad + 12, pad + 21, boxW - 24);
     ctx.fillStyle = '#cbd5e1';
     ctx.font = '11px ui-monospace, SFMono-Regular, monospace';
     const dps = Math.round(calc.offence.fullDps ?? calc.offence.totalDps).toLocaleString();
@@ -1466,7 +1536,7 @@ export function PassiveTreeCanvas() {
     const a = document.createElement('a');
     a.href = out.toDataURL('image/png');
     const safeName = build.name.replace(/[^a-zA-Z0-9_\u4e00-\u9fa5-]+/g, '_').slice(0, 48) || 'tree';
-    a.download = `WebPoB-Tree-${safeName}.png`;
+    a.download = `流放PoB2-Tree-${safeName}.png`;
     a.click();
   }, [build.name, build.game, build.level, build.classId, build.ascendancyId, calc]);
 
@@ -1772,6 +1842,32 @@ export function PassiveTreeCanvas() {
       ctx.stroke();
     }
 
+    // #55 参照 BD 的蓝色雾线：半透明宽线，先画（金线在上）；screen 混合让重叠处变亮而不是发灰。
+    if (refTreePath.edges.length > 0) {
+      ctx.save();
+      try {
+        ctx.globalCompositeOperation = 'screen';
+      } catch {
+        /* 老浏览器不支持 screen 时退回普通叠加 */
+      }
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.42)';
+      ctx.lineWidth = 4.5 * invZoom;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      for (const edge of refTreePath.edges) {
+        if (edge.sameOrbitArc && edge.cx !== undefined && edge.cy !== undefined && edge.r !== undefined) {
+          ctx.moveTo(edge.a.x, edge.a.y);
+          ctx.arc(edge.cx, edge.cy, edge.r, edge.startAngle!, edge.endAngle!, edge.counterclockwise);
+        } else {
+          ctx.moveTo(edge.a.x, edge.a.y);
+          ctx.lineTo(edge.b.x, edge.b.y);
+        }
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
     // Draw highlighted / allocated edges on top
     for (const { edge, color, dashed } of activeEdges) {
       ctx.beginPath();
@@ -1914,6 +2010,25 @@ export function PassiveTreeCanvas() {
         ctx.lineWidth = Math.max(5, 2.2 * invZoom);
         ctx.stroke();
         ctx.setLineDash([]);
+      }
+
+      // #47 对照层：参照独有=浅蓝半透明实心；与自身重合=黄色实心 + 浅蓝描边
+      if (refOnlySet.has(String(node.id))) {
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, r + 15 * (isOfficialFull ? 2 : 0.7), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(125, 211, 252, 0.28)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.85)';
+        ctx.lineWidth = Math.max(3, 1.6 * invZoom);
+        ctx.stroke();
+      } else if (refOverlapSet.has(String(node.id))) {
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, r + 15 * (isOfficialFull ? 2 : 0.7), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.22)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(125, 211, 252, 0.95)';
+        ctx.lineWidth = Math.max(4, 2 * invZoom);
+        ctx.stroke();
       }
 
       // Search glow ring
@@ -2301,6 +2416,9 @@ export function PassiveTreeCanvas() {
     treeCompareEnabled,
     diffAddedSet,
     diffRemovedSet,
+    refOnlySet,
+    refOverlapSet,
+    refTreePath,
     highlightedNodeId,
   ]);
 

@@ -16,6 +16,10 @@ import { useWebPobStore, type ActiveTab } from './store/useWebPobStore';
 import { importBuildInWorker } from './workers/importPobWorkerClient';
 import { TopBar } from './components/TopBar';
 import { CheckupStrip } from './components/CheckupStrip';
+import { bootstrapRefCompare } from './components/refCompareStore';
+
+void bootstrapRefCompare();
+import { CheckupDrawer } from './components/CheckupDrawer';
 import { SidebarStats } from './components/SidebarStats';
 import { PassiveTreeCanvas } from './components/PassiveTreeCanvas';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -219,12 +223,19 @@ export function App() {
             const activeLocale = useWebPobStore.getState().locale;
             pendingUrlImportRef.current = false;
             setImportErrorToast(
-              uiText(
-                activeLocale,
-                `poe.ninja 角色页（${ninjaChar.game.toUpperCase()} · ${ninjaChar.character}）无法直接导入：请在浏览器打开角色页，点击「Copy PoB code」复制 PoB 分享码后直接粘贴导入。`,
-                `Cannot import poe.ninja character page (${ninjaChar.game.toUpperCase()} · ${ninjaChar.character}) directly: open the page in your browser, click "Copy PoB code", and paste the PoB code directly into WebPoB.`,
-                `poe.ninja 角色頁（${ninjaChar.game.toUpperCase()} · ${ninjaChar.character}）無法直接匯入：請在瀏覽器開啟角色頁，點擊「Copy PoB code」複製 PoB 分享碼後直接貼上匯入。`,
-              ),
+              ninjaChar.game === 'poe1'
+                ? uiText(
+                    activeLocale,
+                    '本站只支持 PoE 2（Path of Exile 2）：这是 PoE 1 的 poe.ninja 角色页，无法导入。',
+                    'This site supports Path of Exile 2 only — this is a PoE 1 poe.ninja character page and cannot be imported.',
+                    '本站只支援 PoE 2（Path of Exile 2）：這是 PoE 1 的 poe.ninja 角色頁，無法匯入。',
+                  )
+                : uiText(
+                    activeLocale,
+                    `poe.ninja 角色页（${ninjaChar.game.toUpperCase()} · ${ninjaChar.character}）无法直接导入：请在浏览器打开角色页，点击「Copy PoB code」复制 PoB 分享码后直接粘贴导入。`,
+                    `Cannot import poe.ninja character page (${ninjaChar.game.toUpperCase()} · ${ninjaChar.character}) directly: open the page in your browser, click "Copy PoB code", and paste the PoB code directly into WebPoB.`,
+                    `poe.ninja 角色頁（${ninjaChar.game.toUpperCase()} · ${ninjaChar.character}）無法直接匯入：請在瀏覽器開啟角色頁，點擊「Copy PoB code」複製 PoB 分享碼後直接貼上匯入。`,
+                  ),
             );
             void ensureOfficialDataLoaded(useWebPobStore.getState().build.game);
             return;
@@ -233,6 +244,21 @@ export function App() {
           if (cancelled || !code) return;
           const { build: imported, game } = await importBuildInWorker(code);
           if (cancelled) return;
+          if (game === 'poe1') {
+            // 本站只服务 PoE 2（issue #50）：PoE 1 分享码明确拒绝，不要解析失败/白屏。
+            const activeLocale = useWebPobStore.getState().locale;
+            pendingUrlImportRef.current = false;
+            setImportErrorToast(
+              uiText(
+                activeLocale,
+                '本站只支持 PoE 2（Path of Exile 2）：这个分享码是 PoE 1 的，无法导入。',
+                'This site supports Path of Exile 2 only — this is a PoE 1 build code and cannot be imported.',
+                '本站只支援 PoE 2（Path of Exile 2）：這個分享碼是 PoE 1 的，無法匯入。',
+              ),
+            );
+            void ensureOfficialDataLoaded(useWebPobStore.getState().build.game);
+            return;
+          }
           await Promise.all([
             ensureOfficialDataLoaded(game),
             ensureBuildCodecDataLoaded(game),
@@ -274,6 +300,20 @@ export function App() {
       try {
         const { build: imported, game } = await importBuildInWorker(code);
         if (cancelled) return;
+        if (game === 'poe1') {
+          const activeLocale = useWebPobStore.getState().locale;
+          pendingUrlImportRef.current = false;
+          setImportErrorToast(
+            uiText(
+              activeLocale,
+              '本站只支持 PoE 2（Path of Exile 2）：这个分享码是 PoE 1 的，无法导入。',
+              'This site supports Path of Exile 2 only — this is a PoE 1 build code and cannot be imported.',
+              '本站只支援 PoE 2（Path of Exile 2）：這個分享碼是 PoE 1 的，無法匯入。',
+            ),
+          );
+          void ensureOfficialDataLoaded(useWebPobStore.getState().build.game);
+          return;
+        }
         await Promise.all([
           ensureOfficialDataLoaded(game),
           ensureBuildCodecDataLoaded(game),
@@ -326,6 +366,7 @@ export function App() {
     <div className="h-[100dvh] w-screen flex flex-col bg-[#0b0d12] text-zinc-100 overflow-hidden">
       <TopBar onOpenCommandPalette={() => openCommandPalette('command')} onOpenLabs={openLabs} />
         <CheckupStrip />
+        <CheckupDrawer />
 
       <div className="flex-1 flex min-h-0 overflow-hidden relative">
         {/* Desktop fixed sidebar */}
