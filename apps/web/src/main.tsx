@@ -9,6 +9,7 @@ import {
 import './index.css';
 import { App } from './App';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { ThemeProvider } from './theme/ThemeProvider';
 import { installVitePreloadErrorHandler } from './utils/lazyWithRetry';
 import { useWebPobStore } from './store/useWebPobStore';
 import { bootCalcWorkerEarly } from './workers/calcWorkerClient';
@@ -22,7 +23,9 @@ installVitePreloadErrorHandler();
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary scope="root">
-      <App />
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
     </ErrorBoundary>
   </StrictMode>,
 );

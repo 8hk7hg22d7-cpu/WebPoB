@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./theme/themes.css";
 
 @layer base {
   :root,
@@ -8,27 +9,124 @@
 
   * {
     scrollbar-width: thin;
-    scrollbar-color: #2b3040 #0f1219;
+    scrollbar-color: var(--line-1) var(--bg-0);
   }
 
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
     overflow: hidden;
+    background: var(--bg-0);
+    color: var(--fg-0);
   }
 }
 
 .pob-panel {
-  background: #12151e;
-  border: 1px solid #232838;
+  background: var(--bg-1);
+  border: 1px solid var(--line-0);
 }
 
 .pob-input {
-  background: #0c0e14;
-  border: 1px solid #2b3145;
-  color: #e4e6ed;
+  background: var(--bg-2);
+  border: 1px solid var(--line-1);
+  color: var(--fg-0);
 }
 
 .pob-input:focus {
   outline: none;
-  border-color: #c8a265;
+  border-color: var(--accent);
 }
+
+/* Semantic numeric colours: the same value keeps its meaning in all 11 themes. */
+.num-life { color: var(--c-life); }
+.num-es { color: var(--c-es); }
+.num-mana { color: var(--c-mana); }
+.num-spirit { color: var(--c-spirit); }
+.num-armour { color: var(--c-armour); }
+.num-evasion { color: var(--c-evasion); }
+.num-fire { color: var(--c-fire); }
+.num-cold { color: var(--c-cold); }
+.num-lightning { color: var(--c-lightning); }
+.num-chaos { color: var(--c-chaos); }
+.num-dps { color: var(--c-dps); }
+
+.theme-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.theme-select {
+  appearance: none;
+  height: 26px;
+  max-width: 130px;
+  padding: 0 22px 0 8px;
+  border-radius: 4px;
+  border: 1px solid var(--line-1);
+  background: var(--bg-2)
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' fill='none' stroke='%2380808a' stroke-width='1.2'/></svg>")
+    no-repeat right 6px center;
+  color: var(--fg-1);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.theme-select:hover {
+  background-color: var(--bg-hover);
+  color: var(--fg-0);
+}
+
+.theme-select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.theme-select option {
+  background: var(--bg-2);
+  color: var(--fg-0);
+}
+
+/* Theme bridge: legacy hard-coded Tailwind colours now follow the theme tokens. */
+[class*="bg-[#0b0d12]"] { background-color: var(--bg-0) !important; }
+[class*="hover:bg-[#0b0d12]"]:hover { background-color: var(--bg-0) !important; }
+[class*="bg-[#0b0d14]"] { background-color: var(--bg-0) !important; }
+[class*="hover:bg-[#0b0d14]"]:hover { background-color: var(--bg-0) !important; }
+[class*="bg-[#0a0c12]"] { background-color: var(--bg-0) !important; }
+[class*="hover:bg-[#0a0c12]"]:hover { background-color: var(--bg-0) !important; }
+[class*="bg-[#0c0e14]"] { background-color: var(--bg-0) !important; }
+[class*="hover:bg-[#0c0e14]"]:hover { background-color: var(--bg-0) !important; }
+[class*="bg-[#0c0e15]"] { background-color: var(--bg-0) !important; }
+[class*="hover:bg-[#0c0e15]"]:hover { background-color: var(--bg-0) !important; }
+[class*="bg-[#10131b]"] { background-color: var(--bg-1) !important; }
+[class*="hover:bg-[#10131b]"]:hover { background-color: var(--bg-1) !important; }
+[class*="bg-[#10131c]"] { background-color: var(--bg-1) !important; }
+[class*="hover:bg-[#10131c]"]:hover { background-color: var(--bg-1) !important; }
+[class*="bg-[#12151e]"] { background-color: var(--bg-1) !important; }
+[class*="hover:bg-[#12151e]"]:hover { background-color: var(--bg-1) !important; }
+[class*="bg-[#121623]"] { background-color: var(--bg-1) !important; }
+[class*="hover:bg-[#121623]"]:hover { background-color: var(--bg-1) !important; }
+[class*="bg-[#141824]"] { background-color: var(--bg-2) !important; }
+[class*="hover:bg-[#141824]"]:hover { background-color: var(--bg-2) !important; }
+[class*="bg-[#171c29]"] { background-color: var(--bg-2) !important; }
+[class*="hover:bg-[#171c29]"]:hover { background-color: var(--bg-2) !important; }
+[class*="bg-[#181e2f]"] { background-color: var(--bg-2) !important; }
+[class*="hover:bg-[#181e2f]"]:hover { background-color: var(--bg-2) !important; }
+[class*="bg-[#1a2033]"] { background-color: var(--bg-2) !important; }
+[class*="hover:bg-[#1a2033]"]:hover { background-color: var(--bg-2) !important; }
+[class*="bg-[#1d2438]"] { background-color: var(--bg-2) !important; }
+[class*="hover:bg-[#1d2438]"]:hover { background-color: var(--bg-2) !important; }
+[class*="bg-[#20263a]"] { background-color: var(--bg-2) !important; }
+[class*="hover:bg-[#20263a]"]:hover { background-color: var(--bg-2) !important; }
+[class*="bg-[#232b42]"] { background-color: var(--bg-hover) !important; }
+[class*="hover:bg-[#232b42]"]:hover { background-color: var(--bg-hover) !important; }
+[class*="border-[#232838]"] { border-color: var(--line-0) !important; }
+[class*="border-[#252b3d]"] { border-color: var(--line-1) !important; }
+[class*="border-[#2a3147]"] { border-color: var(--line-1) !important; }
+[class*="border-[#2d354d]"] { border-color: var(--line-2) !important; }
+[class*="border-[#2d3650]"] { border-color: var(--line-2) !important; }
+[class*="border-[#323b56]"] { border-color: var(--line-2) !important; }
+.text-zinc-100 { color: var(--fg-0) !important; }
+.text-zinc-200 { color: var(--fg-1) !important; }
+.text-zinc-300 { color: var(--fg-2) !important; }
+.text-zinc-400 { color: var(--fg-2) !important; }
+.text-zinc-500 { color: var(--fg-3) !important; }

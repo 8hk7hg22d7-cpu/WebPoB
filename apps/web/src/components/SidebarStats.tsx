@@ -79,9 +79,6 @@ export function SidebarStats() {
     }
   };
 
-  const resColor = (val: number, max: number) =>
-    val >= max ? 'text-emerald-400' : val >= 50 ? 'text-amber-300' : 'text-rose-400';
-
   return (
     <aside className="w-64 lg:w-72 shrink-0 border-r border-[#232838] bg-[#10131b] flex flex-col overflow-y-auto p-3 gap-3 select-none">
       {copiedStats && (
@@ -191,12 +188,12 @@ export function SidebarStats() {
         <div className="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold border-b border-[#232838] pb-1 mb-1.5">
           {t(locale, 'sidebar.offence')}
         </div>
-        <StatRow label={t(locale, 'sidebar.hitDps')} value={fmtNum(offence.hitDps)} valueClass="text-amber-200" />
+        <StatRow label={t(locale, 'sidebar.hitDps')} value={fmtNum(offence.hitDps)} valueClass="num-dps" />
         {(offence.impaleDps ?? 0) > 0 && (
           <StatRow
             label={uiText(locale, '穿刺 DPS', 'Impale DPS')}
             value={fmtNum(offence.impaleDps!)}
-            valueClass="text-amber-400"
+            valueClass="num-dps"
           />
         )}
         {offence.igniteDps > 0 && (
@@ -229,20 +226,20 @@ export function SidebarStats() {
         <div className="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold border-b border-[#232838] pb-1 mb-1.5">
           {t(locale, 'sidebar.defence')}
         </div>
-        <StatRow label={t(locale, 'sidebar.life')} value={fmtNum(defence.life)} valueClass="text-rose-400" sub={defence.lifeRegen > 0 ? `+${defence.lifeRegen}/s` : undefined} />
+        <StatRow label={t(locale, 'sidebar.life')} value={fmtNum(defence.life)} valueClass="num-life" sub={defence.lifeRegen > 0 ? `+${defence.lifeRegen}/s` : undefined} />
         {(defence.lifeLeechRate ?? 0) > 0 && (
           <StatRow
             label={uiText(locale, '生命偷取速率', 'Life Leech Rate')}
             value={`+${fmtNum(defence.lifeLeechRate!)} /s`}
-            valueClass="text-rose-300"
+            valueClass="num-life"
           />
         )}
-        <StatRow label={t(locale, 'sidebar.energyShield')} value={fmtNum(defence.energyShield)} valueClass="text-sky-400" />
+        <StatRow label={t(locale, 'sidebar.energyShield')} value={fmtNum(defence.energyShield)} valueClass="num-es" />
         {(defence.esLeechRate ?? 0) > 0 && (
           <StatRow
             label={uiText(locale, '护盾偷取速率', 'ES Leech Rate')}
             value={`+${fmtNum(defence.esLeechRate!)} /s`}
-            valueClass="text-sky-300"
+            valueClass="num-es"
           />
         )}
         {(defence.ward ?? 0) > 0 && (
@@ -252,7 +249,7 @@ export function SidebarStats() {
             valueClass="text-indigo-300"
           />
         )}
-        <StatRow label={t(locale, 'sidebar.mana')} value={`${fmtNum(defence.manaUnreserved)} / ${fmtNum(defence.mana)}`} valueClass="text-blue-400" />
+        <StatRow label={t(locale, 'sidebar.mana')} value={`${fmtNum(defence.manaUnreserved)} / ${fmtNum(defence.mana)}`} valueClass="num-mana" />
         <div className="space-y-0.5 pb-1">
           <div className={`h-1.5 w-full rounded-full overflow-hidden flex bg-[#0a0c12] ${manaOverReserved ? 'ring-1 ring-rose-500/70 animate-pulse' : ''}`}>
             <div className="h-full bg-blue-500" style={{ width: `${100 - manaReservedPct}%` }} />
@@ -262,7 +259,7 @@ export function SidebarStats() {
             />
           </div>
           <div className="flex items-center justify-between text-[9px] font-mono">
-            <span className="text-blue-400">
+            <span className="num-mana">
               {uiText(locale, '可用', 'Free')} {fmtNum(defence.manaUnreserved)}
             </span>
             <span className={manaOverReserved ? 'text-rose-400 font-semibold' : 'text-amber-300'}>
@@ -275,7 +272,7 @@ export function SidebarStats() {
             <StatRow
               label={t(locale, 'sidebar.spirit')}
               value={`${defence.spiritUnreserved} / ${defence.spirit}`}
-              valueClass={defence.spiritUnreserved < 0 ? 'text-rose-400' : 'text-amber-300'}
+              valueClass={defence.spiritUnreserved < 0 ? 'text-rose-400' : 'num-spirit'}
             />
             <div className="space-y-0.5 pb-1">
               <div className={`h-1.5 w-full rounded-full overflow-hidden flex bg-[#0a0c12] ${defence.spiritUnreserved < 0 ? 'ring-1 ring-rose-500/70 animate-pulse' : ''}`}>
@@ -286,7 +283,7 @@ export function SidebarStats() {
                 />
               </div>
               <div className="flex items-center justify-between text-[9px] font-mono">
-                <span className="text-amber-200">
+                <span className="num-spirit">
                   {uiText(locale, '可用', 'Free')} {defence.spiritUnreserved}
                 </span>
                 <span className={defence.spiritUnreserved < 0 ? 'text-rose-400 font-semibold' : 'text-amber-300'}>
@@ -299,13 +296,14 @@ export function SidebarStats() {
         <StatRow
           label={t(locale, 'sidebar.armour')}
           value={fmtNum(defence.armour)}
+          valueClass="num-armour"
           sub={
             defence.armourDefendPct && defence.armourDefendPct > 100
               ? `(×${defence.armourDefendPct}% · ${defence.physDamageReduction}% PDR)`
               : `(${defence.physDamageReduction}% PDR)`
           }
         />
-        <StatRow label={t(locale, 'sidebar.evasion')} value={fmtNum(defence.evasion)} sub={`(${defence.evadeChance}%)`} />
+        <StatRow label={t(locale, 'sidebar.evasion')} valueClass="num-evasion" value={fmtNum(defence.evasion)} sub={`(${defence.evadeChance}%)`} />
         <StatRow label={t(locale, 'sidebar.block')} value={`${defence.blockChance}% / ${defence.spellBlockChance}%`} />
         {build.game === 'poe1' && (
           <StatRow label={t(locale, 'sidebar.spellSuppress')} value={`${defence.spellSuppressionChance}%`} valueClass="text-emerald-300" />
@@ -327,24 +325,24 @@ export function SidebarStats() {
           label={t(locale, 'sidebar.fireRes')}
           value={`${defence.fireResist}%`}
           sub={`(${defence.fireResist + defence.fireResistOvercap}%)`}
-          valueClass={resColor(defence.fireResist, defence.fireMaxResist)}
+          valueClass="num-fire"
         />
         <StatRow
           label={t(locale, 'sidebar.coldRes')}
           value={`${defence.coldResist}%`}
           sub={`(${defence.coldResist + defence.coldResistOvercap}%)`}
-          valueClass={resColor(defence.coldResist, defence.coldMaxResist)}
+          valueClass="num-cold"
         />
         <StatRow
           label={t(locale, 'sidebar.lightningRes')}
           value={`${defence.lightningResist}%`}
           sub={`(${defence.lightningResist + defence.lightningResistOvercap}%)`}
-          valueClass={resColor(defence.lightningResist, defence.lightningMaxResist)}
+          valueClass="num-lightning"
         />
         <StatRow
           label={t(locale, 'sidebar.chaosRes')}
           value={`${defence.chaosResist}%`}
-          valueClass={defence.chaosResist >= 75 ? 'text-purple-300' : defence.chaosResist >= 0 ? 'text-zinc-200' : 'text-rose-400'}
+          valueClass={defence.chaosResist >= 0 ? 'num-chaos' : 'text-rose-400'}
         />
 
         <div className="text-[10px] uppercase tracking-wider text-zinc-400 font-semibold border-t border-[#232838] pt-2 mt-2 mb-1">
