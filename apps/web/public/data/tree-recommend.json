@@ -1,0 +1,104 @@
+{
+  "schema": "poe2bd/tree-recommend@1",
+  "generatedAt": "2026-12-08T16:23:57.848Z",
+  "layerLabel": "推测（本项目推荐）",
+  "disclaimer": "自算，非官方数据，仅供参考",
+  "algorithm": "poe2bd repo-a src/tree.mjs recommendNodes：gaps.json 缺口 → 树词缀匹配候选 → 每点收益 value/(distance+1) 排序；只取距离≤3 的前 3 条",
+  "source": {
+    "gaps": "poe2bd/repo-a/data/gaps.json",
+    "build": "poe2bd/repo-a/data/bd.json",
+    "tree": "poe2bd/repo-a/data/tree-0_5.json"
+  },
+  "weights": [
+    {
+      "stat": "life_plus_es",
+      "label": "生命/护盾",
+      "weight": 3
+    },
+    {
+      "stat": "res_fire",
+      "label": "火抗",
+      "weight": 3
+    },
+    {
+      "stat": "res_cold",
+      "label": "冰抗",
+      "weight": 3
+    },
+    {
+      "stat": "res_chaos",
+      "label": "混沌抗",
+      "weight": 2
+    },
+    {
+      "stat": "dps",
+      "label": "输出（面板 DPS）",
+      "weight": 2
+    }
+  ],
+  "accounting": {
+    "currentPoints": 27,
+    "pickedCandidates": 7,
+    "added": 3,
+    "why": "27 已点 + 7 候选 = 34 的历史展示口径；其中只有 3 条被算法判为真推荐，4 条因成本过高不建议"
+  },
+  "nodes": [
+    {
+      "id": "62984",
+      "name": "Mindful Awareness",
+      "type": "notable",
+      "distance": 2,
+      "cost": 3,
+      "value": 24,
+      "perPoint": 8,
+      "reason": "补生命/护盾（差 2972）：该节点 24% increased maximum Energy Shield；从已点节点过来还需途经约 1 个连接节点，最短路径未展开"
+    },
+    {
+      "id": "21336",
+      "name": "Evasion and Energy Shield",
+      "type": "small",
+      "distance": 1,
+      "cost": 2,
+      "value": 12,
+      "perPoint": 6,
+      "reason": "补生命/护盾（差 2972）：该节点 12% increased maximum Energy Shield；与已点节点直接相邻"
+    },
+    {
+      "id": "24475",
+      "name": "Chaos Resistance",
+      "type": "small",
+      "distance": 3,
+      "cost": 4,
+      "value": 7,
+      "perPoint": 1.75,
+      "reason": "补混沌抗（差 75）：该节点 +7% to Chaos Resistance；从已点节点过来还需途经约 2 个连接节点，最短路径未展开"
+    }
+  ],
+  "rejected": [
+    {
+      "id": "59759",
+      "name": "Chayula's Gift",
+      "perPoint": 2,
+      "why": "点数成本 5 点（距离 4）：每点收益只有 2，按当前点数属于亏本买卖，不建议凑"
+    },
+    {
+      "id": "9928",
+      "name": "Embracing Frost",
+      "perPoint": 1.22,
+      "why": "点数成本 9 点（距离 8）：每点收益只有 1.22，按当前点数属于亏本买卖，不建议凑"
+    },
+    {
+      "id": "59657",
+      "name": "First Teachings of the Keeper",
+      "perPoint": 0.71,
+      "why": "点数成本 7 点（距离 6）：每点收益只有 0.71，按当前点数属于亏本买卖，不建议凑"
+    },
+    {
+      "id": "49356",
+      "name": "First Principle of the Hollow",
+      "perPoint": 0.63,
+      "why": "点数成本 8 点（距离 7）：每点收益只有 0.63，按当前点数属于亏本买卖，不建议凑"
+    }
+  ],
+  "edgeRule": "运行时只取官方 adjacency 中两端都在 recommended 节点集合里的真边；不寻路、不补断口"
+}
