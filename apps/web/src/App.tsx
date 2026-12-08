@@ -363,7 +363,7 @@ export function App() {
         : String(mobileDps);
 
   return (
-    <div className="h-[100dvh] w-screen flex flex-col bg-[#0b0d12] text-zinc-100 overflow-hidden">
+    <div className="h-[100dvh] w-screen flex flex-col bg-[var(--bg-0)] text-zinc-100 overflow-hidden">
       <TopBar onOpenCommandPalette={() => openCommandPalette('command')} onOpenLabs={openLabs} />
         <CheckupStrip />
         <CheckupDrawer />
@@ -381,7 +381,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setMobileStatsOpen(false)}
-                className="absolute top-2 right-2 z-20 p-1.5 rounded bg-[#181e2f] border border-[#2d354d] text-zinc-300 cursor-pointer"
+                className="absolute top-2 right-2 z-20 p-1.5 rounded bg-[var(--bg-2)] border border-[var(--line-2)] text-zinc-300 cursor-pointer"
                 aria-label="Close stats drawer"
               >
                 <X className="w-4 h-4" />
@@ -397,7 +397,7 @@ export function App() {
 
         <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
           {/* PoB Navigation Tab Strip */}
-          <nav className="h-10 shrink-0 border-b border-[#232838] bg-[#10131c] px-2 md:px-3 flex items-center gap-1 overflow-x-auto select-none">
+          <nav className="h-10 shrink-0 border-b border-[var(--line-0)] bg-[var(--bg-1)] px-2 md:px-3 flex items-center gap-1 overflow-x-auto select-none">
             <button
               type="button"
               onClick={() => setMobileStatsOpen(true)}
@@ -416,8 +416,8 @@ export function App() {
                   onClick={() => setActiveTab(id)}
                   className={`flex items-center gap-1.5 px-2.5 md:px-3 py-1.5 rounded-t text-xs font-semibold transition border-b-2 cursor-pointer whitespace-nowrap shrink-0 ${
                     active
-                      ? 'border-amber-400 text-amber-200 bg-[#171c29]'
-                      : 'border-transparent text-zinc-400 hover:text-zinc-200 hover:bg-[#141824]'
+                      ? 'border-amber-400 text-amber-200 bg-[var(--bg-2)]'
+                      : 'border-transparent text-zinc-400 hover:text-zinc-200 hover:bg-[var(--bg-hover)]'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -428,7 +428,7 @@ export function App() {
           </nav>
 
           {/* Active Workspace View */}
-          <div className="flex-1 min-h-0 overflow-hidden relative bg-[#0b0d12]">
+          <div className="flex-1 min-h-0 overflow-hidden relative bg-[var(--bg-0)]">
             {hashToast && (
               <div className="absolute top-12 right-2 md:top-3 md:right-3 z-50 rounded-md bg-emerald-950/90 border border-emerald-500/50 px-3 py-1.5 text-xs text-emerald-200 shadow-lg pointer-events-none">
                 {uiText(locale, `已从分享链接加载：${hashToast}`, `Loaded shared build: ${hashToast}`)}

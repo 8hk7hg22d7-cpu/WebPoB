@@ -8,6 +8,8 @@ import { brandAttribution, brandName } from '../branding';
 import { lazyWithRetry } from '../utils/lazyWithRetry';
 import { useAppUpdateChecker } from '../utils/updateChecker';
 import { GitHubStarButton } from './GitHubStarButton';
+import { useTheme } from '../theme/ThemeProvider';
+import { THEMES, type ThemeChoice } from '../theme/tokens';
 
 const BuildLibraryModal = lazyWithRetry(() =>
   import('./BuildLibraryModal').then((m) => ({ default: m.BuildLibraryModal })),
@@ -58,6 +60,7 @@ export function TopBar({ onOpenCommandPalette, onOpenLabs }: TopBarProps = {}) {
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [updateModalOpen, setUpdateModalOpen] = useState(false);
   const [cardMenuOpen, setCardMenuOpen] = useState(false);
+  const { choice: themeChoice, setChoice: setThemeChoice } = useTheme();
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copiedUrl, setCopiedUrl] = useState(false);
@@ -182,6 +185,22 @@ export function TopBar({ onOpenCommandPalette, onOpenLabs }: TopBarProps = {}) {
           >
             {copiedUrl ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Link2 className="w-3.5 h-3.5" />}
           </button>
+          <label className="theme-select-wrap" title={uiText(locale, '主题配色', 'Theme')}>
+            <select
+              className="theme-select"
+              data-testid="theme-select"
+              aria-label={uiText(locale, '主题配色', 'Theme')}
+              value={themeChoice}
+              onChange={(event) => setThemeChoice(event.target.value as ThemeChoice)}
+            >
+              <option value="system">{uiText(locale, '跟随系统', 'System')}</option>
+              {THEMES.map((theme) => (
+                <option key={theme.id} value={theme.id}>
+                  {locale === 'en' ? theme.labelEn : theme.labelZh}
+                </option>
+              ))}
+            </select>
+          </label>
           <div className="relative">
             <button
               type="button"
