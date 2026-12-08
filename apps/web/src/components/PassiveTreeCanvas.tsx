@@ -32,6 +32,7 @@ import {
 import { resolveJewelRadiusSpec } from '../utils/jewelRadius';
 import { canAllocateDisconnectedNode, resolveEntwinedRealitiesRings } from '../utils/passiveJumpAlloc';
 import { filterRefTreeEdges } from '../utils/refTreeEdges';
+import { buildRecommendLayer } from '../utils/recommendLayer';
 import {
   findShortestPathToNode,
   getAllClusterNotables,
@@ -771,6 +772,49 @@ export function PassiveTreeCanvas() {
     );
     return { edges, targets: refIds.size };
   }, [edgeList, refOnlySet, refOverlapSet]);
+
+  // #63 第三层：本项目推荐（自算，非官方数据）——推荐节点 − 我已点，再只取官方邻接真边。
+  type TreeRecommendNode = { id: number | string; name?: string };
+  const [treeRecommend, setTreeRecommend] = useState<TreeRecommendNode[]>([]);
+  const [treeRecommendMeta, setTreeRecommendMeta] = useState<{ disclaimer?: string; generatedAt?: string } | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('data/tree-recommend.json', { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (cancelled || !data || !Array.isArray(data.nodes)) return;
+        setTreeRecommend(data.nodes as TreeRecommendNode[]);
+        setTreeRecommendMeta({ disclaimer: data.disclaimer, generatedAt: data.generatedAt });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const recommendLayer = useMemo(
+    () => buildRecommendLayer(edgeList, treeRecommend, sharedSet),
+    [edgeList, treeRecommend, sharedSet],
+  );
+  const recommendNodeSet = useMemo(
+    () => new Set(recommendLayer.nodes.map((node) => String(node.id))),
+    [recommendLayer],
+  );
+
+  useEffect(() => {
+    if (recommendLayer.nodes.length === 0) return;
+    const payload = {
+      layer: 'recommended',
+      disclaimer: treeRecommendMeta?.disclaimer ?? '自算，非官方数据，仅供参考',
+      generatedAt: treeRecommendMeta?.generatedAt ?? null,
+      nodes: recommendLayer.nodes.map((node) => String(node.id)),
+      edges: recommendLayer.edges.map((edge) => [String(edge.a.id), String(edge.b.id)]),
+    };
+    (globalThis as unknown as Record<string, unknown>).__webpobRecommended = payload;
+    // eslint-disable-next-line no-console
+    console.info('[recommend-layer] 本项目推荐（自算）', JSON.stringify(payload));
+  }, [recommendLayer, treeRecommendMeta]);
 
   const cancelCameraAnimation = useCallback(() => {
     if (cameraAnimRef.current !== null) {
@@ -1821,6 +1865,27 @@ export function PassiveTreeCanvas() {
       ctx.restore();
     }
 
+    // #63 第三层：本项目推荐（自算）——紫色半透明，只画「推荐 − 我已点」的官方真边；不寻路、不跨层。
+    if (recommendLayer.edges.length > 0) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(167, 139, 250, 0.55)';
+      ctx.lineWidth = 4.5 * invZoom;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      for (const edge of recommendLayer.edges) {
+        if (edge.sameOrbitArc && edge.cx !== undefined && edge.cy !== undefined && edge.r !== undefined) {
+          ctx.moveTo(edge.a.x, edge.a.y);
+          ctx.arc(edge.cx, edge.cy, edge.r, edge.startAngle!, edge.endAngle!, edge.counterclockwise);
+        } else {
+          ctx.moveTo(edge.a.x, edge.a.y);
+          ctx.lineTo(edge.b.x, edge.b.y);
+        }
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
     // Draw highlighted / allocated edges on top
     for (const { edge, color, dashed } of activeEdges) {
       ctx.beginPath();
@@ -1981,6 +2046,17 @@ export function PassiveTreeCanvas() {
         ctx.fill();
         ctx.strokeStyle = 'rgba(125, 211, 252, 0.95)';
         ctx.lineWidth = Math.max(4, 2 * invZoom);
+        ctx.stroke();
+      }
+
+      // #63 第三层：本项目推荐（自算）——紫色光环；已经点亮的节点不涂紫（紫层只画「推荐 − 已点」）
+      if (recommendNodeSet.has(String(node.id))) {
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, r + 15 * (isOfficialFull ? 2 : 0.7), 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(167, 139, 250, 0.22)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(167, 139, 250, 0.9)';
+        ctx.lineWidth = Math.max(3, 1.6 * invZoom);
         ctx.stroke();
       }
 
@@ -2372,6 +2448,8 @@ export function PassiveTreeCanvas() {
     refOnlySet,
     refOverlapSet,
     refTreePath,
+    recommendLayer,
+    recommendNodeSet,
     highlightedNodeId,
   ]);
 
@@ -2817,6 +2895,24 @@ export function PassiveTreeCanvas() {
 
   return (
     <div ref={containerRef} className="relative flex-1 w-full h-full overflow-hidden select-none">
+      {/* #63 三层图例：官方两层 + 推测一层，颜色与措辞必须能区分 */}
+      <div
+        data-testid="tree-layer-legend"
+        className="pointer-events-none absolute bottom-3 left-3 z-20 rounded-md border border-white/10 bg-[#0b0d12]/85 px-2.5 py-2 text-[10px] leading-5 text-zinc-300 backdrop-blur-sm"
+      >
+        <div className="flex items-center gap-1.5">
+          <span className="inline-block h-2 w-2 rounded-full bg-[#e8b923]" />
+          <span>{uiText(locale, '我的加点（官方导入）', 'My build (official import)', '我的加點（官方匯入）')}</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="inline-block h-[3px] w-3 rounded-full bg-[#7dd3fc]/70" />
+          <span>{uiText(locale, '参照 BD（官方导入）', 'Reference build (official import)', '參照 BD（官方匯入）')}</span>
+        </div>
+        <div className="flex items-center gap-1.5">
+          <span className="inline-block h-[3px] w-3 rounded-full bg-[#a78bfa]" />
+          <span>{uiText(locale, '本项目推荐（自算，非官方数据，仅供参考）', 'This project suggestion (self-computed, not official, for reference only)', '本專案推薦（自算，非官方資料，僅供參考）')}</span>
+        </div>
+      </div>
       {workshopSocket !== null && build.game === 'poe2' && <Suspense fallback={null}><Poe2Workshop socketNodeId={workshopSocket || undefined} onClose={closeWorkshop} onOpenPicker={nodeId => { setWorkshopSocket(null); setJewelModalNodeId(nodeId); }} /></Suspense>}
       {anointOpen && <Suspense fallback={null}><AnointSelectorModal onClose={closeAnoint} /></Suspense>}
       {tattooOpen && build.game === 'poe1' && <Suspense fallback={null}><TattooNodeModal onClose={closeTattoo} /></Suspense>}
@@ -4648,6 +4744,37 @@ export function PassiveTreeCanvas() {
               {hoveredNode.kind}
             </span>
           </div>
+
+          {(() => {
+            const hoveredId = String(hoveredNode.id);
+            const layer = sharedSet.has(hoveredNode.id)
+              ? {
+                  label: uiText(locale, '官方（我的加点）', 'Official (my build)', '官方（我的加點）'),
+                  cls: 'border-amber-500/40 bg-amber-500/15 text-amber-200',
+                  testid: 'my',
+                }
+              : refOnlySet.has(hoveredId) || refOverlapSet.has(hoveredId)
+                ? {
+                    label: uiText(locale, '官方（参照 BD）', 'Official (reference build)', '官方（參照 BD）'),
+                    cls: 'border-sky-400/40 bg-sky-500/15 text-sky-200',
+                    testid: 'ref',
+                  }
+                : recommendNodeSet.has(hoveredId)
+                  ? {
+                      label: uiText(locale, '推测（本项目推荐）', 'Heuristic (this project)', '推測（本專案推薦）'),
+                      cls: 'border-purple-400/40 bg-purple-500/15 text-purple-200',
+                      testid: 'recommend',
+                    }
+                  : null;
+            return layer ? (
+              <div
+                data-testid={`tree-node-layer-${layer.testid}`}
+                className={`mb-2 inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] ${layer.cls}`}
+              >
+                {layer.label}
+              </div>
+            ) : null;
+          })()}
 
           <div className="space-y-1 text-sky-200/95">
             {timelessAnn && isTimelessReplace ? (
