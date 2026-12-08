@@ -31,6 +31,7 @@ import {
 } from '@webpob/core';
 import { resolveJewelRadiusSpec } from '../utils/jewelRadius';
 import { canAllocateDisconnectedNode, resolveEntwinedRealitiesRings } from '../utils/passiveJumpAlloc';
+import { filterRefTreeEdges } from '../utils/refTreeEdges';
 import {
   findShortestPathToNode,
   getAllClusterNotables,
@@ -755,68 +756,20 @@ export function PassiveTreeCanvas() {
     [build.tree.weaponSet2NodeIds, tree],
   );
 
-  // #55 参照 BD 的连线：把「参照已点」串成连通子树。
-  // 树形图里「从一个端点 BFS 得到父指针，再把其余端点回溯到根」的边并集，就是连接这些端点的最小子树；
-  // 过路节点只画线、不改样式（依然按未点渲染）。4,100 节点的 BFS 在一次点击内完成（毫秒级）。
+  // #63 参照 BD 的连线：只画「两端都在参照已点」的真实相邻边；不连通就留断口。
+  // 天赋树是图不是树：BFS 最短路会穿过无关集群（用户看到的乱连/瞎连），所以这里不做连通补线。
   const refTreePath = useMemo(() => {
     const refIds = new Set<string>();
     for (const id of refOnlySet) refIds.add(id);
     for (const id of refOverlapSet) refIds.add(id);
-    if (refIds.size < 2) return { edges: [] as EdgeRecord[], passThrough: 0, targets: 0 };
+    if (refIds.size < 2) return { edges: [] as EdgeRecord[], targets: 0 };
 
-    const adj = new Map<number, number[]>();
-    for (const edge of edgeList) {
-      const a = edge.a.id;
-      const b = edge.b.id;
-      const la = adj.get(a);
-      if (la) la.push(b);
-      else adj.set(a, [b]);
-      const lb = adj.get(b);
-      if (lb) lb.push(a);
-      else adj.set(b, [a]);
-    }
-
-    const targets = [...refIds].map(Number).filter((id) => adj.has(id));
-    if (targets.length < 2) return { edges: [] as EdgeRecord[], passThrough: 0, targets: targets.length };
-
-    const edgeKey = (a: number, b: number) => (a < b ? `${a}-${b}` : `${b}-${a}`);
-    const edgeByKey = new Map<string, EdgeRecord>();
-    for (const edge of edgeList) edgeByKey.set(edgeKey(edge.a.id, edge.b.id), edge);
-
-    const root = targets[0]!;
-    const parent = new Map<number, number>();
-    parent.set(root, -1);
-    const queue: number[] = [root];
-    for (let head = 0; head < queue.length; head += 1) {
-      const cur = queue[head]!;
-      for (const next of adj.get(cur) ?? []) {
-        if (parent.has(next)) continue;
-        parent.set(next, cur);
-        queue.push(next);
-      }
-    }
-
-    const usedEdges = new Map<string, EdgeRecord>();
-    const usedNodes = new Set<number>(targets);
-    for (const target of targets) {
-      let cur = target;
-      for (let guard = 0; cur !== root && parent.has(cur) && guard < 20000; guard += 1) {
-        const prev = parent.get(cur)!;
-        usedNodes.add(prev);
-        const key = edgeKey(prev, cur);
-        const rec = edgeByKey.get(key);
-        if (rec) usedEdges.set(key, rec);
-        cur = prev;
-      }
-    }
-
-    const passThrough = [...usedNodes].filter((id) => !refIds.has(String(id))).length;
-    const edges = [...usedEdges.values()];
+    const edges = filterRefTreeEdges(edgeList, refIds);
     // eslint-disable-next-line no-console
     console.info(
-      `[ref-compare] 参照蓝线：${edges.length} 条边 / 端点 ${targets.length} 个 / 过路节点 ${passThrough} 个`,
+      `[ref-compare] 参照蓝线：${edges.length} 条真边（两端都在参照已点）/ 补出的路径 0 条`,
     );
-    return { edges, passThrough, targets: targets.length };
+    return { edges, targets: refIds.size };
   }, [edgeList, refOnlySet, refOverlapSet]);
 
   const cancelCameraAnimation = useCallback(() => {
