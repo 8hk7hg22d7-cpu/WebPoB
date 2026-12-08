@@ -188,7 +188,7 @@ export function TopBar({ onOpenCommandPalette, onOpenLabs }: TopBarProps = {}) {
           <label className="theme-select-wrap" title={uiText(locale, '主题配色', 'Theme')}>
             <select
               className="theme-select"
-              data-testid="theme-select"
+              data-testid="theme-select-mobile"
               aria-label={uiText(locale, '主题配色', 'Theme')}
               value={themeChoice}
               onChange={(event) => setThemeChoice(event.target.value as ThemeChoice)}
@@ -819,7 +819,23 @@ export function TopBar({ onOpenCommandPalette, onOpenLabs }: TopBarProps = {}) {
           <span className="hidden 2xl:inline">{t(locale, 'topbar.newBuild')}</span>
         </button>
 
-        <div className="relative">
+                  <label className="theme-select-wrap mr-1" title={uiText(locale, '主题配色', 'Theme')}>
+            <select
+              className="theme-select"
+              data-testid="theme-select"
+              aria-label={uiText(locale, '主题配色', 'Theme')}
+              value={themeChoice}
+              onChange={(event) => setThemeChoice(event.target.value as ThemeChoice)}
+            >
+              <option value="system">{uiText(locale, '跟随系统', 'System')}</option>
+              {THEMES.map((theme) => (
+                <option key={theme.id} value={theme.id}>
+                  {locale === 'en' ? theme.labelEn : theme.labelZh}
+                </option>
+              ))}
+            </select>
+          </label>
+<div className="relative">
           <button
             type="button"
             onClick={() => setLangMenuOpen((v) => !v)}
