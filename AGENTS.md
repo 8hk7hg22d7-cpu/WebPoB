@@ -1,3 +1,5 @@
+> **Repository split — read first: [docs/REPO-BOUNDARY.md](docs/REPO-BOUNDARY.md)** — user-facing UI lives only in `apps/web`; data/analysis/reports live in `poe2-bd-optimizer`; `poe2-bd-optimizer/web/` is a frozen prototype (no new UI there).
+
 # AGENTS.md — `WebPoB` Engineering, Privacy, Testing & Release Standard
 
 This document is binding for all AI Agents (Codex, Claude, Antigravity, Orca Workers) operating in the public `WebPoB` repository. Private data extraction, staging QA ops, and internal procedures live in the maintainer runbook outside this repo.
