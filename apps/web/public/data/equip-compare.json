@@ -1,0 +1,3010 @@
+{
+  "schema": "poe2bd/equip-compare@1",
+  "capturedAt": "2026-12-07T09:15:58.855Z",
+  "generatedAt": "2026-12-07T09:19:04.415Z",
+  "glossaryVersion": "1",
+  "slots": [
+    {
+      "slot": "胸甲",
+      "self": {
+        "name": "Foe Pelt",
+        "base": "Vagabond Armour",
+        "rarity": "rare",
+        "ilvl": 27,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "+12 to Armour",
+            "stat": "armour",
+            "value": 12,
+            "source": "item"
+          },
+          {
+            "text": "+6 to Evasion Rating",
+            "stat": "evasion",
+            "value": 6,
+            "source": "item"
+          },
+          {
+            "text": "+14 to Dexterity",
+            "stat": "attribute_dex",
+            "value": 14,
+            "source": "item"
+          },
+          {
+            "text": "+19% to Fire Resistance",
+            "stat": "resist_fire",
+            "value": 19,
+            "source": "item"
+          },
+          {
+            "text": "+15% to Lightning Resistance",
+            "stat": "resist_lightning",
+            "value": 15,
+            "source": "item"
+          }
+        ]
+      },
+      "ref": {
+        "name": "Briskwrap",
+        "base": "Rhoahide Coat",
+        "rarity": "unique",
+        "ilvl": 56,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "65% increased Evasion Rating",
+            "stat": "evasion_pct",
+            "value": 65,
+            "source": "item"
+          },
+          {
+            "text": "49% increased Flask Life Recovery rate",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "51% increased Flask Mana Recovery rate",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "+23 to Dexterity",
+            "stat": "attribute_dex",
+            "value": 23,
+            "source": "item"
+          },
+          {
+            "text": "+25% to Cold Resistance",
+            "stat": "resist_cold",
+            "value": 25,
+            "source": "item"
+          },
+          {
+            "text": "Gain Deflection Rating equal to 28% of Evasion Rating",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "diff": [
+        {
+          "stat": "resist_fire",
+          "self": 19,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+19% to Fire Resistance"
+          ],
+          "refLines": [],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "resist_lightning",
+          "self": 15,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+15% to Lightning Resistance"
+          ],
+          "refLines": [],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "resist_cold",
+          "self": null,
+          "ref": 25,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "+25% to Cold Resistance"
+          ],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "armour",
+          "self": 12,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+12 to Armour"
+          ],
+          "refLines": [],
+          "coarseGroup": "护甲"
+        },
+        {
+          "stat": "evasion",
+          "self": 6,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+6 to Evasion Rating"
+          ],
+          "refLines": [],
+          "coarseGroup": "闪避"
+        },
+        {
+          "stat": "evasion_pct",
+          "self": null,
+          "ref": 65,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "65% increased Evasion Rating"
+          ],
+          "coarseGroup": "闪避"
+        },
+        {
+          "stat": "attribute_dex",
+          "self": 14,
+          "ref": 23,
+          "state": "baseMismatch",
+          "delta": -9,
+          "levelGap": true,
+          "selfLines": [
+            "+14 to Dexterity"
+          ],
+          "refLines": [
+            "+23 to Dexterity"
+          ],
+          "coarseGroup": "属性"
+        },
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "49% increased Flask Life Recovery rate",
+            "51% increased Flask Mana Recovery rate",
+            "Gain Deflection Rating equal to 28% of Evasion Rating"
+          ],
+          "coarseGroup": "其他"
+        }
+      ],
+      "baseSame": false,
+      "levelGap": true,
+      "coarse": [
+        {
+          "coarse": "抗性",
+          "self": 34,
+          "ref": 25,
+          "delta": 9,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "护甲",
+          "self": 12,
+          "ref": null,
+          "delta": null,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "闪避",
+          "self": 6,
+          "ref": 65,
+          "delta": -59,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "属性",
+          "self": 14,
+          "ref": 23,
+          "delta": -9,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        }
+      ],
+      "verdict": "unknown",
+      "reason": "基底不同（我 Vagabond Armour / 他 Rhoahide Coat），词缀不可一一对应，只按类别粗对",
+      "confidence": "inferred",
+      "unverified": [],
+      "notes": [
+        "levelgap-ilvl-only"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "药剂2",
+      "self": {
+        "name": "Compact Giant Mana Flask of the Continuous",
+        "base": "(未知基底)",
+        "rarity": "magic",
+        "ilvl": 26,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "50% increased Amount Recovered",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "35% increased Charges gained",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "ref": {
+        "name": "(未命名)",
+        "base": "(未知基底)",
+        "rarity": "normal",
+        "ilvl": null,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": []
+      },
+      "diff": [
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "onlySelf",
+          "delta": null,
+          "levelGap": false,
+          "selfLines": [
+            "50% increased Amount Recovered",
+            "35% increased Charges gained"
+          ],
+          "refLines": []
+        }
+      ],
+      "baseSame": true,
+      "levelGap": false,
+      "coarse": [],
+      "verdict": "unknown",
+      "reason": "仅一边有词条数据，不作结论",
+      "confidence": "inferred",
+      "unverified": [
+        "参照未采集该槽",
+        "仅一边有词条数据"
+      ],
+      "notes": [
+        "levelgap-none"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "手套",
+      "self": {
+        "name": "Wrath Grip",
+        "base": "Stitched Gloves",
+        "rarity": "rare",
+        "ilvl": 23,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "{enchant}{rune}Bonded: +30 to maximum Life",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "{enchant}{rune}Bonded: +30 to maximum Mana",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "{enchant}{rune}Gain 3 Life per Enemy Hit with Attacks",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "{enchant}{rune}Gain 1 Mana per Enemy Hit with Attacks",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Adds 4 to 5 Cold damage to Attacks",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "+26 to maximum Mana",
+            "stat": "mana",
+            "value": 26,
+            "source": "item"
+          },
+          {
+            "text": "Gain 3 Life per Enemy Hit with Attacks",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "ref": {
+        "name": "Aerisvane's Wings",
+        "base": "Fists of Stone",
+        "rarity": "unique",
+        "ilvl": 80,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "Has +3 to Evasion Rating per player level",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Has +1 to maximum Energy Shield per player level",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "14% more Global Evasion Rating and Energy Shield",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "10% chance to gain Onslaught for 4 seconds on Hit",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "20% increased Cooldown Recovery Rate",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Deal Double Damage to Enemies that are on Full Life",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "diff": [
+        {
+          "stat": "mana",
+          "self": 26,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+26 to maximum Mana"
+          ],
+          "refLines": [],
+          "coarseGroup": "生命"
+        },
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "{enchant}{rune}Bonded: +30 to maximum Life",
+            "{enchant}{rune}Bonded: +30 to maximum Mana",
+            "{enchant}{rune}Gain 3 Life per Enemy Hit with Attacks",
+            "{enchant}{rune}Gain 1 Mana per Enemy Hit with Attacks",
+            "Adds 4 to 5 Cold damage to Attacks",
+            "Gain 3 Life per Enemy Hit with Attacks"
+          ],
+          "refLines": [
+            "Has +3 to Evasion Rating per player level",
+            "Has +1 to maximum Energy Shield per player level",
+            "14% more Global Evasion Rating and Energy Shield",
+            "10% chance to gain Onslaught for 4 seconds on Hit",
+            "20% increased Cooldown Recovery Rate",
+            "Deal Double Damage to Enemies that are on Full Life"
+          ],
+          "coarseGroup": "其他"
+        }
+      ],
+      "baseSame": false,
+      "levelGap": true,
+      "coarse": [
+        {
+          "coarse": "生命",
+          "self": 26,
+          "ref": null,
+          "delta": null,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        }
+      ],
+      "verdict": "unknown",
+      "reason": "基底不同（我 Stitched Gloves / 他 Fists of Stone），词缀不可一一对应，只按类别粗对",
+      "confidence": "inferred",
+      "unverified": [],
+      "notes": [
+        "levelgap-ilvl-only"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "项链",
+      "self": {
+        "name": "Tempest Braid",
+        "base": "Jade Amulet",
+        "rarity": "rare",
+        "ilvl": 8,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "+15 to Dexterity",
+            "stat": "attribute_dex",
+            "value": 15,
+            "source": "item"
+          },
+          {
+            "text": "+16 to maximum Life",
+            "stat": "life",
+            "value": 16,
+            "source": "item"
+          },
+          {
+            "text": "+17 to maximum Mana",
+            "stat": "mana",
+            "value": 17,
+            "source": "item"
+          },
+          {
+            "text": "+2 to all Attributes",
+            "stat": "attribute_all",
+            "value": 2,
+            "source": "item"
+          },
+          {
+            "text": "+5 to Dexterity",
+            "stat": "attribute_dex",
+            "value": 5,
+            "source": "item"
+          }
+        ]
+      },
+      "ref": {
+        "name": "Viper Torc",
+        "base": "Solar Amulet",
+        "rarity": "rare",
+        "ilvl": 80,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "+15 to Spirit",
+            "stat": "spirit",
+            "value": 15,
+            "source": "item"
+          },
+          {
+            "text": "+208 to Accuracy Rating",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "+61 to maximum Energy Shield",
+            "stat": "energy_shield",
+            "value": 61,
+            "source": "item"
+          },
+          {
+            "text": "12% increased Rarity of Items found",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "32% increased Critical Hit Chance",
+            "stat": "crit_chance_inc",
+            "value": 32,
+            "source": "item"
+          },
+          {
+            "text": "39% increased Critical Damage Bonus",
+            "stat": "crit_multi",
+            "value": 39,
+            "source": "item"
+          },
+          {
+            "text": "+18% to all Elemental Resistances",
+            "stat": "resist_all",
+            "value": 18,
+            "source": "item"
+          },
+          {
+            "text": "Corrupted",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "diff": [
+        {
+          "stat": "life",
+          "self": 16,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+16 to maximum Life"
+          ],
+          "refLines": [],
+          "coarseGroup": "生命"
+        },
+        {
+          "stat": "mana",
+          "self": 17,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+17 to maximum Mana"
+          ],
+          "refLines": [],
+          "coarseGroup": "生命"
+        },
+        {
+          "stat": "spirit",
+          "self": null,
+          "ref": 15,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "+15 to Spirit"
+          ],
+          "coarseGroup": "生命"
+        },
+        {
+          "stat": "energy_shield",
+          "self": null,
+          "ref": 61,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "+61 to maximum Energy Shield"
+          ],
+          "coarseGroup": "生命"
+        },
+        {
+          "stat": "resist_all",
+          "self": null,
+          "ref": 18,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "+18% to all Elemental Resistances"
+          ],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "resist_fire",
+          "self": null,
+          "ref": 18,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "+18% to all Elemental Resistances"
+          ],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "resist_cold",
+          "self": null,
+          "ref": 18,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "+18% to all Elemental Resistances"
+          ],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "resist_lightning",
+          "self": null,
+          "ref": 18,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "+18% to all Elemental Resistances"
+          ],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "crit_chance_inc",
+          "self": null,
+          "ref": 32,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "32% increased Critical Hit Chance"
+          ],
+          "coarseGroup": "伤害"
+        },
+        {
+          "stat": "crit_multi",
+          "self": null,
+          "ref": 39,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "39% increased Critical Damage Bonus"
+          ],
+          "coarseGroup": "伤害"
+        },
+        {
+          "stat": "attribute_dex",
+          "self": 22,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+15 to Dexterity",
+            "+2 to all Attributes",
+            "+5 to Dexterity"
+          ],
+          "refLines": [],
+          "coarseGroup": "属性"
+        },
+        {
+          "stat": "attribute_all",
+          "self": 2,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+2 to all Attributes"
+          ],
+          "refLines": [],
+          "coarseGroup": "属性"
+        },
+        {
+          "stat": "attribute_str",
+          "self": 2,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+2 to all Attributes"
+          ],
+          "refLines": [],
+          "coarseGroup": "属性"
+        },
+        {
+          "stat": "attribute_int",
+          "self": 2,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+2 to all Attributes"
+          ],
+          "refLines": [],
+          "coarseGroup": "属性"
+        },
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "+208 to Accuracy Rating",
+            "12% increased Rarity of Items found",
+            "Corrupted"
+          ],
+          "coarseGroup": "其他"
+        }
+      ],
+      "baseSame": false,
+      "levelGap": true,
+      "coarse": [
+        {
+          "coarse": "生命",
+          "self": 33,
+          "ref": 76,
+          "delta": -43,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "抗性",
+          "self": null,
+          "ref": 54,
+          "delta": null,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "伤害",
+          "self": null,
+          "ref": 71,
+          "delta": null,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "属性",
+          "self": 26,
+          "ref": null,
+          "delta": null,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        }
+      ],
+      "verdict": "unknown",
+      "reason": "基底不同（我 Jade Amulet / 他 Solar Amulet），词缀不可一一对应，只按类别粗对",
+      "confidence": "inferred",
+      "unverified": [],
+      "notes": [
+        "levelgap-ilvl-only"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "武器",
+      "self": {
+        "name": "Foe Edge",
+        "base": "Winged Spear",
+        "rarity": "rare",
+        "ilvl": 21,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "{enchant}{rune}Adds 1 to 20 Lightning Damage",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "{enchant}{rune}Bonded: 30% increased Magnitude of Shock you inflict",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Grants Skill: Spear Throw",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "66% increased Physical Damage",
+            "stat": "damage_inc_physical",
+            "value": 66,
+            "source": "item"
+          },
+          {
+            "text": "Adds 1 to 30 Lightning Damage",
+            "stat": "damage_added_lightning",
+            "value": 15.5,
+            "source": "item"
+          },
+          {
+            "text": "20% increased Elemental Damage with Attacks",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Leeches 5.46% of Physical Damage as Mana",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Gain 5 Mana per enemy killed",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Causes 40% increased Stun Buildup",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "ref": {
+        "name": "Skysliver",
+        "base": "Winged Spear",
+        "rarity": "unique",
+        "ilvl": 81,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "{enchant}{rune}10% increased Attack Speed",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Grants Skill: Spear Throw",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "No Physical Damage",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Adds 1 to 80 Lightning Damage",
+            "stat": "damage_added_lightning",
+            "value": 40.5,
+            "source": "item"
+          },
+          {
+            "text": "26% increased Attack Speed",
+            "stat": "attack_speed",
+            "value": 26,
+            "source": "item"
+          },
+          {
+            "text": "98% increased chance to Shock",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Rolls only the minimum or maximum Damage value for each Damage Type",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Corrupted",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "diff": [
+        {
+          "stat": "damage_added_lightning",
+          "self": 15.5,
+          "ref": 40.5,
+          "state": "bothDiff",
+          "delta": -25,
+          "levelGap": true,
+          "selfLines": [
+            "Adds 1 to 30 Lightning Damage"
+          ],
+          "refLines": [
+            "Adds 1 to 80 Lightning Damage"
+          ]
+        },
+        {
+          "stat": "damage_inc_physical",
+          "self": 66,
+          "ref": null,
+          "state": "onlySelf",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "66% increased Physical Damage"
+          ],
+          "refLines": []
+        },
+        {
+          "stat": "attack_speed",
+          "self": null,
+          "ref": 26,
+          "state": "onlyRef",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "26% increased Attack Speed"
+          ]
+        },
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "bothSame",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "{enchant}{rune}Adds 1 to 20 Lightning Damage",
+            "{enchant}{rune}Bonded: 30% increased Magnitude of Shock you inflict",
+            "Grants Skill: Spear Throw",
+            "20% increased Elemental Damage with Attacks",
+            "Leeches 5.46% of Physical Damage as Mana",
+            "Gain 5 Mana per enemy killed",
+            "Causes 40% increased Stun Buildup"
+          ],
+          "refLines": [
+            "{enchant}{rune}10% increased Attack Speed",
+            "Grants Skill: Spear Throw",
+            "No Physical Damage",
+            "98% increased chance to Shock",
+            "Rolls only the minimum or maximum Damage value for each Damage Type",
+            "Corrupted"
+          ]
+        }
+      ],
+      "baseSame": true,
+      "levelGap": true,
+      "coarse": [],
+      "verdict": "later",
+      "reason": "差异含等级差（ilvl 差 60 / 需求等级差 未知），先升级再换装",
+      "confidence": "inferred",
+      "unverified": [],
+      "notes": [
+        "levelgap-ilvl-only"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "护符2",
+      "self": {
+        "name": "Drizzling Antidote Charm",
+        "base": "(未知基底)",
+        "rarity": "magic",
+        "ilvl": 25,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "Used when you become Poisoned",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Recover 17 Mana when Used",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "ref": {
+        "name": "(未命名)",
+        "base": "(未知基底)",
+        "rarity": "normal",
+        "ilvl": null,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": []
+      },
+      "diff": [
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "onlySelf",
+          "delta": null,
+          "levelGap": false,
+          "selfLines": [
+            "Used when you become Poisoned",
+            "Recover 17 Mana when Used"
+          ],
+          "refLines": []
+        }
+      ],
+      "baseSame": true,
+      "levelGap": false,
+      "coarse": [],
+      "verdict": "unknown",
+      "reason": "仅一边有词条数据，不作结论",
+      "confidence": "inferred",
+      "unverified": [
+        "参照未采集该槽",
+        "仅一边有词条数据"
+      ],
+      "notes": [
+        "levelgap-none"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "靴子",
+      "self": {
+        "name": "Behemoth Road",
+        "base": "Rawhide Boots",
+        "rarity": "rare",
+        "ilvl": 17,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "+60 to Evasion Rating",
+            "stat": "evasion",
+            "value": 60,
+            "source": "item"
+          },
+          {
+            "text": "+7% to Fire Resistance",
+            "stat": "resist_fire",
+            "value": 7,
+            "source": "item"
+          },
+          {
+            "text": "+13% to Cold Resistance",
+            "stat": "resist_cold",
+            "value": 13,
+            "source": "item"
+          },
+          {
+            "text": "5.7 Life Regeneration per second",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "ref": {
+        "name": "Corruption Dash",
+        "base": "Runeforged Flax Sandals",
+        "rarity": "rare",
+        "ilvl": 53,
+        "quality": 20,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "{enchant}{rune}18% increased Armour, Evasion and Energy Shield",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "{enchant}{rune}Bonded: +20 to maximum Life",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "{enchant}{rune}Bonded: +20 to maximum Mana",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "+45 to maximum Energy Shield",
+            "stat": "energy_shield",
+            "value": 45,
+            "source": "item"
+          },
+          {
+            "text": "63% increased Energy Shield",
+            "stat": "energy_shield_pct",
+            "value": 63,
+            "source": "item"
+          },
+          {
+            "text": "+11 to maximum Mana",
+            "stat": "mana",
+            "value": 11,
+            "source": "item"
+          },
+          {
+            "text": "+20% to Fire Resistance",
+            "stat": "resist_fire",
+            "value": 20,
+            "source": "item"
+          },
+          {
+            "text": "4.6 Life Regeneration per second",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "+35 to Stun Threshold",
+            "stat": "conditional_stun_threshold",
+            "value": 35,
+            "source": "item"
+          }
+        ]
+      },
+      "diff": [
+        {
+          "stat": "energy_shield",
+          "self": null,
+          "ref": 45,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "+45 to maximum Energy Shield"
+          ],
+          "coarseGroup": "生命"
+        },
+        {
+          "stat": "energy_shield_pct",
+          "self": null,
+          "ref": 63,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "63% increased Energy Shield"
+          ],
+          "coarseGroup": "生命"
+        },
+        {
+          "stat": "mana",
+          "self": null,
+          "ref": 11,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "+11 to maximum Mana"
+          ],
+          "coarseGroup": "生命"
+        },
+        {
+          "stat": "resist_fire",
+          "self": 7,
+          "ref": 20,
+          "state": "baseMismatch",
+          "delta": -13,
+          "levelGap": true,
+          "selfLines": [
+            "+7% to Fire Resistance"
+          ],
+          "refLines": [
+            "+20% to Fire Resistance"
+          ],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "resist_cold",
+          "self": 13,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+13% to Cold Resistance"
+          ],
+          "refLines": [],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "evasion",
+          "self": 60,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+60 to Evasion Rating"
+          ],
+          "refLines": [],
+          "coarseGroup": "闪避"
+        },
+        {
+          "stat": "conditional_stun_threshold",
+          "self": null,
+          "ref": 35,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "+35 to Stun Threshold"
+          ],
+          "coarseGroup": "其他"
+        },
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "5.7 Life Regeneration per second"
+          ],
+          "refLines": [
+            "{enchant}{rune}18% increased Armour, Evasion and Energy Shield",
+            "{enchant}{rune}Bonded: +20 to maximum Life",
+            "{enchant}{rune}Bonded: +20 to maximum Mana",
+            "4.6 Life Regeneration per second"
+          ],
+          "coarseGroup": "其他"
+        }
+      ],
+      "baseSame": false,
+      "levelGap": true,
+      "coarse": [
+        {
+          "coarse": "生命",
+          "self": null,
+          "ref": 119,
+          "delta": null,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "抗性",
+          "self": 20,
+          "ref": 20,
+          "delta": 0,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "闪避",
+          "self": 60,
+          "ref": null,
+          "delta": null,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        }
+      ],
+      "verdict": "unknown",
+      "reason": "基底不同（我 Rawhide Boots / 他 Runeforged Flax Sandals），词缀不可一一对应，只按类别粗对",
+      "confidence": "inferred",
+      "unverified": [],
+      "notes": [
+        "levelgap-ilvl-only"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "戒指2",
+      "self": {
+        "name": "Biting Topaz Ring of the Prism",
+        "base": "(未知基底)",
+        "rarity": "magic",
+        "ilvl": 33,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "+30% to Lightning Resistance",
+            "stat": "resist_lightning",
+            "value": 30,
+            "source": "item"
+          },
+          {
+            "text": "11% increased Cold Damage",
+            "stat": "damage_inc_cold",
+            "value": 11,
+            "source": "item"
+          },
+          {
+            "text": "+6% to all Elemental Resistances",
+            "stat": "resist_all",
+            "value": 6,
+            "source": "item"
+          }
+        ]
+      },
+      "ref": {
+        "name": "The Taming",
+        "base": "Prismatic Ring",
+        "rarity": "unique",
+        "ilvl": 79,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "+9% to all Elemental Resistances",
+            "stat": "resist_all",
+            "value": 9,
+            "source": "item"
+          },
+          {
+            "text": "+15% to all Elemental Resistances",
+            "stat": "resist_all",
+            "value": 15,
+            "source": "item"
+          },
+          {
+            "text": "21% increased Damage for each type of Elemental Ailment on Enemy",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Wind Skills which can be boosted by Elemental Ground Surfaces can be boosted by multiple Elemental Ground Surfaces",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Wind Skills which can be boosted by Elemental Ground Surfaces count",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "as being boosted by Ignited, Shocked, and Chilled Ground",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Corrupted",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "diff": [
+        {
+          "stat": "resist_all",
+          "self": 6,
+          "ref": 24,
+          "state": "baseMismatch",
+          "delta": -18,
+          "levelGap": true,
+          "selfLines": [
+            "+6% to all Elemental Resistances"
+          ],
+          "refLines": [
+            "+9% to all Elemental Resistances",
+            "+15% to all Elemental Resistances"
+          ],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "resist_fire",
+          "self": 6,
+          "ref": 24,
+          "state": "baseMismatch",
+          "delta": -18,
+          "levelGap": true,
+          "selfLines": [
+            "+6% to all Elemental Resistances"
+          ],
+          "refLines": [
+            "+9% to all Elemental Resistances",
+            "+15% to all Elemental Resistances"
+          ],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "resist_cold",
+          "self": 6,
+          "ref": 24,
+          "state": "baseMismatch",
+          "delta": -18,
+          "levelGap": true,
+          "selfLines": [
+            "+6% to all Elemental Resistances"
+          ],
+          "refLines": [
+            "+9% to all Elemental Resistances",
+            "+15% to all Elemental Resistances"
+          ],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "resist_lightning",
+          "self": 36,
+          "ref": 24,
+          "state": "baseMismatch",
+          "delta": 12,
+          "levelGap": true,
+          "selfLines": [
+            "+30% to Lightning Resistance",
+            "+6% to all Elemental Resistances"
+          ],
+          "refLines": [
+            "+9% to all Elemental Resistances",
+            "+15% to all Elemental Resistances"
+          ],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "damage_inc_cold",
+          "self": 11,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "11% increased Cold Damage"
+          ],
+          "refLines": [],
+          "coarseGroup": "伤害"
+        },
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "21% increased Damage for each type of Elemental Ailment on Enemy",
+            "Wind Skills which can be boosted by Elemental Ground Surfaces can be boosted by multiple Elemental Ground Surfaces",
+            "Wind Skills which can be boosted by Elemental Ground Surfaces count",
+            "as being boosted by Ignited, Shocked, and Chilled Ground",
+            "Corrupted"
+          ],
+          "coarseGroup": "其他"
+        }
+      ],
+      "baseSame": false,
+      "levelGap": true,
+      "coarse": [
+        {
+          "coarse": "抗性",
+          "self": 48,
+          "ref": 72,
+          "delta": -24,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "伤害",
+          "self": 11,
+          "ref": null,
+          "delta": null,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        }
+      ],
+      "verdict": "unknown",
+      "reason": "基底不同（我 (未知基底) / 他 Prismatic Ring），词缀不可一一对应，只按类别粗对",
+      "confidence": "inferred",
+      "unverified": [],
+      "notes": [
+        "levelgap-ilvl-only"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "腰带",
+      "self": {
+        "name": "Thorny Linen Belt of the Seal",
+        "base": "(未知基底)",
+        "rarity": "magic",
+        "ilvl": 5,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "26% increased Mana Recovery from Flasks",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Has 1 Charm Slot",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "+8% to Cold Resistance",
+            "stat": "resist_cold",
+            "value": 8,
+            "source": "item"
+          },
+          {
+            "text": "2 to 3 Physical Thorns damage",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "ref": {
+        "name": "Mageblood",
+        "base": "Utility Belt",
+        "rarity": "unique",
+        "ilvl": 80,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "{enchant}+21% to Lightning Resistance",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Has 2 Charm Slots",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "20% of Flask Recovery applied Instantly",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Legacy of Quicksilver",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Legacy of Sapphire",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Legacy of Silver",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Legacy of Silver",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "All Mage's Legacies have 45% increased effect per duplicate Mage's Legacy you have",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Corrupted",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "diff": [
+        {
+          "stat": "resist_cold",
+          "self": 8,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+8% to Cold Resistance"
+          ],
+          "refLines": [],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "26% increased Mana Recovery from Flasks",
+            "Has 1 Charm Slot",
+            "2 to 3 Physical Thorns damage"
+          ],
+          "refLines": [
+            "{enchant}+21% to Lightning Resistance",
+            "Has 2 Charm Slots",
+            "20% of Flask Recovery applied Instantly",
+            "Legacy of Quicksilver",
+            "Legacy of Sapphire",
+            "Legacy of Silver",
+            "Legacy of Silver",
+            "All Mage's Legacies have 45% increased effect per duplicate Mage's Legacy you have",
+            "Corrupted"
+          ],
+          "coarseGroup": "其他"
+        }
+      ],
+      "baseSame": false,
+      "levelGap": true,
+      "coarse": [
+        {
+          "coarse": "抗性",
+          "self": 8,
+          "ref": null,
+          "delta": null,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        }
+      ],
+      "verdict": "unknown",
+      "reason": "基底不同（我 (未知基底) / 他 Utility Belt），词缀不可一一对应，只按类别粗对",
+      "confidence": "inferred",
+      "unverified": [],
+      "notes": [
+        "levelgap-ilvl-only"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "戒指1",
+      "self": {
+        "name": "Heated Sapphire Ring of the Whelpling",
+        "base": "(未知基底)",
+        "rarity": "magic",
+        "ilvl": 13,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "+27% to Cold Resistance",
+            "stat": "resist_cold",
+            "value": 27,
+            "source": "item"
+          },
+          {
+            "text": "Adds 1 to 3 Fire damage to Attacks",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "+8% to Fire Resistance",
+            "stat": "resist_fire",
+            "value": 8,
+            "source": "item"
+          }
+        ]
+      },
+      "ref": {
+        "name": "Doom Gyre",
+        "base": "Gold Ring",
+        "rarity": "rare",
+        "ilvl": 65,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "15% increased Rarity of Items found",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Adds 7 to 15 Physical Damage to Attacks",
+            "stat": "damage_added_physical",
+            "value": 11,
+            "source": "item"
+          },
+          {
+            "text": "+70 to maximum Mana",
+            "stat": "mana",
+            "value": 70,
+            "source": "item"
+          },
+          {
+            "text": "13% increased Rarity of Items found",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "+14% to all Elemental Resistances",
+            "stat": "resist_all",
+            "value": 14,
+            "source": "item"
+          },
+          {
+            "text": "+31% to Fire Resistance",
+            "stat": "resist_fire",
+            "value": 31,
+            "source": "item"
+          },
+          {
+            "text": "+7% to Cold Resistance",
+            "stat": "resist_cold",
+            "value": 7,
+            "source": "item"
+          }
+        ]
+      },
+      "diff": [
+        {
+          "stat": "mana",
+          "self": null,
+          "ref": 70,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "+70 to maximum Mana"
+          ],
+          "coarseGroup": "生命"
+        },
+        {
+          "stat": "resist_fire",
+          "self": 8,
+          "ref": 45,
+          "state": "baseMismatch",
+          "delta": -37,
+          "levelGap": true,
+          "selfLines": [
+            "+8% to Fire Resistance"
+          ],
+          "refLines": [
+            "+14% to all Elemental Resistances",
+            "+31% to Fire Resistance"
+          ],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "resist_cold",
+          "self": 27,
+          "ref": 21,
+          "state": "baseMismatch",
+          "delta": 6,
+          "levelGap": true,
+          "selfLines": [
+            "+27% to Cold Resistance"
+          ],
+          "refLines": [
+            "+14% to all Elemental Resistances",
+            "+7% to Cold Resistance"
+          ],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "resist_all",
+          "self": null,
+          "ref": 14,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "+14% to all Elemental Resistances"
+          ],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "resist_lightning",
+          "self": null,
+          "ref": 14,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "+14% to all Elemental Resistances"
+          ],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "damage_added_physical",
+          "self": null,
+          "ref": 11,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "Adds 7 to 15 Physical Damage to Attacks"
+          ],
+          "coarseGroup": "伤害"
+        },
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "Adds 1 to 3 Fire damage to Attacks"
+          ],
+          "refLines": [
+            "15% increased Rarity of Items found",
+            "13% increased Rarity of Items found"
+          ],
+          "coarseGroup": "其他"
+        }
+      ],
+      "baseSame": false,
+      "levelGap": true,
+      "coarse": [
+        {
+          "coarse": "生命",
+          "self": null,
+          "ref": 70,
+          "delta": null,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "抗性",
+          "self": 35,
+          "ref": 80,
+          "delta": -45,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "伤害",
+          "self": null,
+          "ref": 11,
+          "delta": null,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        }
+      ],
+      "verdict": "unknown",
+      "reason": "基底不同（我 (未知基底) / 他 Gold Ring），词缀不可一一对应，只按类别粗对",
+      "confidence": "inferred",
+      "unverified": [],
+      "notes": [
+        "levelgap-ilvl-only"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "头盔",
+      "self": {
+        "name": "Corpse Crest",
+        "base": "Wrapped Greathelm",
+        "rarity": "rare",
+        "ilvl": 18,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "56% increased Armour",
+            "stat": "armour_pct",
+            "value": 56,
+            "source": "item"
+          },
+          {
+            "text": "+21 to Accuracy Rating",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "+14 to maximum Mana",
+            "stat": "mana",
+            "value": 14,
+            "source": "item"
+          },
+          {
+            "text": "14% increased Critical Hit Chance",
+            "stat": "crit_chance_inc",
+            "value": 14,
+            "source": "item"
+          },
+          {
+            "text": "+10% to Lightning Resistance",
+            "stat": "resist_lightning",
+            "value": 10,
+            "source": "item"
+          },
+          {
+            "text": "10% increased Light Radius",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "ref": {
+        "name": "Assailum",
+        "base": "Closed Helm",
+        "rarity": "unique",
+        "ilvl": 80,
+        "quality": 20,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "{enchant}{rune}Bonded: +20 to maximum Life",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "{enchant}{rune}Bonded: +20 to maximum Mana",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "{enchant}{rune}+18% to Cold Resistance",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "204% increased Armour and Evasion",
+            "stat": "armour_evasion_combo",
+            "value": 204,
+            "source": "item"
+          },
+          {
+            "text": "+382 to Accuracy Rating",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "33% increased Critical Hit Chance",
+            "stat": "crit_chance_inc",
+            "value": 33,
+            "source": "item"
+          },
+          {
+            "text": "Skills have a 113% longer Perfect Timing window",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "diff": [
+        {
+          "stat": "mana",
+          "self": 14,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+14 to maximum Mana"
+          ],
+          "refLines": [],
+          "coarseGroup": "生命"
+        },
+        {
+          "stat": "resist_lightning",
+          "self": 10,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+10% to Lightning Resistance"
+          ],
+          "refLines": [],
+          "coarseGroup": "抗性"
+        },
+        {
+          "stat": "armour_pct",
+          "self": 56,
+          "ref": 204,
+          "state": "baseMismatch",
+          "delta": -148,
+          "levelGap": true,
+          "selfLines": [
+            "56% increased Armour"
+          ],
+          "refLines": [
+            "204% increased Armour and Evasion"
+          ],
+          "coarseGroup": "护甲"
+        },
+        {
+          "stat": "armour_evasion_combo",
+          "self": null,
+          "ref": 204,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "204% increased Armour and Evasion"
+          ],
+          "coarseGroup": "护甲"
+        },
+        {
+          "stat": "evasion_pct",
+          "self": null,
+          "ref": 204,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [],
+          "refLines": [
+            "204% increased Armour and Evasion"
+          ],
+          "coarseGroup": "闪避"
+        },
+        {
+          "stat": "crit_chance_inc",
+          "self": 14,
+          "ref": 33,
+          "state": "baseMismatch",
+          "delta": -19,
+          "levelGap": true,
+          "selfLines": [
+            "14% increased Critical Hit Chance"
+          ],
+          "refLines": [
+            "33% increased Critical Hit Chance"
+          ],
+          "coarseGroup": "伤害"
+        },
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "+21 to Accuracy Rating",
+            "10% increased Light Radius"
+          ],
+          "refLines": [
+            "{enchant}{rune}Bonded: +20 to maximum Life",
+            "{enchant}{rune}Bonded: +20 to maximum Mana",
+            "{enchant}{rune}+18% to Cold Resistance",
+            "+382 to Accuracy Rating",
+            "Skills have a 113% longer Perfect Timing window"
+          ],
+          "coarseGroup": "其他"
+        }
+      ],
+      "baseSame": false,
+      "levelGap": true,
+      "coarse": [
+        {
+          "coarse": "生命",
+          "self": 14,
+          "ref": null,
+          "delta": null,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "抗性",
+          "self": 10,
+          "ref": null,
+          "delta": null,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "护甲",
+          "self": 56,
+          "ref": 408,
+          "delta": -352,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "闪避",
+          "self": null,
+          "ref": 204,
+          "delta": null,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        },
+        {
+          "coarse": "伤害",
+          "self": 14,
+          "ref": 33,
+          "delta": -19,
+          "levelGap": true,
+          "note": "基底不同，仅按类别粗对"
+        }
+      ],
+      "verdict": "unknown",
+      "reason": "基底不同（我 Wrapped Greathelm / 他 Closed Helm），词缀不可一一对应，只按类别粗对",
+      "confidence": "inferred",
+      "unverified": [],
+      "notes": [
+        "levelgap-ilvl-only"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "护符1",
+      "self": {
+        "name": "Investigator's Sapphire Charm of the Wide",
+        "base": "(未知基底)",
+        "rarity": "magic",
+        "ilvl": 11,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "Used when you take Cold damage from a Hit",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "16% increased Duration",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "23% increased Charges",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "ref": {
+        "name": "(未命名)",
+        "base": "(未知基底)",
+        "rarity": "normal",
+        "ilvl": null,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": []
+      },
+      "diff": [
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "onlySelf",
+          "delta": null,
+          "levelGap": false,
+          "selfLines": [
+            "Used when you take Cold damage from a Hit",
+            "16% increased Duration",
+            "23% increased Charges"
+          ],
+          "refLines": []
+        }
+      ],
+      "baseSame": true,
+      "levelGap": false,
+      "coarse": [],
+      "verdict": "unknown",
+      "reason": "仅一边有词条数据，不作结论",
+      "confidence": "inferred",
+      "unverified": [
+        "参照未采集该槽",
+        "仅一边有词条数据"
+      ],
+      "notes": [
+        "levelgap-none"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "武器2",
+      "self": {
+        "name": "Stoic Sceptre of the Pupil",
+        "base": "(未知基底)",
+        "rarity": "magic",
+        "ilvl": 12,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "Grants Skill: Level 4 Discipline",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "+8 to Intelligence",
+            "stat": "attribute_int",
+            "value": 8,
+            "source": "item"
+          }
+        ]
+      },
+      "ref": {
+        "name": "(未命名)",
+        "base": "(未知基底)",
+        "rarity": "normal",
+        "ilvl": null,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": []
+      },
+      "diff": [
+        {
+          "stat": "attribute_int",
+          "self": 8,
+          "ref": null,
+          "state": "onlySelf",
+          "delta": null,
+          "levelGap": false,
+          "selfLines": [
+            "+8 to Intelligence"
+          ],
+          "refLines": []
+        },
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "onlySelf",
+          "delta": null,
+          "levelGap": false,
+          "selfLines": [
+            "Grants Skill: Level 4 Discipline"
+          ],
+          "refLines": []
+        }
+      ],
+      "baseSame": true,
+      "levelGap": false,
+      "coarse": [],
+      "verdict": "unknown",
+      "reason": "仅一边有词条数据，不作结论",
+      "confidence": "inferred",
+      "unverified": [
+        "参照未采集该槽",
+        "仅一边有词条数据"
+      ],
+      "notes": [
+        "levelgap-none"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "药剂1",
+      "self": {
+        "name": "Novice's Giant Life Flask of the Constant",
+        "base": "(未知基底)",
+        "rarity": "magic",
+        "ilvl": 25,
+        "quality": 5,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "Grants 56% of Life Recovery to Minions",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "27% increased Charges gained",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "ref": {
+        "name": "Summoner's Transcendent Life Flask of the Plentiful",
+        "base": "(未知基底)",
+        "rarity": "magic",
+        "ilvl": 57,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "Grants 68% of Life Recovery to Minions",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "44% increased Charges",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "diff": [
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "bothSame",
+          "delta": null,
+          "levelGap": true,
+          "selfLines": [
+            "Grants 56% of Life Recovery to Minions",
+            "27% increased Charges gained"
+          ],
+          "refLines": [
+            "Grants 68% of Life Recovery to Minions",
+            "44% increased Charges"
+          ]
+        }
+      ],
+      "baseSame": true,
+      "levelGap": true,
+      "coarse": [],
+      "verdict": "later",
+      "reason": "差异含等级差（ilvl 差 32 / 需求等级差 未知），先升级再换装",
+      "confidence": "inferred",
+      "unverified": [],
+      "notes": [
+        "levelgap-ilvl-only"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "武器2(备用)",
+      "self": {
+        "name": "(未命名)",
+        "base": "(未知基底)",
+        "rarity": "normal",
+        "ilvl": null,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": []
+      },
+      "ref": {
+        "name": "Guiding Palm of the Mind",
+        "base": "Shrine Sceptre",
+        "rarity": "unique",
+        "ilvl": 80,
+        "quality": 20,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "Grants Skill: Level 18 Purity of Lightning",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Gain 23% of Damage as Extra Lightning Damage",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Allies in your Presence deal 1 to 67 added Attack Lightning Damage",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "40% of your Base Life Regeneration is granted to Allies in your Presence",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "+35 to Dexterity",
+            "stat": "attribute_dex",
+            "value": 35,
+            "source": "item"
+          },
+          {
+            "text": "20% increased Light Radius",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Grants effect of Guided Tempest Shrine",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Corrupted",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          }
+        ]
+      },
+      "diff": [
+        {
+          "stat": "attribute_dex",
+          "self": null,
+          "ref": 35,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": false,
+          "selfLines": [],
+          "refLines": [
+            "+35 to Dexterity"
+          ],
+          "coarseGroup": "属性"
+        },
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": false,
+          "selfLines": [],
+          "refLines": [
+            "Grants Skill: Level 18 Purity of Lightning",
+            "Gain 23% of Damage as Extra Lightning Damage",
+            "Allies in your Presence deal 1 to 67 added Attack Lightning Damage",
+            "40% of your Base Life Regeneration is granted to Allies in your Presence",
+            "20% increased Light Radius",
+            "Grants effect of Guided Tempest Shrine",
+            "Corrupted"
+          ],
+          "coarseGroup": "其他"
+        }
+      ],
+      "baseSame": false,
+      "levelGap": false,
+      "coarse": [
+        {
+          "coarse": "属性",
+          "self": null,
+          "ref": 35,
+          "delta": null,
+          "levelGap": false,
+          "note": "基底不同，仅按类别粗对"
+        }
+      ],
+      "verdict": "unknown",
+      "reason": "仅一边有词条数据，不作结论",
+      "confidence": "inferred",
+      "unverified": [
+        "仅一边有词条数据"
+      ],
+      "notes": [
+        "levelgap-none"
+      ],
+      "priceCapturedAt": null
+    },
+    {
+      "slot": "武器(备用)",
+      "self": {
+        "name": "(未命名)",
+        "base": "(未知基底)",
+        "rarity": "normal",
+        "ilvl": null,
+        "quality": 0,
+        "reqLevel": null,
+        "mods": []
+      },
+      "ref": {
+        "name": "Wrath Edge",
+        "base": "Crossblade Spear",
+        "rarity": "rare",
+        "ilvl": 52,
+        "quality": 20,
+        "reqLevel": null,
+        "mods": [
+          {
+            "text": "{enchant}{rune}18% increased Physical Damage",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "{enchant}{rune}Bonded: 20% increased effect of Fully Broken Armour",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Prevent +4% of Damage from Deflected Hits",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Grants Skill: Spear Throw",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "35% increased Physical Damage",
+            "stat": "damage_inc_physical",
+            "value": 35,
+            "source": "item"
+          },
+          {
+            "text": "+89 to Accuracy Rating",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "+18% to Critical Damage Bonus",
+            "stat": "crit_multi",
+            "value": 18,
+            "source": "item"
+          },
+          {
+            "text": "+2 to Level of all Melee Skills",
+            "stat": "skill_level",
+            "value": 2,
+            "source": "item"
+          },
+          {
+            "text": "Grants 5 Life per Enemy Hit",
+            "stat": "other",
+            "value": null,
+            "source": "item"
+          },
+          {
+            "text": "Adds 14 to 25 Physical Damage",
+            "stat": "damage_added_physical",
+            "value": 19.5,
+            "source": "item"
+          },
+          {
+            "text": "64% increased Physical Damage",
+            "stat": "damage_inc_physical",
+            "value": 64,
+            "source": "item"
+          }
+        ]
+      },
+      "diff": [
+        {
+          "stat": "damage_inc_physical",
+          "self": null,
+          "ref": 99,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": false,
+          "selfLines": [],
+          "refLines": [
+            "35% increased Physical Damage",
+            "64% increased Physical Damage"
+          ],
+          "coarseGroup": "伤害"
+        },
+        {
+          "stat": "crit_multi",
+          "self": null,
+          "ref": 18,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": false,
+          "selfLines": [],
+          "refLines": [
+            "+18% to Critical Damage Bonus"
+          ],
+          "coarseGroup": "伤害"
+        },
+        {
+          "stat": "damage_added_physical",
+          "self": null,
+          "ref": 19.5,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": false,
+          "selfLines": [],
+          "refLines": [
+            "Adds 14 to 25 Physical Damage"
+          ],
+          "coarseGroup": "伤害"
+        },
+        {
+          "stat": "skill_level",
+          "self": null,
+          "ref": 2,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": false,
+          "selfLines": [],
+          "refLines": [
+            "+2 to Level of all Melee Skills"
+          ],
+          "coarseGroup": "其他"
+        },
+        {
+          "stat": "other",
+          "self": null,
+          "ref": null,
+          "state": "baseMismatch",
+          "delta": null,
+          "levelGap": false,
+          "selfLines": [],
+          "refLines": [
+            "{enchant}{rune}18% increased Physical Damage",
+            "{enchant}{rune}Bonded: 20% increased effect of Fully Broken Armour",
+            "Prevent +4% of Damage from Deflected Hits",
+            "Grants Skill: Spear Throw",
+            "+89 to Accuracy Rating",
+            "Grants 5 Life per Enemy Hit"
+          ],
+          "coarseGroup": "其他"
+        }
+      ],
+      "baseSame": false,
+      "levelGap": false,
+      "coarse": [
+        {
+          "coarse": "伤害",
+          "self": null,
+          "ref": 136.5,
+          "delta": null,
+          "levelGap": false,
+          "note": "基底不同，仅按类别粗对"
+        }
+      ],
+      "verdict": "unknown",
+      "reason": "仅一边有词条数据，不作结论",
+      "confidence": "inferred",
+      "unverified": [
+        "仅一边有词条数据"
+      ],
+      "notes": [
+        "levelgap-none"
+      ],
+      "priceCapturedAt": null
+    }
+  ],
+  "_audit": {
+    "groups": [
+      "life",
+      "life_pct",
+      "life_regen",
+      "mana",
+      "mana_pct",
+      "mana_regen",
+      "spirit",
+      "energy_shield",
+      "energy_shield_pct",
+      "energy_shield_recharge",
+      "energy_shield_recharge_delay",
+      "armour",
+      "armour_pct",
+      "evasion",
+      "evasion_pct",
+      "resist_fire",
+      "resist_cold",
+      "resist_lightning",
+      "resist_chaos",
+      "resist_all",
+      "attribute_str",
+      "attribute_dex",
+      "attribute_int",
+      "attribute_all",
+      "attack_speed",
+      "cast_speed",
+      "movement_speed",
+      "crit_chance_inc",
+      "crit_multi",
+      "damage_inc_physical",
+      "damage_inc_fire",
+      "damage_inc_cold",
+      "damage_inc_lightning",
+      "damage_inc_chaos",
+      "damage_inc_elemental",
+      "damage_inc_generic",
+      "damage_attack",
+      "damage_spell",
+      "damage_added_physical",
+      "damage_added_fire",
+      "damage_added_cold",
+      "damage_added_lightning",
+      "damage_more_generic",
+      "life_leech",
+      "skill_level",
+      "attack_cast_combo",
+      "armour_evasion_combo",
+      "armour_es_combo",
+      "armour_evasion_es_combo",
+      "evasion_es_combo",
+      "conditional_attack_speed_weapon",
+      "conditional_melee_damage",
+      "conditional_block",
+      "conditional_stun_threshold",
+      "conditional_thorns",
+      "conditional_area",
+      "conditional_projectile_speed"
+    ],
+    "more": [],
+    "inputs": {
+      "胸甲": {
+        "self": [
+          "+12 to Armour",
+          "+6 to Evasion Rating",
+          "+14 to Dexterity",
+          "+19% to Fire Resistance",
+          "+15% to Lightning Resistance"
+        ],
+        "ref": [
+          "65% increased Evasion Rating",
+          "49% increased Flask Life Recovery rate",
+          "51% increased Flask Mana Recovery rate",
+          "+23 to Dexterity",
+          "+25% to Cold Resistance",
+          "Gain Deflection Rating equal to 28% of Evasion Rating"
+        ]
+      },
+      "药剂2": {
+        "self": [
+          "50% increased Amount Recovered",
+          "35% increased Charges gained"
+        ],
+        "ref": []
+      },
+      "手套": {
+        "self": [
+          "{enchant}{rune}Bonded: +30 to maximum Life",
+          "{enchant}{rune}Bonded: +30 to maximum Mana",
+          "{enchant}{rune}Gain 3 Life per Enemy Hit with Attacks",
+          "{enchant}{rune}Gain 1 Mana per Enemy Hit with Attacks",
+          "Adds 4 to 5 Cold damage to Attacks",
+          "+26 to maximum Mana",
+          "Gain 3 Life per Enemy Hit with Attacks"
+        ],
+        "ref": [
+          "Has +3 to Evasion Rating per player level",
+          "Has +1 to maximum Energy Shield per player level",
+          "14% more Global Evasion Rating and Energy Shield",
+          "10% chance to gain Onslaught for 4 seconds on Hit",
+          "20% increased Cooldown Recovery Rate",
+          "Deal Double Damage to Enemies that are on Full Life"
+        ]
+      },
+      "项链": {
+        "self": [
+          "+15 to Dexterity",
+          "+16 to maximum Life",
+          "+17 to maximum Mana",
+          "+2 to all Attributes",
+          "+5 to Dexterity"
+        ],
+        "ref": [
+          "+15 to Spirit",
+          "+208 to Accuracy Rating",
+          "+61 to maximum Energy Shield",
+          "12% increased Rarity of Items found",
+          "32% increased Critical Hit Chance",
+          "39% increased Critical Damage Bonus",
+          "+18% to all Elemental Resistances",
+          "Corrupted"
+        ]
+      },
+      "武器": {
+        "self": [
+          "{enchant}{rune}Adds 1 to 20 Lightning Damage",
+          "{enchant}{rune}Bonded: 30% increased Magnitude of Shock you inflict",
+          "Grants Skill: Spear Throw",
+          "66% increased Physical Damage",
+          "Adds 1 to 30 Lightning Damage",
+          "20% increased Elemental Damage with Attacks",
+          "Leeches 5.46% of Physical Damage as Mana",
+          "Gain 5 Mana per enemy killed",
+          "Causes 40% increased Stun Buildup"
+        ],
+        "ref": [
+          "{enchant}{rune}10% increased Attack Speed",
+          "Grants Skill: Spear Throw",
+          "No Physical Damage",
+          "Adds 1 to 80 Lightning Damage",
+          "26% increased Attack Speed",
+          "98% increased chance to Shock",
+          "Rolls only the minimum or maximum Damage value for each Damage Type",
+          "Corrupted"
+        ]
+      },
+      "护符2": {
+        "self": [
+          "Used when you become Poisoned",
+          "Recover 17 Mana when Used"
+        ],
+        "ref": []
+      },
+      "靴子": {
+        "self": [
+          "+60 to Evasion Rating",
+          "+7% to Fire Resistance",
+          "+13% to Cold Resistance",
+          "5.7 Life Regeneration per second"
+        ],
+        "ref": [
+          "{enchant}{rune}18% increased Armour, Evasion and Energy Shield",
+          "{enchant}{rune}Bonded: +20 to maximum Life",
+          "{enchant}{rune}Bonded: +20 to maximum Mana",
+          "+45 to maximum Energy Shield",
+          "63% increased Energy Shield",
+          "+11 to maximum Mana",
+          "+20% to Fire Resistance",
+          "4.6 Life Regeneration per second",
+          "+35 to Stun Threshold"
+        ]
+      },
+      "戒指2": {
+        "self": [
+          "+30% to Lightning Resistance",
+          "11% increased Cold Damage",
+          "+6% to all Elemental Resistances"
+        ],
+        "ref": [
+          "+9% to all Elemental Resistances",
+          "+15% to all Elemental Resistances",
+          "21% increased Damage for each type of Elemental Ailment on Enemy",
+          "Wind Skills which can be boosted by Elemental Ground Surfaces can be boosted by multiple Elemental Ground Surfaces",
+          "Wind Skills which can be boosted by Elemental Ground Surfaces count",
+          "as being boosted by Ignited, Shocked, and Chilled Ground",
+          "Corrupted"
+        ]
+      },
+      "腰带": {
+        "self": [
+          "26% increased Mana Recovery from Flasks",
+          "Has 1 Charm Slot",
+          "+8% to Cold Resistance",
+          "2 to 3 Physical Thorns damage"
+        ],
+        "ref": [
+          "{enchant}+21% to Lightning Resistance",
+          "Has 2 Charm Slots",
+          "20% of Flask Recovery applied Instantly",
+          "Legacy of Quicksilver",
+          "Legacy of Sapphire",
+          "Legacy of Silver",
+          "Legacy of Silver",
+          "All Mage's Legacies have 45% increased effect per duplicate Mage's Legacy you have",
+          "Corrupted"
+        ]
+      },
+      "戒指1": {
+        "self": [
+          "+27% to Cold Resistance",
+          "Adds 1 to 3 Fire damage to Attacks",
+          "+8% to Fire Resistance"
+        ],
+        "ref": [
+          "15% increased Rarity of Items found",
+          "Adds 7 to 15 Physical Damage to Attacks",
+          "+70 to maximum Mana",
+          "13% increased Rarity of Items found",
+          "+14% to all Elemental Resistances",
+          "+31% to Fire Resistance",
+          "+7% to Cold Resistance"
+        ]
+      },
+      "头盔": {
+        "self": [
+          "56% increased Armour",
+          "+21 to Accuracy Rating",
+          "+14 to maximum Mana",
+          "14% increased Critical Hit Chance",
+          "+10% to Lightning Resistance",
+          "10% increased Light Radius"
+        ],
+        "ref": [
+          "{enchant}{rune}Bonded: +20 to maximum Life",
+          "{enchant}{rune}Bonded: +20 to maximum Mana",
+          "{enchant}{rune}+18% to Cold Resistance",
+          "204% increased Armour and Evasion",
+          "+382 to Accuracy Rating",
+          "33% increased Critical Hit Chance",
+          "Skills have a 113% longer Perfect Timing window"
+        ]
+      },
+      "护符1": {
+        "self": [
+          "Used when you take Cold damage from a Hit",
+          "16% increased Duration",
+          "23% increased Charges"
+        ],
+        "ref": []
+      },
+      "武器2": {
+        "self": [
+          "Grants Skill: Level 4 Discipline",
+          "+8 to Intelligence"
+        ],
+        "ref": []
+      },
+      "药剂1": {
+        "self": [
+          "Grants 56% of Life Recovery to Minions",
+          "27% increased Charges gained"
+        ],
+        "ref": [
+          "Grants 68% of Life Recovery to Minions",
+          "44% increased Charges"
+        ]
+      },
+      "武器2(备用)": {
+        "self": [],
+        "ref": [
+          "Grants Skill: Level 18 Purity of Lightning",
+          "Gain 23% of Damage as Extra Lightning Damage",
+          "Allies in your Presence deal 1 to 67 added Attack Lightning Damage",
+          "40% of your Base Life Regeneration is granted to Allies in your Presence",
+          "+35 to Dexterity",
+          "20% increased Light Radius",
+          "Grants effect of Guided Tempest Shrine",
+          "Corrupted"
+        ]
+      },
+      "武器(备用)": {
+        "self": [],
+        "ref": [
+          "{enchant}{rune}18% increased Physical Damage",
+          "{enchant}{rune}Bonded: 20% increased effect of Fully Broken Armour",
+          "Prevent +4% of Damage from Deflected Hits",
+          "Grants Skill: Spear Throw",
+          "35% increased Physical Damage",
+          "+89 to Accuracy Rating",
+          "+18% to Critical Damage Bonus",
+          "+2 to Level of all Melee Skills",
+          "Grants 5 Life per Enemy Hit",
+          "Adds 14 to 25 Physical Damage",
+          "64% increased Physical Damage"
+        ]
+      }
+    }
+  }
+}

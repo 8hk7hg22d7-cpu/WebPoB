@@ -1,0 +1,177 @@
+{
+    "slots":  [
+                  {
+                      "medianDiv":  1,
+                      "capturedAt":  "2026-12-07T07:31:40Z",
+                      "maxDiv":  1,
+                      "category":  "armour.helmet",
+                      "mods":  [
+                                   "生命≥80",
+                                   "火抗≥30",
+                                   "冰抗≥30"
+                               ],
+                      "supply":  1,
+                      "minDiv":  1,
+                      "sampleSize":  1,
+                      "slot":  "头盔",
+                      "currencyMix":  {
+                                          "divine":  1
+                                      }
+                  },
+                  {
+                      "medianDiv":  0.002,
+                      "capturedAt":  "2026-12-07T07:31:44Z",
+                      "maxDiv":  0.002,
+                      "category":  "armour.chest",
+                      "mods":  [
+                                   "生命≥100",
+                                   "火抗≥30",
+                                   "冰抗≥30"
+                               ],
+                      "supply":  1,
+                      "minDiv":  0.002,
+                      "sampleSize":  1,
+                      "slot":  "胸甲",
+                      "currencyMix":  {
+                                          "exalted":  1
+                                      }
+                  },
+                  {
+                      "medianDiv":  1,
+                      "capturedAt":  "2026-12-07T07:31:49Z",
+                      "maxDiv":  3513,
+                      "category":  "armour.gloves",
+                      "mods":  [
+                                   "生命≥60",
+                                   "火抗≥25"
+                               ],
+                      "supply":  7,
+                      "minDiv":  0.0041,
+                      "sampleSize":  7,
+                      "slot":  "手套",
+                      "currencyMix":  {
+                                          "divine":  5,
+                                          "exalted":  2
+                                      }
+                  },
+                  {
+                      "medianDiv":  0.0152,
+                      "capturedAt":  "2026-12-07T07:31:53Z",
+                      "maxDiv":  0.4767,
+                      "category":  "armour.boots",
+                      "mods":  [
+                                   "生命≥60",
+                                   "移速≥25"
+                               ],
+                      "supply":  31,
+                      "minDiv":  0.002,
+                      "sampleSize":  10,
+                      "slot":  "鞋子",
+                      "currencyMix":  {
+                                          "chaos":  3,
+                                          "exalted":  7
+                                      }
+                  },
+                  {
+                      "medianDiv":  0.0812,
+                      "capturedAt":  "2026-12-07T07:31:58Z",
+                      "maxDiv":  0.0812,
+                      "category":  "accessory.amulet",
+                      "mods":  [
+                                   "生命≥50",
+                                   "混沌抗≥20"
+                               ],
+                      "supply":  1,
+                      "minDiv":  0.0812,
+                      "sampleSize":  1,
+                      "slot":  "项链",
+                      "currencyMix":  {
+                                          "exalted":  1
+                                      }
+                  },
+                  {
+                      "medianDiv":  20.0051,
+                      "capturedAt":  "2026-12-07T07:32:02Z",
+                      "maxDiv":  4311,
+                      "category":  "accessory.belt",
+                      "mods":  [
+                                   "生命≥70",
+                                   "火抗≥30"
+                               ],
+                      "supply":  6,
+                      "minDiv":  0.002,
+                      "sampleSize":  6,
+                      "slot":  "腰带",
+                      "currencyMix":  {
+                                          "divine":  3,
+                                          "exalted":  3
+                                      }
+                  }
+              ],
+    "capturedAt":  "2026-12-07T07:32:04Z",
+    "schema":  "poe2bd/prices@1",
+    "league":  "Runes of Aldur",
+    "sources":  {
+                    "trade2-api":  {
+                                       "status":  "ok",
+                                       "endpoint":  "https://www.pathofexile.com/api/trade2/"
+                                   },
+                    "trade2-web":  {
+                                       "status":  "blocked",
+                                       "note":  "Cloudflare 403（页面），API 可用"
+                                   },
+                    "poe.ninja-api":  {
+                                          "status":  "ok",
+                                          "endpoint":  "https://poe.ninja/poe2/api/economy/exchange/current/overview"
+                                      }
+                },
+    "notes":  [
+                  "价格为快速快照，不是成交价；同一件装备有词条浮动差异。",
+                  "货币换算用 poe.ninja exchange（Runes of Aldur, type=Currency）的 primaryValue(div)。",
+                  "本轮 league=Runes of Aldur；Forbidden Rites 链接禁止用于报价。"
+              ],
+    "methodology":  "每个部位：按售价升序，取前 10 条在线挂牌，换算为 divine 后取中位数（入门档中位价）；supply=该查询条件下的在线挂牌总数。",
+    "currencyRatesDiv":  {
+                             "greater-chaos-orb":  0.8703,
+                             "vaal":  0.03929,
+                             "architects-orb":  26.75,
+                             "bauble":  0.005635,
+                             "annul":  0.414,
+                             "perfect-exalted-orb":  2.24,
+                             "core-destabiliser":  0.3333,
+                             "orb-of-extraction":  1.51,
+                             "vaal-cultivation-orb":  1.6,
+                             "perfect-jewellers-orb":  1.06,
+                             "vaal-catalysing-infuser":  10.13,
+                             "perfect-orb-of-transmutation":  0.003286,
+                             "artificers":  0.01855,
+                             "lesser-jewellers-orb":  0.0001068,
+                             "alch":  0.005222,
+                             "ancient-infuser":  0.4507,
+                             "greater-regal-orb":  0.025,
+                             "chance-shard":  0.002029,
+                             "scrap":  0.002796,
+                             "divine":  1,
+                             "wisdom":  0.0006662,
+                             "exalted":  0.002029,
+                             "chance":  0.03942,
+                             "gcp":  0.01013,
+                             "greater-jewellers-orb":  0.1589,
+                             "vaal-blacksmiths-infuser":  0.4912,
+                             "crystallised-corruption":  6.38,
+                             "aug":  0.001659,
+                             "perfect-chaos-orb":  4.8,
+                             "hinekoras-lock":  2448,
+                             "greater-exalted-orb":  0.08085,
+                             "perfect-regal-orb":  0.7636,
+                             "perfect-orb-of-augmentation":  0.125,
+                             "regal":  0.005,
+                             "etcher":  0.003101,
+                             "cryptic-key":  0.4369,
+                             "chaos":  0.1589,
+                             "yuguls-orb-of-sacrifice":  0.1589,
+                             "whetstone":  0.009288,
+                             "fracturing-orb":  8.2,
+                             "vaal-armourers-infuser":  1.62
+                         }
+}

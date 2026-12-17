@@ -47,6 +47,7 @@ import {
 } from '../workers/calcWorkerClient';
 import { ItemCompareModal } from './ItemCompareModal';
 import { GearSummaryDrawer } from './GearSummaryDrawer';
+import { GearCompareSection } from './GearCompareSection';
 import { lazyWithRetry } from '../utils/lazyWithRetry';
 import { Poe2RuneEditorPanel } from './poe2/Poe2RuneEditorPanel';
 import { ItemSubSocketInspector } from './ItemSubSocketInspector';
@@ -1906,6 +1907,10 @@ export function ItemsTab() {
             ))}
           </div>
         </div>
+      </div>
+
+      <div className="lg:col-span-12 xl:col-span-2 min-w-0">
+        <GearCompareSection locale={locale} />
       </div>
 
       {compareSlot && (

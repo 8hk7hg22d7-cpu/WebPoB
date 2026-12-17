@@ -1,0 +1,141 @@
+{
+  "url": "http://127.0.0.1:4173/",
+  "capturedAt": "2026-12-17T18:18:12.939Z",
+  "baseline": {
+    "heading": "双 BD 逐槽对比（我的 vs 终极 BD）",
+    "columns": [
+      "槽位",
+      "我的",
+      "终极 BD",
+      "差在哪",
+      "聚合价 prices.json · poe.ninja",
+      "实盘价 checkup.json · trade2 候选"
+    ],
+    "rows": [
+      {
+        "slot": "头盔",
+        "mismatch": "unknown",
+        "aggregate": "1 div 12-07 07:31Z",
+        "actual": "未采集 实盘价未采集：checkup 无该槽候选",
+        "triangle": false,
+        "tooltip": null
+      },
+      {
+        "slot": "胸甲",
+        "mismatch": "true",
+        "aggregate": "1 ex 12-07 07:31Z",
+        "actual": "5 ex ▲ 12-06 12:32Z",
+        "triangle": true,
+        "tooltip": "两源不一致：聚合 1 ex / 实盘 5 ex（价差 80.3%）"
+      },
+      {
+        "slot": "手套",
+        "mismatch": "unknown",
+        "aggregate": "1 div 12-07 07:31Z",
+        "actual": "未采集 实盘价未采集：checkup 无该槽候选",
+        "triangle": false,
+        "tooltip": null
+      },
+      {
+        "slot": "鞋子",
+        "mismatch": "unknown",
+        "aggregate": "7.5 ex 12-07 07:31Z",
+        "actual": "未采集 实盘价未采集：checkup 无该槽候选",
+        "triangle": false,
+        "tooltip": null
+      },
+      {
+        "slot": "项链",
+        "mismatch": "true",
+        "aggregate": "40 ex 12-07 07:31Z",
+        "actual": "2 ex ▲ 12-06 12:32Z",
+        "triangle": true,
+        "tooltip": "两源不一致：聚合 40 ex / 实盘 2 ex（价差 95%）"
+      },
+      {
+        "slot": "腰带",
+        "mismatch": "unknown",
+        "aggregate": "20.01 div 12-07 07:32Z",
+        "actual": "未采集 实盘价未采集：checkup 无该槽候选",
+        "triangle": false,
+        "tooltip": null
+      },
+      {
+        "slot": "戒指1",
+        "mismatch": "unknown",
+        "aggregate": "未采集 聚合价缺失：prices.json 未覆盖戒指槽",
+        "actual": "1 ex 12-06 12:32Z",
+        "triangle": false,
+        "tooltip": null
+      },
+      {
+        "slot": "戒指2",
+        "mismatch": "unknown",
+        "aggregate": "未采集 聚合价缺失：prices.json 未覆盖戒指槽",
+        "actual": "1 ex 12-06 12:32Z",
+        "triangle": false,
+        "tooltip": null
+      },
+      {
+        "slot": "武器",
+        "mismatch": "unknown",
+        "aggregate": "未采集 聚合价未采集：prices.json 无该槽记录",
+        "actual": "未采集 武器 DPS 未采集，无法匹配实盘候选",
+        "triangle": false,
+        "tooltip": null
+      }
+    ],
+    "triangleCount": 2,
+    "sectionHasRealtimeChinese": false,
+    "sectionHasRealtimeEnglish": false,
+    "pageHasRealtimeChinese": false,
+    "footer": "聚合价与实盘价是两份不同时点的快照：各自带报价时间，不合并、不平均；黄三角 = 两源价差超过 5%。"
+  },
+  "mutation": {
+    "changed": "built data/prices.json chest.medianDiv -> 0.010145 (5 ex at 0.002029 div/ex); source public/data/prices.json untouched",
+    "fetched": {
+      "chestMedianDiv": 0.010145,
+      "exRate": 0.002029
+    },
+    "chest": {
+      "slot": "胸甲",
+      "mismatch": "false",
+      "aggregate": "5 ex 12-07 07:31Z",
+      "actual": "5 ex 12-06 12:32Z",
+      "triangle": false,
+      "tooltip": null
+    },
+    "triangleCountBefore": 2,
+    "triangleCountAfterMutation": 1,
+    "allTriangles": [
+      "项链"
+    ],
+    "sourceUnchanged": true,
+    "restored": {
+      "triangleCount": 2,
+      "chest": {
+        "slot": "胸甲",
+        "mismatch": "true",
+        "aggregate": "1 ex 12-07 07:31Z",
+        "actual": "5 ex ▲ 12-06 12:32Z",
+        "triangle": true,
+        "tooltip": "两源不一致：聚合 1 ex / 实盘 5 ex（价差 80.3%）"
+      }
+    }
+  },
+  "screenshots": {
+    "dualPrice": 306742,
+    "sectionRect": {
+      "top": 207,
+      "bottom": 1384,
+      "height": 1177,
+      "scrollY": 0
+    }
+  },
+  "events": {
+    "exceptions": [],
+    "logs": [],
+    "consoleErrors": [],
+    "failedRequests": []
+  }
+}

@@ -56,7 +56,7 @@
   },
   "hashes": {
     "ascendancy-art.json": "e4e42ccb4b",
-    "checkup.json": "88fcbb62a4",
+    "checkup.json": "fa73f4891f",
     "compare.json": "624b5222fc",
     "i18n-item-templates.json": "3bbb660ffa",
     "poe1-anoint-recipes.json": "34cfc5db34",
@@ -137,6 +137,8 @@
     "timeless/poe1-heroic-tragedy.bin": "457f6e9dde",
     "timeless/poe1-lethal-pride.bin": "454210fde0",
     "timeless/poe1-militant-faith.bin": "f8572f5d3a",
-    "tree-recommend.json": "6d195b6475"
+    "tree-recommend.json": "6d195b6475",
+    "prices.json": "283ddcca70",
+    "equip-compare.json": "660adcb806"
   }
 }
