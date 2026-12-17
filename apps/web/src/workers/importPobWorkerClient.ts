@@ -1,4 +1,5 @@
 import type { Build, GameId } from '@webpob/core';
+import { assertSupportedBuildTreeVersion } from '../utils/legacyTreeGuard';
 
 const DEFAULT_IMPORT_TIMEOUT_MS = 15_000;
 
@@ -17,6 +18,7 @@ export async function importBuildInWorker(
     const trimmed = input.trim();
     const xml = trimmed.startsWith('<') ? trimmed : codec.decodePobCodeToXml(trimmed);
     const { build } = codec.importBuildFromCode(xml);
+    assertSupportedBuildTreeVersion(build);
     return { build, game: build.game };
   }
 
@@ -44,7 +46,7 @@ export async function importBuildInWorker(
     worker.onmessage = (
       event: MessageEvent<
         | { id: number; ok: true; build: Build; game: GameId }
-        | { id: number; ok: false; error: string }
+        | { id: number; ok: false; error: string; code?: string; treeVersion?: string }
       >,
     ) => {
       const data = event.data;
@@ -53,7 +55,13 @@ export async function importBuildInWorker(
       if (data.ok) {
         resolve({ build: data.build, game: data.game });
       } else {
-        reject(new Error(data.error || 'Failed to import PoB code'));
+        const error = new Error(data.error || 'Failed to import PoB code') as Error & {
+          code?: string;
+          treeVersion?: string;
+        };
+        if (data.code) error.code = data.code;
+        if (data.treeVersion) error.treeVersion = data.treeVersion;
+        reject(error);
       }
     };
 

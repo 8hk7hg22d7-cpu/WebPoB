@@ -24,6 +24,7 @@ import {
   loadOfficialTree,
   loadOfficialUniques,
 } from '@webpob/data';
+import { assertSupportedBuildTreeVersion } from '../utils/legacyTreeGuard';
 
 if (import.meta.env.VITE_DATA_CDN_BASE) {
   configureDataCdnBase(import.meta.env.VITE_DATA_CDN_BASE);
@@ -45,6 +46,8 @@ interface ImportBuildError {
   id: number;
   ok: false;
   error: string;
+  code?: string;
+  treeVersion?: string;
 }
 
 function countTagMatches(xml: string, re: RegExp, limit: number, label: string): void {
@@ -125,13 +128,26 @@ if (typeof self !== 'undefined' && typeof self.postMessage === 'function') {
 
       // Run FULL XML -> Build parsing inside the terminable Worker (never blocks main thread)
       const { build } = importBuildFromCode(xml);
+      // Legacy PoE 2 builds (treeVersion 0_5) must be migrated explicitly; never
+      // silently compute them against the 1.0 passive tree.
+      assertSupportedBuildTreeVersion(build);
       const response: ImportBuildSuccess = { id, ok: true, build, game };
       self.postMessage(response);
     } catch (err) {
+      const rawCode =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? (err as { code?: unknown }).code
+          : undefined;
+      const rawTreeVersion =
+        typeof err === 'object' && err !== null && 'treeVersion' in err
+          ? (err as { treeVersion?: unknown }).treeVersion
+          : undefined;
       const response: ImportBuildError = {
         id,
         ok: false,
         error: err instanceof Error ? err.message : String(err),
+        ...(typeof rawCode === 'string' ? { code: rawCode } : {}),
+        ...(typeof rawTreeVersion === 'string' ? { treeVersion: rawTreeVersion } : {}),
       };
       self.postMessage(response);
     }

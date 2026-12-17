@@ -66,8 +66,8 @@ describe('manifest.json data contract', () => {
     const poe2 = manifest.games.poe2;
     expect(poe1.latestTreeVersion).toBe('3_30');
     expect(poe1.trees[poe1.latestTreeVersion]).toBe('poe1-tree-3_30.json');
-    expect(poe2.latestTreeVersion).toBe('0_5');
-    expect(poe2.trees[poe2.latestTreeVersion]).toBe('poe2-tree-0_5.json');
+    expect(poe2.latestTreeVersion).toBe('1_0');
+    expect(poe2.trees[poe2.latestTreeVersion]).toBe('poe2-tree-1_0.json');
   });
 
   it('every referenced data file exists under apps/web/public/data', () => {

@@ -53,6 +53,11 @@ import {
 } from '../utils/poe1/clusterSubgraphLayout';
 
 import { defaultExperiments, loadPersistedExperiments, parseExperimentQuery, resolveInitialExperiments, savePersistedExperiments, type ExperimentId, type Experiments } from '../utils/experiments';
+import {
+  assertSupportedBuildTreeVersion,
+  isLegacyPoe2Build,
+  normalizeTreeVersionKey,
+} from '../utils/legacyTreeGuard';
 
 if (import.meta.env.VITE_DATA_CDN_BASE && import.meta.env.MODE !== 'test') {
   configureDataCdnBase(import.meta.env.VITE_DATA_CDN_BASE);
@@ -174,6 +179,16 @@ function getUrlLocaleOverride(): Locale | null {
   return null;
 }
 
+let startupLegacyTreeVersion: string | null = null;
+
+/**
+ * Version of a legacy PoE 2 build discarded from localStorage during startup.
+ * The UI reads this after importing the store to show the manual-migration notice.
+ */
+export function getStartupLegacyTreeVersion(): string | null {
+  return startupLegacyTreeVersion;
+}
+
 function loadInitialBuild(): { build: Build; locale: Locale } {
   const urlLocale = getUrlLocaleOverride();
   try {
@@ -186,6 +201,17 @@ function loadInitialBuild(): { build: Build; locale: Locale } {
           parsed.locale === 'en' ? 'en' : parsed.locale === 'zh-TW' ? 'zh-TW' : 'zh-CN';
         const locale: Locale = urlLocale ?? storedLocale;
         syncDocumentLang(locale);
+        // Never rehydrate a pre-1.0 PoE 2 build into the 1.0 editor. Drop the saved
+        // copy, start from the 1.0 sample and surface an explicit migration notice.
+        if (isLegacyPoe2Build(parsed.build)) {
+          startupLegacyTreeVersion = normalizeTreeVersionKey(parsed.build.tree?.treeVersion ?? '0_5');
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch {
+            // ignore storage failures
+          }
+          return { build: getSampleBuild('poe2'), locale };
+        }
         return { build: parsed.build, locale };
       }
     }
@@ -573,6 +599,9 @@ export const useWebPobStore = create<WebPobState>((set, get) => {
     },
 
     replaceBuild: async (nextBuild, options) => {
+      // Single choke point for every replace path (URL, character profile, WeGame,
+      // JSON, saved library). The guard runs before any state commit or tree load.
+      assertSupportedBuildTreeVersion(nextBuild);
       set({ treePaintMode: 'shared' });
       const snapshotBuild = nextBuild;
       const calcPromise = commitBuild(nextBuild, { clearHistory: true });

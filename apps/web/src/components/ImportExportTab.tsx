@@ -32,6 +32,7 @@ import { t, uiText } from '@webpob/i18n';
 import { useWebPobStore } from '../store/useWebPobStore';
 import { importBuildInWorker } from '../workers/importPobWorkerClient';
 import { formatRemoteImportError } from '../utils/importErrors';
+import { assertSupportedBuildTreeVersion } from '../utils/legacyTreeGuard';
 
 // ---------------------------------------------------------------------------
 // Curated Build Presets (validated against official PoE 1 3.30 / PoE 2 0.5 data)
@@ -558,6 +559,7 @@ export function ImportExportTab() {
         ensureSecondaryDataLoaded(preset.game),
       ]);
       const { build: imported } = importBuildFromCode(xml);
+      assertSupportedBuildTreeVersion(imported);
       await replaceBuild(imported);
       setPresetStatus({
         ok: true,
@@ -570,7 +572,7 @@ export function ImportExportTab() {
         ok: false,
         presetId: preset.id,
         text:
-          uiText(locale, `模板加载失败：${err instanceof Error ? err.message : String(err)}`, `Failed to load preset: ${err instanceof Error ? err.message : String(err)}`),
+          uiText(locale, `模板加载失败：${formatRemoteImportError(err, locale)}`, `Failed to load preset: ${formatRemoteImportError(err, locale)}`),
       });
     } finally {
       setLoadingPresetId(null);
@@ -623,6 +625,7 @@ export function ImportExportTab() {
           ensureSecondaryDataLoaded('poe2'),
         ]);
         const imported = await fetchWeGamePoe2Build(raw, effectiveProxy);
+        assertSupportedBuildTreeVersion(imported);
         await replaceBuild(imported, { autoPickBestSkill: true });
         setMessage({
           ok: true,
@@ -843,6 +846,7 @@ export function ImportExportTab() {
                   game: build.game,
                   corsProxyBase: effectiveProxy,
                 });
+                assertSupportedBuildTreeVersion(imported);
                 await replaceBuild(imported, { autoPickBestSkill: true });
                 setCharMsg({
                   ok: true,
@@ -850,7 +854,7 @@ export function ImportExportTab() {
                     uiText(locale, `已导入角色 ${imported.name} (${imported.tree.allocatedNodeIds.length} 天赋点 / ${Object.keys(imported.equipped).length} 件装备)`, `Imported ${imported.name} (${imported.tree.allocatedNodeIds.length} passives, ${Object.keys(imported.equipped).length} items)`),
                 });
               } catch (err) {
-                let text = err instanceof Error ? err.message : String(err);
+                let text = formatRemoteImportError(err, locale);
                 if (err instanceof CharacterImportError) {
                   if (err.code === 'TENCENT_AUTH_REQUIRED') {
                     setJsonImportOpen(true);
@@ -968,6 +972,7 @@ export function ImportExportTab() {
                     passivesJson: passivesJsonInput.trim() || undefined,
                     itemsJson: itemsJsonInput.trim() || undefined,
                   });
+                  assertSupportedBuildTreeVersion(imported);
                   await replaceBuild(imported, { autoPickBestSkill: true });
                   setPassivesJsonInput('');
                   setItemsJsonInput('');
@@ -979,7 +984,7 @@ export function ImportExportTab() {
                 } catch (err) {
                   setCharMsg({
                     ok: false,
-                    text: `JSON Error: ${err instanceof Error ? err.message : String(err)}`,
+                    text: `JSON Error: ${formatRemoteImportError(err, locale)}`,
                   });
                 } finally {
                   setCharLoading(false);
@@ -1004,7 +1009,7 @@ export function ImportExportTab() {
         <div className="flex items-center justify-between flex-wrap gap-2">
           <h3 className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
             <LibraryBig className="w-4 h-4" />
-            {uiText(locale, '经典构筑模板库（一键加载）', 'Curated Build Presets')}
+            {uiText(locale, '经典构筑模板库（PoE 2 0.5 旧版）', 'Legacy PoE 2 0.5 Build Presets')}
             <span className="text-[10px] font-mono font-normal text-zinc-500">
               ({visiblePresets.length}/{CURATED_PRESETS.length})
             </span>
@@ -1121,7 +1126,7 @@ export function ImportExportTab() {
         </div>
 
         <div className="text-[10px] text-zinc-500">
-          {uiText(locale, '每个模板都经过官方 PoE 2 0.5 数据校验，加载后可直接在天赋树、技能与装备页继续微调。', 'Every preset is validated against official PoE 2 0.5 data; refine it further on the Tree, Skills and Items tabs after loading.')}
+          {uiText(locale, '这些是 PoE 2 0.5 旧版模板。1.0 天赋树已变，点击加载只会提示需手动迁移，不会按 1.0 树自动换算点位。', 'These presets use the legacy PoE 2 0.5 tree. The 1.0 passive tree changed, so loading them only shows a manual-migration notice and never remaps points onto 1.0.')}
         </div>
       </div>
 

@@ -12,7 +12,11 @@ import {
   X,
 } from 'lucide-react';
 import { t, type MessageKey, uiText } from '@webpob/i18n';
-import { useWebPobStore, type ActiveTab } from './store/useWebPobStore';
+import {
+  getStartupLegacyTreeVersion,
+  useWebPobStore,
+  type ActiveTab,
+} from './store/useWebPobStore';
 import { importBuildInWorker } from './workers/importPobWorkerClient';
 import { TopBar } from './components/TopBar';
 import { CheckupStrip } from './components/CheckupStrip';
@@ -25,6 +29,7 @@ import { PassiveTreeCanvas } from './components/PassiveTreeCanvas';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { lazyWithRetry } from './utils/lazyWithRetry';
 import { formatRemoteImportError } from './utils/importErrors';
+import { legacyTreeMigrationMessage } from './utils/legacyTreeGuard';
 import type { CommandPaletteMode } from './components/CommandPaletteModal';
 
 const CommandPaletteModal = lazyWithRetry(() =>
@@ -58,7 +63,10 @@ export function App() {
   const [labsOpen, setLabsOpen] = useState(false);
   const openLabs = useCallback(() => setLabsOpen(true), []);
   const closeLabs = useCallback(() => setLabsOpen(false), []);
-  const [importErrorToast, setImportErrorToast] = useState<string | null>(null);
+  const [importErrorToast, setImportErrorToast] = useState<string | null>(() => {
+    const legacyVersion = getStartupLegacyTreeVersion();
+    return legacyVersion ? legacyTreeMigrationMessage(legacyVersion, locale) : null;
+  });
   const [mobileStatsOpen, setMobileStatsOpen] = useState(false);
 
   // Expose read-only runtime state snapshot for browser E2E verification
@@ -126,8 +134,8 @@ export function App() {
   useEffect(() => {
     // When opening via ?import=... or #pob=..., wait for URL game detection so we don't waste bandwidth downloading PoE 1 data before switching to PoE 2!
     if (pendingUrlImportRef.current) return;
-    void ensureOfficialDataLoaded(build.game);
-  }, [build.game, ensureOfficialDataLoaded]);
+    void ensureOfficialDataLoaded(build.game, build.tree.treeVersion);
+  }, [build.game, build.tree.treeVersion, ensureOfficialDataLoaded]);
 
   useEffect(() => {
     if (activeTab === 'items' || activeTab === 'calcs' || activeTab === 'import') {
@@ -329,7 +337,7 @@ export function App() {
       } catch (err) {
         console.warn('[WebPoB] Failed to load #pob URL hash build:', err);
         const activeLocale = useWebPobStore.getState().locale;
-        const detail = err instanceof Error ? err.message : String(err);
+        const detail = formatRemoteImportError(err, activeLocale);
         setImportErrorToast(
           uiText(
             activeLocale,

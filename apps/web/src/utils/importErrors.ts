@@ -1,5 +1,6 @@
 import type { Locale } from '@webpob/core';
 import { uiText } from '@webpob/i18n';
+import { legacyTreeMigrationMessage } from './legacyTreeGuard';
 
 function readRemoteErrorCode(err: unknown): string | undefined {
   if (typeof err === 'object' && err !== null && 'code' in err) {
@@ -7,6 +8,18 @@ function readRemoteErrorCode(err: unknown): string | undefined {
     return typeof code === 'string' ? code : undefined;
   }
   return undefined;
+}
+
+function readLegacyTreeVersion(err: unknown): string {
+  if (typeof err === 'object' && err !== null && 'treeVersion' in err) {
+    const version = (err as { treeVersion?: unknown }).treeVersion;
+    if (typeof version === 'string' && version.trim()) return version;
+  }
+  if (err instanceof Error) {
+    const match = /这个 BD 是\s*([0-9._]+)\s*的/.exec(err.message);
+    if (match?.[1]) return match[1];
+  }
+  return '0.5';
 }
 
 /**
@@ -23,6 +36,9 @@ export function formatRemoteImportError(err: unknown, locale: Locale): string {
       'poe.ninja currently protects this share link with Cloudflare verification, so it cannot be fetched automatically. Open the link in your browser, click "Copy PoB code", and paste the PoB code directly into WebPoB (or use a pobb.in / maxroll.gg link).',
       'poe.ninja 目前啟用了 Cloudflare 人機驗證，無法直接遠端擷取該分享連結。請在瀏覽器中開啟原連結，點擊「Copy PoB code」複製 PoB 分享碼後直接貼上匯入（或改用 pobb.in / maxroll.gg / WeGame 連結）。',
     );
+  }
+  if (code === 'POE2_LEGACY_TREE_VERSION') {
+    return legacyTreeMigrationMessage(readLegacyTreeVersion(err), locale);
   }
   if (code === 'UPSTREAM_HTML') {
     return uiText(

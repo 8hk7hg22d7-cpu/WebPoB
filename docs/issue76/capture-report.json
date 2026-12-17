@@ -1,0 +1,95 @@
+{
+  "url": "http://127.0.0.1:5173/",
+  "capturedAt": "2026-12-17T17:39:39.354Z",
+  "tree": {
+    "initial": {
+      "header": "v1_0 · 4,496 nodes",
+      "metrics": {
+        "game": "poe2",
+        "classId": "Sorceress",
+        "ascendancyId": "Stormweaver",
+        "visibleNodeCount": 4496,
+        "ascNodeCount": 21,
+        "camera": {
+          "x": 53.152722320539766,
+          "y": 4.28002709877226,
+          "zoom": 0.02172602588209269,
+          "viewWorldX": -2446,
+          "viewWorldY": -197
+        }
+      }
+    }
+  },
+  "interactions": {
+    "overviewCamera": {
+      "x": 53.152722320539766,
+      "y": 4.28002709877226,
+      "zoom": 0.02172602588209269,
+      "viewWorldX": -2446,
+      "viewWorldY": -197
+    },
+    "zoomAndDrag": {
+      "beforeZoom": {
+        "x": 53.152722320539766,
+        "y": 4.28002709877226,
+        "zoom": 0.02172602588209269,
+        "viewWorldX": -2446,
+        "viewWorldY": -197
+      },
+      "afterButtonZoom": {
+        "x": 53.152722320539766,
+        "y": 4.28002709877226,
+        "zoom": 0.02715753235261586,
+        "viewWorldX": -1957,
+        "viewWorldY": -158
+      },
+      "afterWheel": {
+        "x": 82.72563066862071,
+        "y": 14.447031163588093,
+        "zoom": 0.03123116220550824,
+        "viewWorldX": -2649,
+        "viewWorldY": -463
+      },
+      "afterDrag": {
+        "x": 222.7256306686207,
+        "y": 94.4470311635881,
+        "zoom": 0.03123116220550824,
+        "viewWorldX": -7132,
+        "viewWorldY": -3024
+      }
+    },
+    "allocatedCamera": {
+      "x": -63.8975297346752,
+      "y": 141.61290027447393,
+      "zoom": 0.039935956084172004,
+      "viewWorldX": 1600,
+      "viewWorldY": -3546
+    }
+  },
+  "legacy": {
+    "hasLegacyLabel": true,
+    "buttons": 3,
+    "header": null,
+    "notice": {
+      "text": "模板加载失败：这个 BD 是 0.5 的，1.0 天赋树已变，需手动迁移",
+      "tag": "SPAN",
+      "cls": ""
+    },
+    "allocBefore": "已点天赋",
+    "allocAfter": "已点天赋",
+    "afterFailedImport": {
+      "header": "v1_0 · 4,496 nodes",
+      "etc": "已点天赋\n7(I:5 / II:2)"
+    }
+  },
+  "screenshots": {
+    "overview": 842774,
+    "allocated": 1188773,
+    "legacy": 166118
+  },
+  "events": {
+    "exceptions": [],
+    "logs": [],
+    "consoleErrors": []
+  }
+}

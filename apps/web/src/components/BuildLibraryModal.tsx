@@ -3,6 +3,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Copy, Download, FolderOpen, Save, Trash2, Upload, X } from 'lucide-react';
 import type { GameId } from '@webpob/core';
 import { useWebPobStore } from '../store/useWebPobStore';
+import { formatRemoteImportError } from '../utils/importErrors';
+import { assertSupportedBuildTreeVersion } from '../utils/legacyTreeGuard';
 import {
   deleteSavedBuild,
   exportLibraryJson,
@@ -70,9 +72,14 @@ export function BuildLibraryModal({
   };
 
   const handleLoad = async (rec: SavedBuildRecord) => {
-    await ensureOfficialDataLoaded(rec.game);
-    replaceBuild(rec.build);
-    onClose();
+    try {
+      assertSupportedBuildTreeVersion(rec.build);
+      await ensureOfficialDataLoaded(rec.game, rec.build.tree?.treeVersion);
+      await replaceBuild(rec.build);
+      onClose();
+    } catch (err) {
+      setStatusMsg(formatRemoteImportError(err, locale));
+    }
   };
 
   const handleDelete = async (id: string) => {

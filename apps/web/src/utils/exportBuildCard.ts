@@ -29,7 +29,8 @@ export function buildSummaryToMarkdown(
   );
   const safeBuildName = escapeMarkdownInline(build.name);
   const safeMainSkill = escapeMarkdownInline(localizeText(calc.offence.mainSkillName, locale));
-  const gameTag = build.game === 'poe2' ? 'PoE 2 (0.5)' : 'PoE 1 (3.30)';
+  const treeVersionLabel = build.tree.treeVersion ? build.tree.treeVersion.replace(/_/g, '.') : '1.0';
+  const gameTag = build.game === 'poe2' ? `PoE 2 (${treeVersionLabel})` : 'PoE 1 (3.30)';
   const o = calc.offence;
   const d = calc.defence;
 
@@ -91,11 +92,12 @@ export function downloadBuildSummaryPng(build: Build, calc: CalcOutput, locale: 
   const ascLabel = asc ? localizeText(asc.name, locale) : build.ascendancyId || '';
   const o = calc.offence;
   const d = calc.defence;
+  const treeVersionLabelPng = build.tree.treeVersion ? build.tree.treeVersion.replace(/_/g, '.') : '1.0';
 
   // Header
   ctx.fillStyle = '#fbbf24';
   ctx.font = '700 13px sans-serif';
-  ctx.fillText(build.game === 'poe2' ? '流放PoB2 · PATH OF EXILE 2 (0.5)' : '流放PoB2 · PATH OF EXILE 1 (3.30)', 36, 46);
+  ctx.fillText(build.game === 'poe2' ? '流放PoB2 · PATH OF EXILE 2 (' + treeVersionLabelPng + ')' : '流放PoB2 · PATH OF EXILE 1 (3.30)', 36, 46);
 
   ctx.fillStyle = '#fef3c7';
   ctx.font = '700 26px sans-serif';

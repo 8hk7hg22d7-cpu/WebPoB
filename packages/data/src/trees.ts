@@ -299,7 +299,7 @@ const POE2_EDGES: Array<[number, number]> = [
 
 export const POE2_TREE: PassiveTreeData = buildRadialTree(
   'poe2',
-  '0_5',
+  '1_0',
   POE2_SEEDS,
   POE2_EDGES,
   {
