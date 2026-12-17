@@ -1,0 +1,33 @@
+﻿{
+  "url": "http://127.0.0.1:4173/",
+  "capturedAt": "2026-12-17T18:27:45.544Z",
+  "overview": {
+    "header": "v1_0 · 4,495 nodes",
+    "visibleNodeCount": 4495,
+    "ascNodeCount": 21,
+    "camera": {
+      "x": -7.650529256101147,
+      "y": 0,
+      "zoom": 0.022837400764481035,
+      "viewWorldX": 335,
+      "viewWorldY": 0
+    }
+  },
+  "allocatedCamera": {
+    "x": 0.4572589191098553,
+    "y": 727.4989403037796,
+    "zoom": 0.30483927940657013,
+    "viewWorldX": -2,
+    "viewWorldY": -2386
+  },
+  "screenshots": {
+    "overview": 807977,
+    "allocated": 729661
+  },
+  "events": {
+    "exceptions": [],
+    "logs": [],
+    "consoleErrors": [],
+    "failedRequests": []
+  }
+}
